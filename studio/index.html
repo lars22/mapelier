@@ -161,7 +161,7 @@ input[type=search]::-webkit-search-cancel-button{filter:grayscale(1);opacity:.6;
         <label><input type="color" id="ccbg">Papier</label>
         <label><input type="color" id="ccroad">Straßen</label>
         <label><input type="color" id="ccwater">Wasser</label>
-        <label><input type="color" id="ccpark">Grün</label>
+        <label><input type="color" id="ccpark">Natur</label>
         <label><input type="color" id="ccbuild">Gebäude</label>
         <label><input type="color" id="cctext">Text</label>
       </div>
@@ -239,25 +239,29 @@ input[type=search]::-webkit-search-cancel-button{filter:grayscale(1);opacity:.6;
 .chip{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:max-content;max-width:min(92%,440px);margin:0;padding:7px 14px;border-radius:12px;background:var(--panel);color:var(--ink);font-size:13px;line-height:1.4;box-shadow:0 0 0 1px var(--line),0 4px 14px rgba(0,0,0,.12);text-align:center}
 .hint{position:absolute;bottom:8px;left:0;right:0;margin:0;padding:0 16px;text-align:center;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hint .sm{display:none}
+.mdl{display:none;position:absolute;bottom:7px;right:12px;z-index:4;align-items:center;gap:6px;font:inherit;font-size:13.5px;font-weight:600;min-height:34px;padding:0 13px;border:0;border-radius:99px;background:var(--panel);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12),0 6px 16px -6px rgba(0,0,0,.3);cursor:pointer}
+.mdl[hidden]{display:none!important}
 .priv{position:absolute;right:14px;bottom:9px;font-size:11px;color:var(--mute);opacity:.75;text-decoration:none;z-index:2}
 .priv:hover{text-decoration:underline}
 @media(max-width:760px){
   .hint .lg{display:none}.hint .sm{display:inline}
   .priv{display:none}
   .app{display:flex;flex-direction:column;height:100dvh}
-  .stage{order:-1;flex:1 1 auto;min-height:0;padding-bottom:26px}
-  .panel{flex:none;height:clamp(250px,37dvh,330px);border-right:0;border-top:1px solid var(--line);border-radius:18px 18px 0 0;margin-top:-18px;position:relative;z-index:3;box-shadow:0 -10px 24px -18px rgba(0,0,0,.35)}
+  .stage{order:-1;flex:1 1 auto;min-height:0;padding-bottom:46px}
+  .hint{text-align:left;bottom:15px;padding-right:130px}
+  .panel{flex:none;height:clamp(256px,37dvh,330px);border-right:0;border-top:1px solid var(--line)}
   .dh{display:none}
-  .sh,.sh.mo{display:block;font-size:15px;font-weight:650;color:var(--ink);margin:0 0 10px}
+  .sec>h2:not(.dh),.sh,.sh.mo,.mh h2{display:block;font-size:15px;line-height:20px;font-weight:650;color:var(--ink);margin:0 0 10px}
+  .mdl{display:flex}
+  .chip{top:14px}
   .step{display:none}.step.on{display:block}
   .scroll>.sec:not(.step):not(:has(.step.on)){display:none}
-  .hint{bottom:26px}
-  .step .sec,.sec.step{border-top:0}
+  .sec{border-top:0}
   .top{padding:16px 20px 2px}.brand{margin-bottom:4px}.brand h1{font-size:24px}.top p{font-size:13.5px}
   .sec{padding:14px 20px 16px}
   .step .f:first-of-type{margin-top:0}
-  .stage{padding-bottom:40px}
-  .dl{display:none;border-top:0;box-shadow:none;padding:16px 20px 14px}.dl.on{display:block}
+  .dl{display:none;border-top:0;box-shadow:none;padding:14px 20px 12px;overflow-y:auto}.dl.on{display:block}
+  .mh p{display:none}
   .panel.last .scroll{display:none}
   .mh{display:block}
   .nav{display:flex}
@@ -267,6 +271,7 @@ input[type=search]::-webkit-search-cancel-button{filter:grayscale(1);opacity:.6;
 <main class="stage" id="stage">
   <div class="frame" id="frame"><div class="poster" id="poster"><div id="map"></div><canvas id="ov"></canvas></div></div>
   <p class="chip" id="chip" hidden></p>
+  <button type="button" class="mdl" id="mdl"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 1.5v9M4 7l4 4 4-4M2 14.5h12"/></svg>Download</button>
   <a class="priv" href="../datenschutz/">Datenschutz</a>
   <p class="hint"><span class="lg">Ziehen verschiebt · Scrollen zoomt · Klick setzt die Koordinaten</span><span class="sm">Ziehen · zwei Finger zoomen · Tippen = Koordinaten</span></p>
 </main>
@@ -896,7 +901,9 @@ function showStep(i) {
   $('next').hidden = cur === NST - 1;
   $('next').textContent = cur === NST - 2 ? 'Zum Download' : 'Weiter';
   $('scroll').scrollTop = 0;
+  $('mdl').hidden = cur === NST - 1;
 }
+$('mdl').addEventListener('click', () => { qIn.blur(); showStep(NST - 1); });
 $('back').addEventListener('click', () => showStep(cur - 1));
 $('next').addEventListener('click', () => { qIn.blur(); showStep(cur + 1); });
 showStep(0);
