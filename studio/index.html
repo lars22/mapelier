@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poster-Editor: Kartenposter gestalten | Mapelier</title>
+<link rel="canonical" href="https://lars22.github.io/mapelier/studio/">
+<meta name="description" content="Gestalte kostenlos ein Kartenposter deines Lieblingsorts: Ort suchen, Stil wählen, in Druckqualität herunterladen. Ohne Anmeldung.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mapelier">
+<meta property="og:title" content="Mapelier – Karten deiner Lieblingsorte als Poster">
+<meta property="og:description" content="Ort suchen, Stil wählen, in 300 dpi herunterladen. Kostenlos und ohne Anmeldung.">
+<meta property="og:image" content="https://lars22.github.io/mapelier/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
+<link rel="preconnect" href="https://geocoding-api.open-meteo.com" crossorigin>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+/* VOICE  ruhiges Werkzeug, schnell zum Ergebnis
+   IDEA   Rahmenladen: das Poster hängt an der Wand, das Formular daneben
+   PICTURE das echte Poster; Karte darin verschieben, zoomen, anklicken
+   COLOUR Papierweiß, Fast-Schwarz, Wandgrau
+   TYPE   Systemschrift fürs Formular; Montserrat und Crimson Text (eingebettet, OFL) aufs Poster
+   LAYOUT Laptop: Formular links, Wand rechts. Handy: Wand oben, Formular darunter, Download klebt unten */
+:root{color-scheme:light dark;--wall:light-dark(#e3e2df,#1c1c1c);--panel:light-dark(#fff,#121212);--ink:light-dark(#141414,#ededed);--mute:light-dark(#6b6b6b,#9d9d9d);--line:light-dark(#e4e4e2,#2c2c2c);--soft:light-dark(#f4f4f2,#1b1b1b)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--panel);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.app{display:grid;grid-template-columns:minmax(310px,380px) minmax(0,1fr);height:100%}
+</style>
+</head>
+<body>
+<div class="app">
+
+<style>
+.panel{display:grid;grid-template-rows:minmax(0,1fr) auto auto;border-right:1px solid var(--line);min-height:0;height:100%}
+.scroll{overflow-y:auto;overscroll-behavior:contain}
+.nav{display:none}
+.top{padding:24px 24px 18px}
+.brand{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.brand .bear{height:66px;width:auto;flex:none;display:block}
+.brand h1{margin:0 0 2px;font:700 34px/1 PMont,system-ui,sans-serif;letter-spacing:-.035em;color:light-dark(#4a4b4f,#ededed);display:flex;align-items:flex-start;gap:5px}
+.brand sup{font:700 10px/1 PMont,system-ui,sans-serif;letter-spacing:.08em;background:#FFB8D2;color:#4a4b4f;padding:4px 6px 3px;border-radius:999px;margin-top:-6px}
+.top p{margin:0;color:var(--mute);font-size:15px;text-wrap:pretty}
+.sec{padding:18px 24px 20px;border-top:1px solid var(--line)}
+.sec h2{font-size:15px;font-weight:650;margin:0 0 10px}
+.f{display:block;font-size:13px;font-weight:500;color:var(--mute);margin:12px 0 5px}
+.sec h2+.f{margin-top:0}
+input[type=text],input[type=search],select{width:100%;font:inherit;font-size:16px;padding:9px 12px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23777' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;padding-right:34px;cursor:pointer}
+input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px;padding:3px;border:1px solid var(--line);border-radius:11px;background:var(--soft)}
+.seg button{display:flex;align-items:center;justify-content:center;gap:7px;font:inherit;font-size:14px;border:0;border-radius:8px;background:transparent;color:var(--ink);min-height:38px;padding:6px;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--panel);font-weight:600;box-shadow:0 0 0 1px var(--line),0 1px 2px rgba(0,0,0,.08)}
+.seg button:disabled{opacity:.35;cursor:default}
+.seg svg{flex:none}
+.hintline{font-size:13px;color:var(--mute);margin:7px 0 0;display:flex;gap:8px;flex-wrap:wrap;align-items:baseline}
+.link{font:inherit;font-size:13px;background:none;border:0;padding:0;color:var(--ink);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.fmtrow{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:10px}
+.fmtrow .seg button{padding:4px}
+.sws{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.cc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.cc[hidden]{display:none}
+.cc label{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:10px;padding:5px 8px;cursor:pointer}
+.cc input{width:26px;height:26px;border:0;padding:0;background:none;cursor:pointer;flex:none}
+.cc input::-webkit-color-swatch-wrapper{padding:0}.cc input::-webkit-color-swatch{border:1px solid var(--line);border-radius:6px}
+.sw{font:inherit;font-size:13px;background:none;border:0;padding:0;color:var(--ink);cursor:pointer;text-align:center}
+.sw svg{display:block;width:100%;aspect-ratio:36/46;border-radius:7px;box-shadow:0 0 0 1px var(--line);margin-bottom:5px}
+.sw[aria-pressed=true] svg{box-shadow:0 0 0 2px var(--ink)}
+.sw[aria-pressed=true]{font-weight:600}
+#symrow[hidden]{display:none}
+#sym button{padding:4px}
+.checks{display:flex;flex-wrap:wrap;gap:2px 22px;margin-top:12px}
+.checks label{display:flex;align-items:center;gap:8px;min-height:36px;font-size:14px;cursor:pointer}
+.checks input{width:18px;height:18px;accent-color:var(--ink);margin:0}
+</style>
+<aside class="panel">
+ <div class="scroll" id="scroll">
+ <div class="step" data-title="Ort">
+  <header class="top">
+    <div class="brand"><h1><a href="../" style="color:inherit;text-decoration:none">Mapelier</a><sup>BETA</sup></h1></div>
+    <p>Erstelle kostenlos Karten von deinen Lieblingsorten – für dich oder deine Liebsten.</p>
+  </header>
+
+<style>
+.search{position:relative}
+input[type=search]::-webkit-search-cancel-button{filter:grayscale(1);opacity:.6;cursor:pointer}
+.search input{padding-left:40px;background:var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%23777' stroke-width='1.8'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='M12.5 12.5L17 17'/%3E%3C/svg%3E") no-repeat 13px center}
+.dd{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;list-style:none;margin:0;padding:5px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.16);max-height:340px;overflow-y:auto}
+.dd button{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;font:inherit;background:none;color:var(--ink);border:0;border-radius:8px;padding:8px 10px;cursor:pointer}
+.dd button[aria-selected=true]{background:var(--soft)}
+.dd svg{flex:none;margin-top:3px;color:var(--mute)}
+.dd b{display:block;font-weight:600}
+.dd span{display:block;font-size:13px;color:var(--mute)}
+.dd .muted{font-size:13px;color:var(--mute);padding:9px 10px}
+</style>
+  <section class="sec">
+    <h2>Ort</h2>
+    <form id="sf" class="search" role="search" autocomplete="off">
+      <input id="q" type="search" placeholder="Stadt oder Adresse eingeben" aria-label="Ort suchen" aria-autocomplete="list" aria-controls="dd" aria-expanded="false" enterkeyhint="search">
+      <ul id="dd" class="dd" role="listbox" hidden></ul>
+    </form>
+  </section>
+ </div>
+
+  <section class="sec step" data-title="Text">
+    <h2>Text</h2>
+    <label class="f" for="t">Titel</label>
+    <input id="t" type="text" maxlength="40">
+    <label class="f" for="s">Untertitel</label>
+    <input id="s" type="text" maxlength="60">
+    <span class="f">Schreibweise</span>
+    <div class="seg" id="up"><button type="button" data-v="1">GROSSBUCHSTABEN</button><button type="button" data-v="0">Wie eingegeben</button></div>
+    <label class="f" for="c">Koordinaten</label>
+    <input id="c" type="text" maxlength="60">
+    <p class="hintline"><span id="chint">Klicke in die Karte, um eine Koordinate auszuwählen.</span><button type="button" id="creset" class="link" hidden>Kartenmitte verwenden</button></p>
+    <div id="symrow" hidden>
+      <span class="f">Symbol</span>
+      <div class="seg" id="sym" aria-label="Symbol">
+        <button type="button" data-v="none" title="Kein Symbol">Keins</button>
+        <button type="button" data-v="dot" aria-label="Punkt" title="Punkt"><svg width="18" height="18" viewBox="0 0 24 24"><path id="i-dot" fill="currentColor"/></svg></button>
+        <button type="button" data-v="heart" aria-label="Herz" title="Herz"><svg width="18" height="18" viewBox="0 0 24 24"><path id="i-heart" fill="currentColor"/></svg></button>
+        <button type="button" data-v="star" aria-label="Stern" title="Stern"><svg width="18" height="18" viewBox="0 0 24 24"><path id="i-star" fill="currentColor"/></svg></button>
+        <button type="button" data-v="pin" aria-label="Pin" title="Pin"><svg width="18" height="18" viewBox="0 0 24 24"><path id="i-pin" fill="currentColor" fill-rule="evenodd"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec step" data-title="Format">
+    <h2>Format</h2>
+    <div class="fmtrow">
+      <select id="fmt" aria-label="Format"></select>
+      <div class="seg" id="orient" aria-label="Ausrichtung">
+        <button type="button" data-v="p" aria-label="Hochformat" title="Hochformat"><svg width="14" height="18" viewBox="0 0 14 18"><rect x="1" y="1" width="12" height="16" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <button type="button" data-v="l" aria-label="Querformat" title="Querformat"><svg width="18" height="14" viewBox="0 0 18 14"><rect x="1" y="1" width="16" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec step" data-title="Stil">
+    <h2>Stil</h2>
+    <div class="sws" id="theme" aria-label="Farbe"></div>
+    <div class="cc" id="cc" hidden>
+      <label>Papier <input type="color" id="ccbg"></label>
+      <label>Straßen <input type="color" id="ccroad"></label>
+      <label>Wasser <input type="color" id="ccwater"></label>
+    </div>
+    <span class="f">Layout</span>
+    <div class="seg" id="lay">
+      <button type="button" data-v="klassisch"><svg width="12" height="16" viewBox="0 0 12 16"><rect x=".75" y=".75" width="10.5" height="14.5" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="2.5" y="2.5" width="7" height="7.5" fill="currentColor" opacity=".45"/><rect x="3.5" y="12" width="5" height="1.3" fill="currentColor"/></svg>Klassisch</button>
+      <button type="button" data-v="voll"><svg width="12" height="16" viewBox="0 0 12 16"><rect x=".75" y=".75" width="10.5" height="14.5" fill="currentColor" opacity=".45" stroke="currentColor" stroke-width="1.2"/><rect x="3.5" y="12" width="5" height="1.3" fill="currentColor"/></svg>Vollbild</button>
+      <button type="button" data-v="kreis"><svg width="12" height="16" viewBox="0 0 12 16"><rect x=".75" y=".75" width="10.5" height="14.5" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="6" cy="6.5" r="3.6" fill="currentColor" opacity=".45"/><rect x="3.5" y="12" width="5" height="1.3" fill="currentColor"/></svg>Kreis</button>
+    </div>
+    <span class="f">Schrift</span>
+    <div class="seg" id="font">
+      <button type="button" data-v="modern" style="font-family:PMont,sans-serif;font-weight:500;letter-spacing:.06em">MODERN</button>
+      <button type="button" data-v="klassisch" style="font-family:PSerif,serif;font-weight:600;font-size:16px;letter-spacing:.06em">KLASSISCH</button>
+      <button type="button" data-v="leicht" style="font-family:PMont,sans-serif;font-weight:300;letter-spacing:.14em">LEICHT</button>
+    </div>
+  </section>
+
+  <section class="sec step" data-title="Details">
+    <h2>Details</h2>
+      <span class="f">Linien</span>
+      <div class="seg" id="lw"><button type="button" data-v="0.7">Fein</button><button type="button" data-v="1">Normal</button><button type="button" data-v="1.5">Kräftig</button></div>
+      <p class="hintline" id="lwhint" hidden>Großer Ausschnitt: Im Druck wirken die Linien jetzt sehr fein. Mit „Kräftig“ bleiben sie gut sichtbar.</p>
+      <div class="checks">
+        <label><input type="checkbox" id="bld"> Gebäude</label>
+        <label><input type="checkbox" id="park"> Grünflächen</label>
+      </div>
+  </section>
+ </div>
+
+<style>
+.dl{background:var(--panel);border-top:1px solid var(--line);padding:14px 24px 12px;box-shadow:0 -8px 20px -16px rgba(0,0,0,.25)}
+.out{display:grid;grid-template-columns:auto auto auto;justify-content:space-between;gap:10px;margin:0 0 12px;padding:10px 14px;border-radius:12px;background:var(--soft)}
+.out div{white-space:nowrap}
+.out span{display:block;font-size:11.5px;color:var(--mute);margin-bottom:1px}
+.out b{display:block;font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums}
+.out em{display:block;font-style:normal;font-size:12px;color:var(--mute)}
+.dlrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.share{display:flex;align-items:center;gap:8px;font:inherit;font-size:15px;font-weight:600;min-height:50px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;font:inherit;font-size:16px;font-weight:600;min-height:50px;border:0;border-radius:12px;background:var(--ink);color:var(--panel);cursor:pointer}
+.btn:disabled{opacity:.6;cursor:progress}
+.stat{font-size:13px;margin:6px 0 0;min-height:19px;color:var(--mute)}
+.stat:empty{min-height:0;margin:0}
+.mh{display:none}
+.mh h2{font-size:15px;font-weight:650;margin:0 0 4px}
+.mh p{margin:0 0 14px;font-size:14px;color:var(--mute)}
+.attr{margin:8px 0 0;font-size:10.5px;line-height:1.4;color:var(--mute);opacity:.75}
+.attr a{text-decoration:none}
+.nav{align-items:center;justify-content:space-between;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--panel)}
+.nav button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:0 16px;border-radius:11px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.nav #next{background:var(--ink);color:var(--panel);border-color:var(--ink);min-width:110px}
+.nav button:disabled{visibility:hidden}
+.dots{display:flex;gap:6px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--ink)}
+</style>
+  <section class="dl" id="dlbox">
+    <div class="mh"><h2>Download</h2><p>Dein Poster wird als PNG in Druckqualität gespeichert, bereit zum Drucken oder Verschenken.</p></div>
+    <div class="out"><div><span>Format</span><b id="oSize"></b><em id="oOr"></em></div><div><span>Auflösung</span><b id="oPx"></b><em>Pixel</em></div><div><span>Qualität</span><b id="oDpi"></b><em>PNG</em></div></div>
+    <div class="dlrow"><button type="button" id="go" class="btn"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 1.5v9M4 7l4 4 4-4M2 14.5h12"/></svg>Poster herunterladen</button><button type="button" id="share" class="share" title="Link zu diesem Poster teilen"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6.5 9.5l3-3"/><path d="M7.5 4.5l1.3-1.3a2.8 2.8 0 0 1 4 4L11.5 8.5"/><path d="M8.5 11.5l-1.3 1.3a2.8 2.8 0 0 1-4-4L4.5 7.5"/></svg>Link</button></div>
+    <p id="stat" class="stat" role="status"></p>
+    <p class="attr">Kartendaten © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL) · <a href="https://openfreemap.org">OpenFreeMap</a> · <a href="https://open-meteo.com">Open-Meteo</a> · <a href="https://nominatim.org">Nominatim</a> · <a href="../datenschutz/">Datenschutz</a></p>
+  </section>
+  <nav class="nav" id="nav"><button type="button" id="back">Zurück</button><div class="dots" id="dots"></div><button type="button" id="next">Weiter</button></nav>
+</aside>
+
+<style>
+.stage{position:relative;background:var(--wall);overflow:hidden;display:grid;place-items:center;padding-bottom:30px}
+.frame{position:relative;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.12),0 18px 40px -16px rgba(0,0,0,.38)}
+.poster{position:absolute;left:0;top:0;transform-origin:0 0;background:#fff}
+#map{position:absolute;overflow:hidden;cursor:crosshair}
+#map .maplibregl-canvas-container.maplibregl-interactive{cursor:crosshair}
+#map .maplibregl-canvas-container.maplibregl-interactive:active{cursor:grabbing}
+#ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.chip{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:max-content;max-width:min(92%,440px);margin:0;padding:7px 14px;border-radius:12px;background:var(--panel);color:var(--ink);font-size:13px;line-height:1.4;box-shadow:0 0 0 1px var(--line),0 4px 14px rgba(0,0,0,.12);text-align:center}
+.hint{position:absolute;bottom:8px;left:0;right:0;margin:0;padding:0 16px;text-align:center;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hint .sm{display:none}
+.priv{position:absolute;right:14px;bottom:9px;font-size:11px;color:var(--mute);opacity:.75;text-decoration:none;z-index:2}
+.priv:hover{text-decoration:underline}
+@media(max-width:760px){
+  .hint .lg{display:none}.hint .sm{display:inline}
+  .priv{display:none}
+  .app{display:flex;flex-direction:column;height:100dvh}
+  .stage{order:-1;flex:1 1 auto;min-height:0;padding-bottom:26px}
+  .panel{flex:none;height:min(46dvh,430px);border-right:0;border-top:1px solid var(--line)}
+  .step{display:none}.step.on{display:block}
+  .step .sec,.sec.step{border-top:0}
+  .top{padding:14px 20px 4px}.brand{margin-bottom:8px}.brand .bear{height:48px}.brand h1{font-size:27px}.top p{font-size:14px}
+  .sec{padding:14px 20px 18px}
+  .dl{display:none;border-top:0;box-shadow:none;padding:16px 20px 14px}.dl.on{display:block}
+  .panel.last .scroll{display:none}
+  .mh{display:block}
+  .nav{display:flex}
+  .dd{position:static;box-shadow:none;margin-top:8px;max-height:none}
+}
+</style>
+<main class="stage" id="stage">
+  <div class="frame" id="frame"><div class="poster" id="poster"><div id="map"></div><canvas id="ov"></canvas></div></div>
+  <p class="chip" id="chip" hidden></p>
+  <a class="priv" href="../datenschutz/">Datenschutz</a>
+  <p class="hint"><span class="lg">Ziehen verschiebt · Scrollen zoomt · Klick setzt die Koordinaten</span><span class="sm">Ziehen · zwei Finger zoomen · Tippen = Koordinaten</span></p>
+</main>
+</div>
+
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const dec = n => String(n).replace('.', ',');
+const rgba = (h, a) => { const n = parseInt(h.slice(1), 16); return `rgba(${n >> 16},${n >> 8 & 255},${n & 255},${a})`; };
+
+/* ---------- Daten ---------- */
+const THEMES = {
+  weiss:    {n:'Weiß',     bg:'#ffffff', road:'#1b1b1b', water:'#e2e2e2', park:'#f2f2f2', build:'#e9e9e9', text:'#111111'},
+  farbig:   {n:'Farbig',   bg:'#ffffff', road:'#56606a', water:'#cfe3ee', park:'#dfeccf', build:'#efe7da', text:'#2a2e33'},
+  kontrast: {n:'Kontrast', bg:'#ffffff', road:'#2a2a2a', water:'#141414', park:'#efefef', build:'#e6e6e6', text:'#111111'},
+  schwarz:  {n:'Schwarz',  bg:'#121212', road:'#e8e8e8', water:'#2d2d2d', park:'#1a1a1a', build:'#202020', text:'#f1f1f1'}
+};
+const FONTS = {
+  modern:    {t:'500 {s}px PMont, sans-serif', tt:.34, tm:1,    s:'400 {s}px PMont, sans-serif', st:.3,  c:'400 {s}px PMont, sans-serif', ct:.12},
+  klassisch: {t:'600 {s}px PSerif, serif',     tt:.16, tm:1.12, s:'400 {s}px PSerif, serif',     st:.24, c:'400 {s}px PSerif, serif',     ct:.08},
+  leicht:    {t:'300 {s}px PMont, sans-serif', tt:.5,  tm:1,    s:'300 {s}px PMont, sans-serif', st:.36, c:'300 {s}px PMont, sans-serif', ct:.16}
+};
+const mix = (a, b, t) => { const x = parseInt(a.slice(1), 16), y = parseInt(b.slice(1), 16); const c = s => Math.round(((x >> s) & 255) * (1 - t) + ((y >> s) & 255) * t); return '#' + ((c(16) << 16) | (c(8) << 8) | c(0)).toString(16).padStart(6, '0'); };
+function customTheme() { const {bg, road, water} = st.cc; return {n: 'Eigene', bg, road, water, park: mix(bg, '#7fa86a', .14), build: mix(bg, road, .08), text: road}; }
+function TH() { return st.theme === 'eigen' ? customTheme() : THEMES[st.theme]; }
+/* Straßenklassen der OpenMapTiles-Daten: [id, Klassen, Grundbreite, Deckkraft] */
+const ROADS = [
+  ['path', ['path','track'], .35, .7], ['service', ['service'], .5, 1], ['minor', ['minor'], .9, 1],
+  ['tertiary', ['tertiary'], 1.2, 1], ['secondary', ['secondary'], 1.5, 1], ['primary', ['primary','trunk'], 1.9, 1], ['motorway', ['motorway'], 2.4, 1]
+];
+const FORMATS = [
+  ['Foto', [['10x15',10,15],['13x18',13,18],['20x30',20,30]]],
+  ['Poster', [['30x40',30,40],['40x50',40,50],['50x70',50,70],['60x90',60,90],['70x100',70,100]]],
+  ['DIN', [['A4',21,29.7],['A3',29.7,42],['A2',42,59.4],['A1',59.4,84.1]]],
+  ['Quadrat', [['30x30',30,30],['50x50',50,50]]]
+];
+/* Symbole im 24er-Raster; ay = Ankerpunkt (Spitze beim Pin, sonst Mitte) */
+const SYMS = {
+  none: null,
+  dot:   {d: 'M12 4.5a7.5 7.5 0 1 1 0 15a7.5 7.5 0 1 1 0-15zm0 3.2a4.3 4.3 0 1 0 0 8.6a4.3 4.3 0 1 0 0-8.6zm0 1.8a2.5 2.5 0 1 1 0 5a2.5 2.5 0 1 1 0-5z', ay: 12},
+  heart: {d: 'M12 21s-7.6-4.7-9.7-9.4C.9 8.3 3 4.6 6.6 4.6c2.2 0 3.8 1.3 5.4 3.3 1.6-2 3.2-3.3 5.4-3.3 3.6 0 5.7 3.7 4.3 7C19.6 16.3 12 21 12 21z', ay: 12.8},
+  star:  {d: 'M12 2.3l2.95 6.1 6.7.85-4.95 4.65 1.3 6.65L12 17.25l-5.95 3.3 1.3-6.65L2.4 9.25l6.65-.85z', ay: 12},
+  pin:   {d: 'M12 22.5s7.2-6.8 7.2-12.4a7.2 7.2 0 0 0-14.4 0c0 5.6 7.2 12.4 7.2 12.4zm0-15.2a2.8 2.8 0 1 1 0 5.6a2.8 2.8 0 1 1 0-5.6z', ay: 22.5}
+};
+const FMT = {}, fmtSel = $('fmt');
+for (const [grp, items] of FORMATS) {
+  const og = document.createElement('optgroup'); og.label = grp;
+  for (const [id, w, h] of items) {
+    FMT[id] = {id, w, h, label: grp === 'DIN' ? `${id} · ${dec(w)} × ${dec(h)} cm` : `${w} × ${h} cm`};
+    const o = document.createElement('option'); o.value = id; o.textContent = FMT[id].label; og.appendChild(o);
+  }
+  fmtSel.appendChild(og);
+}
+
+/* ---------- Zustand ---------- */
+const DMIN = 60, DMAX = 120;   /* logischer Maßstab: höher = größerer Ausschnitt bei voller Straßendichte */
+const DEF = {title:'Hamburg', sub:'Deutschland', coords:'', cmode:'center', cpt:null, fmt:'30x40', orient:'p', theme:'weiss', layout:'klassisch', font:'modern', lw:'1', det:60, bld:false, park:true, sym:'none', up:'1', cc:{bg:'#fffdf8', road:'#3d4b5c', water:'#bcd7e6'}, center:[9.9937, 53.5511], zoom:13.3};
+const st = {...DEF};
+try { Object.assign(st, JSON.parse(localStorage.getItem('mapelier') || '{}')); } catch (e) {}
+if (!FMT[st.fmt]) st.fmt = DEF.fmt;
+/* geteilter Link: ?s=… überschreibt den Zustand einmalig */
+const SHARE_KEYS = ['title','sub','coords','cmode','cpt','fmt','orient','theme','layout','font','lw','det','bld','park','sym','up','cc','center','zoom'];
+const b64e = o => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const b64d = t => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))));
+let fromLink = false;
+try { const q = new URLSearchParams(location.search).get('s'); if (q) { const o = b64d(q); for (const k of SHARE_KEYS) if (k in o) st[k] = o[k]; fromLink = true; history.replaceState(null, '', location.pathname + location.hash); } } catch (e) {}
+if (!TH() && st.theme !== 'eigen') st.theme = DEF.theme;
+if (!st.cc || !/^#[0-9a-f]{6}$/i.test(st.cc.bg + '') ) st.cc = {...DEF.cc};
+st.up = String(st.up) === '0' ? '0' : '1';
+if (!['0.7','1','1.5'].includes(String(st.lw))) st.lw = DEF.lw;
+if (!(st.sym in SYMS)) st.sym = DEF.sym;
+st.det = Math.min(DMAX, Math.max(DMIN, +st.det || DMIN));
+let saveT = 0;
+const save = () => { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem('mapelier', JSON.stringify(st)); } catch (e) {} }, 300); };
+
+/* Grenzen des Browsers für große Bilder */
+const MAXD = (() => { try { const c = document.createElement('canvas'), gl = c.getContext('webgl2') || c.getContext('webgl'); if (!gl) return 4096; const v = Math.min(gl.getParameter(gl.MAX_RENDERBUFFER_SIZE), gl.getParameter(gl.MAX_TEXTURE_SIZE), 16384); const x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); return v; } catch (e) { return 4096; } })();
+const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const MAXA = IOS ? 16e6 : 100e6;
+
+/* ---------- Text & Geometrie ---------- */
+const mctx = document.createElement('canvas').getContext('2d');
+const fs = (tpl, s) => tpl.replace('{s}', s.toFixed(2));
+function spacedW(ctx, txt, tr) { const a = [...txt]; let w = 0; for (const ch of a) w += ctx.measureText(ch).width; return w + tr * Math.max(0, a.length - 1); }
+function spaced(ctx, txt, cx, y, tr) {
+  const a = [...txt], ws = a.map(ch => ctx.measureText(ch).width);
+  let x = cx - (ws.reduce((p, q) => p + q, 0) + tr * Math.max(0, a.length - 1)) / 2;
+  a.forEach((ch, i) => { ctx.fillText(ch, x, y); x += ws[i] + tr; });
+}
+function dms(v, p, n) {
+  const h = v >= 0 ? p : n; v = Math.abs(v);
+  let d = Math.floor(v), mf = (v - d) * 60, m = Math.floor(mf), s = Math.round((mf - m) * 60);
+  if (s === 60) { s = 0; m++; } if (m === 60) { m = 0; d++; }
+  return `${d}°${String(m).padStart(2,'0')}′${String(s).padStart(2,'0')}″${h}`;
+}
+let map = null;
+const fmtLL = (lat, lng) => `${dms(lat,'N','S')} / ${dms(((lng + 540) % 360) - 180,'E','W')}`;
+function coordText() {
+  if (st.cmode === 'manual') return st.coords;
+  if (st.cmode === 'point' && st.cpt) return fmtLL(st.cpt[1], st.cpt[0]);
+  const c = map ? map.getCenter() : {lat: st.center[1], lng: st.center[0]};
+  return fmtLL(c.lat, c.lng);
+}
+
+function textItems(u, maxW) {
+  const F = FONTS[st.font], it = [];
+  const add = (txt, size, tpl, tr, gap) => {
+    mctx.font = fs(tpl, size);
+    const w = spacedW(mctx, txt, tr * size);
+    if (w > maxW) size *= maxW / w;
+    it.push({txt, size, tpl, tr, gap, h: size * .72});
+  };
+  const T = st.title.trim(), S = st.sub.trim(), C = coordText().trim();
+  const up = st.up === '1', serif = st.font === 'klassisch';
+  const caps = x => up ? x.replace(/ß/g, serif ? 'SS' : 'ẞ').toUpperCase() : x;
+  if (T) add(caps(T), .088 * u * F.tm, F.t, up ? F.tt : F.tt * .12, .05 * u);
+  if (S) add(caps(S), .027 * u, F.s, up ? F.st : F.st * .3, .032 * u);
+  if (C) { if (it.length) it.push({rule: true, w: .07 * u, h: Math.max(.0016 * u, .6), gap: .032 * u}); add(C, .021 * u, F.c, F.ct, 0); }
+  return it;
+}
+/* Höhe des Textblocks hängt nur von Schrift und Zeilen ab, nicht vom Inhalt: die Karte springt beim Tippen nicht */
+function blockH(u, F = FONTS[st.font]) {
+  const hasT = !!st.title.trim(), hasS = !!st.sub.trim(), hasC = !!coordText().trim();
+  const parts = [];
+  if (hasT) parts.push([.088 * u * F.tm * .72, .05 * u]);
+  if (hasS) parts.push([.027 * u * .72, .032 * u]);
+  if (hasC) { if (parts.length) parts.push([Math.max(.0016 * u, .6), .032 * u]); parts.push([.021 * u * .72, 0]); }
+  return parts.reduce((a, [h, g], i) => a + h + (i < parts.length - 1 ? g : 0), 0);
+}
+
+function geo() {
+  const f = FMT[st.fmt];
+  let cw = f.w, ch = f.h;
+  if (st.orient === 'l' ? cw < ch : cw > ch) [cw, ch] = [ch, cw];
+  const A = 1800 * 2400 * (st.det / 60) ** 2;
+  const W = Math.round(Math.sqrt(A * cw / ch)), H = Math.round(Math.sqrt(A * ch / cw));
+  const u = Math.min(W, H * .75), m = .075 * u, bh = blockH(u), bmax = blockH(u, {tm: 1.12});  /* Platz für die größte Schrift: Karte springt beim Schriftwechsel nicht */
+  const g = {f, cw, ch, W, H, u, m, fade: null, circle: false};
+  if (st.layout === 'voll') {
+    g.map = {x: 0, y: 0, w: W, h: H};
+    g.text = H - 1.15 * m - bh;
+    if (bh > 0) { const top = H - 1.15 * m - bmax; g.fade = [top - .26 * u, top - .05 * u]; }
+  } else {
+    const band = bmax + 2.2 * m, mw = Math.round(W - 2 * m), mh = Math.round(H - m - band), mx = Math.round(m);
+    if (st.layout === 'kreis') { const d = Math.min(mw, mh); g.map = {x: Math.round((W - d) / 2), y: Math.round(mx + (mh - d) / 2), w: d, h: d}; g.circle = true; }
+    else g.map = {x: mx, y: mx, w: mw, h: mh};
+    g.text = H - band + (band - bh) / 2;
+  }
+  g.items = textItems(u, W - 2.6 * m);
+  return g;
+}
+
+function drawSymbol(ctx, g) {
+  const S = SYMS[st.sym];
+  if (!S || !map || st.cmode !== 'point' || !st.cpt) return;
+  const p = map.project(st.cpt), r = g.map, sz = .05 * g.u, T = TH();
+  ctx.save();
+  ctx.beginPath();
+  if (g.circle) ctx.arc(r.x + r.w / 2, r.y + r.h / 2, r.w / 2, 0, Math.PI * 2); else ctx.rect(r.x, r.y, r.w, r.h);
+  ctx.clip();
+  ctx.translate(r.x + p.x, r.y + p.y); ctx.scale(sz / 24, sz / 24); ctx.translate(-12, -S.ay);
+  const path = new Path2D(S.d);
+  ctx.lineJoin = 'round'; ctx.lineWidth = 3; ctx.strokeStyle = T.bg; ctx.stroke(path);
+  ctx.fillStyle = T.text; ctx.fill(path, 'evenodd');
+  ctx.restore();
+}
+function drawCredit(ctx, g) {
+  const T = TH(), r = g.map, pad = g.u * .012;
+  let x = r.x + r.w - pad, y = r.y + r.h - pad;
+  if (g.circle) { const c = Math.SQRT1_2 * r.w / 2; x = r.x + r.w / 2 + c; y = r.y + r.h / 2 + c; }
+  ctx.save();
+  ctx.font = fs('400 {s}px PMont, sans-serif', g.u * .0042); ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic';
+  ctx.lineJoin = 'round'; ctx.lineWidth = g.u * .0016; ctx.strokeStyle = T.bg; ctx.globalAlpha = .8;
+  ctx.strokeText('© OpenStreetMap, ODbL', x, y);
+  ctx.globalAlpha = .45; ctx.fillStyle = T.text; ctx.fillText('© OpenStreetMap, ODbL', x, y);
+  ctx.restore();
+}
+function drawOverlay(ctx, g) {
+  const T = TH();
+  drawSymbol(ctx, g);
+  if (!g.fade) drawCredit(ctx, g);
+  if (g.fade) {
+    const [a, b] = g.fade, gr = ctx.createLinearGradient(0, a, 0, b);
+    gr.addColorStop(0, rgba(T.bg, 0)); gr.addColorStop(.6, rgba(T.bg, .85)); gr.addColorStop(1, rgba(T.bg, 1));
+    ctx.fillStyle = gr; ctx.fillRect(0, a, g.W, b - a);
+    ctx.fillStyle = T.bg; ctx.fillRect(0, b - .5, g.W, g.H - b + .5);
+    drawCredit(ctx, g);
+  }
+  ctx.fillStyle = T.text; ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+  let y = g.text; const cx = g.W / 2;
+  for (const it of g.items) {
+    if (it.rule) { ctx.globalAlpha = .5; ctx.fillRect(cx - it.w / 2, y, it.w, it.h); ctx.globalAlpha = 1; y += it.h + it.gap; continue; }
+    ctx.font = fs(it.tpl, it.size);
+    const base = y + it.h;
+    spaced(ctx, it.txt, cx, base, it.tr * it.size);
+    y = base + it.gap;
+  }
+}
+
+/* ---------- Kartenstil ---------- */
+function buildStyle() {
+  const T = TH(), k = +st.lw * Math.sqrt(st.det / 60);
+  const lw = b => ['interpolate', ['exponential', 1.45], ['zoom'], 8, b * .16 * k, 13, b * k, 18, b * 6.4 * k];
+  const noTunnel = ['!=', ['get', 'brunnel'], 'tunnel'];
+  const round = {'line-cap': 'round', 'line-join': 'round'};
+  const L = [{id: 'bg', type: 'background', paint: {'background-color': T.bg}}];
+  if (st.park) {
+    L.push({id: 'green', type: 'fill', source: 'o', 'source-layer': 'landcover', filter: ['match', ['get', 'class'], ['wood', 'grass'], true, false], paint: {'fill-color': T.park}});
+    L.push({id: 'park', type: 'fill', source: 'o', 'source-layer': 'park', paint: {'fill-color': T.park}});
+  }
+  L.push({id: 'water', type: 'fill', source: 'o', 'source-layer': 'water', filter: ['!=', ['get', 'class'], 'swimming_pool'], paint: {'fill-color': T.water}});
+  L.push({id: 'river', type: 'line', source: 'o', 'source-layer': 'waterway', filter: ['all', noTunnel, ['match', ['get', 'class'], ['river', 'canal'], true, false]], layout: round, paint: {'line-color': T.water, 'line-width': lw(1.6)}});
+  if (st.bld) L.push({id: 'bld', type: 'fill', source: 'o', 'source-layer': 'building', minzoom: 13, paint: {'fill-color': T.build}});
+  for (const [id, cls, b, op] of ROADS)
+    L.push({id: 'r-' + id, type: 'line', source: 'o', 'source-layer': 'transportation', filter: ['all', ['match', ['get', 'class'], cls, true, false], noTunnel], layout: round, paint: {'line-color': T.road, 'line-width': lw(b), 'line-opacity': op}});
+  return {version: 8, sources: {o: {type: 'vector', url: 'https://tiles.openfreemap.org/planet'}}, layers: L};
+}
+
+/* ---------- Vorschau ---------- */
+const stage = $('stage'), frame = $('frame'), poster = $('poster'), mapEl = $('map'), ov = $('ov');
+const tIn = $('t'), sIn = $('s'), cIn = $('c');
+let G = geo(), scale = .3, rectKey = '';
+const dpr = () => window.devicePixelRatio || 1;
+const zoomFor = (lat, span, g = G) => Math.log2(78271.517 * Math.cos(lat * Math.PI / 180) * Math.min(g.map.w, g.map.h) / span);
+
+function fit() {
+  const narrow = stage.clientWidth < 600, pad = narrow ? 14 : 40;
+  const sw = stage.clientWidth - 2 * pad, sh = stage.clientHeight - 30 - 2 * pad;
+  const s = Math.max(.02, Math.min(sw / G.W, sh / G.H));
+  frame.style.width = G.W * s + 'px'; frame.style.height = G.H * s + 'px';
+  poster.style.transform = `scale(${s})`;
+  if (map && map.setPixelRatio && Math.abs(s - scale) > 1e-4) map.setPixelRatio(Math.max(.2, s * dpr()));
+  scale = s;
+}
+function paint() {
+  const k = scale * dpr(), w = Math.max(1, Math.round(G.W * k)), h = Math.max(1, Math.round(G.H * k));
+  if (ov.width !== w || ov.height !== h) { ov.width = w; ov.height = h; }
+  const ctx = ov.getContext('2d');
+  ctx.setTransform(k, 0, 0, k, 0, 0); ctx.clearRect(0, 0, G.W, G.H);
+  drawOverlay(ctx, G);
+}
+function apply(keep) {
+  const old = G; G = geo();
+  const r = G.map, key = [G.W, G.H, r.x, r.y, r.w, r.h, G.circle].join();
+  poster.style.background = TH().bg;
+  if (key !== rectKey) {               /* nur bei geänderter Geometrie die Karte anfassen */
+    rectKey = key;
+    poster.style.width = G.W + 'px'; poster.style.height = G.H + 'px';
+    Object.assign(mapEl.style, {left: r.x + 'px', top: r.y + 'px', width: r.w + 'px', height: r.h + 'px', borderRadius: G.circle ? '50%' : '0'});
+    fit();
+    if (map) {
+      map.resize();
+      if (keep) { const a = Math.min(old.map.w, old.map.h), b = Math.min(r.w, r.h); if (a > 0 && b > 0 && Math.abs(b / a - 1) > .001) map.setZoom(map.getZoom() + Math.log2(b / a)); }
+    }
+  }
+  paint(); info(); lwHint(); save();
+}
+
+/* Detail passt sich der Zoomstufe an: beim Herauszoomen wächst der Maßstab,
+   damit kleine Straßen sichtbar bleiben (Vektordaten liefern sie erst ab Zoom 13). */
+let adjusting = false;
+function autoDetail() {
+  if (adjusting || !map) return;
+  const z = map.getZoom(); let d = st.det;
+  if (z < 13 && d < DMAX) d = Math.min(DMAX, d * 2 ** (13.3 - z));
+  else if (z > 14.3 && d > DMIN) d = Math.max(DMIN, d * 2 ** (13.8 - z));
+  if (Math.abs(d - st.det) < .5) return;
+  adjusting = true; st.det = d; apply(true); restyle(); adjusting = false;
+}
+
+const chip = $('chip'); let err = '', loadT = 0, loadingShown = false;
+function chipUpd() {
+  const low = map && map.getZoom() < 12.95 && st.det >= DMAX - .5;
+  const t = err || (loadingShown ? 'Karte lädt …' : '') || (low ? 'Bei so großen Ausschnitten fehlen kleine Straßen.' : '');
+  chip.textContent = t; chip.hidden = !t;
+}
+let raf = 0;
+function redraw() {
+  if (raf) return;
+  raf = requestAnimationFrame(() => {
+    raf = 0;
+    if (st.cmode === 'center') { G.items = textItems(G.u, G.W - 2.6 * G.m); if (document.activeElement !== cIn) cIn.value = coordText(); }
+    paint();
+  });
+}
+let rs = 0;
+function restyle() { if (!map || rs) return; rs = requestAnimationFrame(() => { rs = 0; map.setStyle(buildStyle()); }); }
+
+function initMap() {
+  if (!window.maplibregl) { err = 'Die Kartenbibliothek konnte nicht geladen werden. Internetverbindung prüfen.'; chipUpd(); return; }
+  try {
+    map = new maplibregl.Map({
+      container: mapEl, style: buildStyle(), center: st.center, zoom: st.zoom,
+      attributionControl: false, dragRotate: false, pitchWithRotate: false, touchPitch: false, doubleClickZoom: false,
+      pixelRatio: Math.max(.2, scale * dpr()), maxCanvasSize: [MAXD, MAXD], minZoom: 3, maxZoom: 18, fadeDuration: 0
+    });
+  } catch (e) { err = 'Dein Browser unterstützt kein WebGL, das für die Karte nötig ist.'; chipUpd(); return; }
+  map.touchZoomRotate.disableRotation();
+  map.keyboard.disableRotation();
+  map.on('move', redraw);
+  map.on('moveend', () => { const c = map.getCenter(); st.center = [c.lng, c.lat]; st.zoom = map.getZoom(); save(); autoDetail(); chipUpd(); });
+  map.on('click', e => { st.cmode = 'point'; st.cpt = [e.lngLat.lng, e.lngLat.lat]; cIn.value = coordText(); cUpd(); apply(false); });
+  map.on('dataloading', () => { if (!loadT && !loadingShown) loadT = setTimeout(() => { loadingShown = true; chipUpd(); }, 600); });
+  map.on('idle', () => { clearTimeout(loadT); loadT = 0; loadingShown = false; err = ''; chipUpd(); });
+  map.on('error', e => { console.warn(e && e.error); if (!map.loaded()) { err = 'Kartendaten konnten nicht geladen werden.'; chipUpd(); } });
+}
+
+/* ---------- Ausgabe ---------- */
+function outSize(g = G) {
+  let dpi = 300;
+  let pw = Math.round(g.cw / 2.54 * dpi), ph = Math.round(g.H * pw / g.W);
+  const lim = Math.min(1, MAXD / pw, MAXD / ph, Math.sqrt(MAXA / (pw * ph)));
+  if (lim < 1) { pw = Math.floor(pw * lim); ph = Math.round(g.H * pw / g.W); dpi *= lim; }
+  return {pw, ph, dpi, capped: lim < 1};
+}
+function info() {
+  const o = outSize(), n = v => v.toLocaleString('de-DE');
+  const sq = G.f.w === G.f.h;
+  $('oSize').textContent = G.f.id.startsWith('A') ? G.f.id + ' · ' + G.f.label.split(' · ')[1].replace(' cm', '') : G.f.label;
+  $('oOr').textContent = sq ? 'Quadrat' : st.orient === 'l' ? 'Querformat' : 'Hochformat';
+  $('oPx').textContent = `${n(o.pw)} × ${n(o.ph)}`;
+  $('oDpi').textContent = `${Math.round(o.dpi)} dpi`;
+  for (const b of $('orient').children) b.disabled = sq;
+}
+function renderMap(g, k) {
+  return new Promise((resolve, reject) => {
+    const box = document.createElement('div');
+    box.style.cssText = `position:fixed;left:-30000px;top:0;width:${g.map.w}px;height:${g.map.h}px;pointer-events:none`;
+    document.body.append(box);
+    let m;
+    try {
+      m = new maplibregl.Map({container: box, style: buildStyle(), center: map.getCenter(), zoom: map.getZoom(), interactive: false, attributionControl: false, preserveDrawingBuffer: true, pixelRatio: k, maxCanvasSize: [MAXD, MAXD], fadeDuration: 0});
+    } catch (e) { box.remove(); reject(e); return; }
+    const done = () => { try { m.remove(); } catch (e) {} box.remove(); };
+    const to = setTimeout(() => { done(); reject(new Error('Zeitüberschreitung')); }, 120000);
+    m.once('idle', () => {
+      clearTimeout(to);
+      const cv = m.getCanvas(), gl = cv.getContext('webgl2') || cv.getContext('webgl');
+      const got = Math.min(cv.width, gl ? gl.drawingBufferWidth : cv.width);
+      resolve({canvas: cv, ratio: Math.min(1, got / (box.clientWidth * k)), done});
+    });
+  });
+}
+function fileName(g) {
+  const s = (st.title || '').toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss')
+    .normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'stadtposter';
+  return `${s}-${g.f.id.toLowerCase()}${g.cw > g.ch ? '-quer' : ''}.png`;
+}
+let exporting = false;
+async function exportImg() {
+  if (!map || exporting) return;
+  exporting = true;
+  const go = $('go'), stat = $('stat');
+  go.disabled = true; stat.textContent = 'Poster wird in voller Auflösung gezeichnet …';
+  try {
+    await document.fonts.ready;
+    const g = geo();
+    let o = outSize(g), k = o.pw / g.W;
+    let r = await renderMap(g, k);
+    if (r.ratio < .98) {
+      r.done(); k *= r.ratio * .97;
+      o = {pw: Math.floor(g.W * k), ph: Math.floor(g.H * k)};
+      r = await renderMap(g, k);
+    }
+    const c = document.createElement('canvas'); c.width = o.pw; c.height = o.ph;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = TH().bg; ctx.fillRect(0, 0, c.width, c.height);
+    ctx.scale(c.width / g.W, c.height / g.H);
+    const mr = g.map;
+    ctx.save();
+    if (g.circle) { ctx.beginPath(); ctx.arc(mr.x + mr.w / 2, mr.y + mr.h / 2, mr.w / 2, 0, Math.PI * 2); ctx.clip(); }
+    ctx.drawImage(r.canvas, mr.x, mr.y, mr.w, mr.h);
+    ctx.restore(); r.done();
+    drawOverlay(ctx, g);
+    const blob = await new Promise(res => c.toBlob(res, 'image/png'));
+    if (!blob) throw new Error('Bild zu groß');
+    const url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url; a.download = fileName(g);
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    track(`download/${g.f.id.toLowerCase()}`, true);
+    stat.textContent = `Fertig: ${a.download}, ${dec((blob.size / 1048576).toFixed(1))} MB`;
+  } catch (e) {
+    console.error(e);
+    stat.textContent = 'Das hat nicht geklappt. Bitte eine niedrigere Qualität wählen.';
+  } finally { exporting = false; go.disabled = false; }
+}
+
+/* ---------- Besucherzählung (GoatCounter, ohne Cookies) ----------
+   Leer lassen = keine Zählung. Sonst den eigenen Code eintragen, z. B. 'mapelier' für https://mapelier.goatcounter.com.
+   Gesendet wird nur: Seitenpfad bzw. Ereignis, Herkunftsseite (nur Domain). Keine Cookies, kein lokaler Speicher. */
+const GOATCOUNTER = 'lars';
+function track(path, isEvent) {
+  if (!GOATCOUNTER || location.protocol === 'file:' || navigator.doNotTrack === '1' || navigator.globalPrivacyControl) return;
+  const q = new URLSearchParams({p: path});
+  if (isEvent) q.set('e', 'true');
+  else { try { if (document.referrer) { const r = new URL(document.referrer); if (r.host !== location.host) q.set('r', r.origin); } } catch (e) {} }
+  q.set('rnd', Math.random().toString(36).slice(2, 8));
+  new Image().src = `https://${GOATCOUNTER}.goatcounter.com/count?${q}`;
+}
+
+/* ---------- Ortssuche ----------
+   Tippen: Orte von Open-Meteo (schnell, ab 2 Zeichen, Präfixsuche).
+   Adressen: Nominatim, nur auf ausdrücklichen Wunsch (Enter oder Zeile „als Adresse suchen“),
+   höchstens 1 Anfrage pro Sekunde laut Nutzungsregeln. */
+const qIn = $('q'), dd = $('dd'), cache = new Map();
+let rows = [], active = -1, acTimer = 0, acCtl = null, lastNomi = 0, busy = false;
+const ICON_PLACE = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 13s4.5-4.2 4.5-7.5a4.5 4.5 0 0 0-9 0C2.5 8.8 7 13 7 13z"/><circle cx="7" cy="5.5" r="1.6"/></svg>';
+const ICON_ADDR = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6" cy="6" r="4.5"/><path d="M9.5 9.5L13 13"/></svg>';
+
+function getJSON(url, ms, ctl) {
+  const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
+  if (ctl) ctl.signal.addEventListener('abort', () => c.abort());
+  return fetch(url, {signal: c.signal}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).finally(() => clearTimeout(t));
+}
+const spanPop = p => p >= 1e6 ? 14000 : p >= 2e5 ? 9000 : p >= 5e4 ? 6000 : p >= 1e4 ? 4000 : 2500;
+function places(q, ctl) {
+  return getJSON('https://geocoding-api.open-meteo.com/v1/search?count=6&language=de&format=json&name=' + encodeURIComponent(q), 3000, ctl)
+    .then(j => (j.results || []).map(r => ({name: r.name, lat: r.latitude, lng: r.longitude, country: r.country || '',
+      detail: [...new Set([r.admin1, r.country].filter(Boolean))].join(', '), span: spanPop(r.population || 0)})));
+}
+const SPAN = {city: 12000, town: 6000, village: 2500, hamlet: 1500, suburb: 3500, borough: 4500, quarter: 2500, neighbourhood: 1800, county: 20000, state: 40000};
+async function addresses(q, ctl) {
+  const wait = 1100 - (Date.now() - lastNomi);
+  if (wait > 0) await new Promise(r => setTimeout(r, wait));
+  lastNomi = Date.now();
+  const j = await getJSON('https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=6&accept-language=de&q=' + encodeURIComponent(q), 8000, ctl);
+  return j.map(x => {
+    const a = x.address || {}, street = [a.road, a.house_number].filter(Boolean).join(' ');
+    const city = a.city || a.town || a.village || a.municipality || '';
+    let span = SPAN[x.addresstype] || 1500;
+    if (x.boundingbox) { const [s, n, w, e] = x.boundingbox.map(Number), es = Math.max(Math.abs(e - w) * 111320 * Math.cos(+x.lat * Math.PI / 180), Math.abs(n - s) * 110540); if (es > 200) span = Math.min(span, es * 1.1); }
+    const isAddr = !!a.road && !SPAN[x.addresstype];
+    return {name: isAddr ? (city || street) : (x.name || x.display_name.split(',')[0]), sub: isAddr ? street : a.country || '', lat: +x.lat, lng: +x.lon, country: a.country || '',
+      detail: isAddr ? [street, city, a.country].filter(Boolean).join(', ') : x.display_name.split(',').slice(1, 4).join(',').trim(), span, addr: isAddr};
+  });
+}
+function render(list, q, msg) {
+  rows = list.map(x => ({kind: 'place', x}));
+  const looksAddr = /\d/.test(q);
+  if (q && q.length >= 3) rows[looksAddr ? 'unshift' : 'push']({kind: 'addr', q});
+  active = rows.length ? 0 : -1;
+  dd.replaceChildren();
+  if (msg) { const l = document.createElement('li'); l.className = 'muted'; l.textContent = msg; dd.append(l); }
+  rows.forEach((r, i) => {
+    const l = document.createElement('li'), b = document.createElement('button'), box = document.createElement('div'), n = document.createElement('b'), d = document.createElement('span');
+    b.type = 'button'; b.tabIndex = -1; b.setAttribute('role', 'option'); b.setAttribute('aria-selected', String(i === active));
+    b.insertAdjacentHTML('afterbegin', r.kind === 'addr' ? ICON_ADDR : ICON_PLACE);
+    if (r.kind === 'addr') { n.textContent = `„${r.q}“ als Adresse suchen`; d.textContent = 'Straße, Hausnummer, Ort'; }
+    else { n.textContent = r.x.name; d.textContent = r.x.detail; }
+    box.append(n, d); b.append(box);
+    b.addEventListener('mousedown', e => e.preventDefault());
+    b.addEventListener('click', () => choose(i));
+    l.append(b); dd.append(l);
+  });
+  dd.hidden = !msg && !rows.length; qIn.setAttribute('aria-expanded', String(!dd.hidden));
+}
+function close() { dd.hidden = true; qIn.setAttribute('aria-expanded', 'false'); }
+function setActive(i) {
+  if (!rows.length) return;
+  active = (i + rows.length) % rows.length;
+  const bs = dd.querySelectorAll('button');
+  bs.forEach((b, j) => b.setAttribute('aria-selected', String(j === active)));
+  bs[active].scrollIntoView({block: 'nearest'});
+}
+function choose(i) { const r = rows[i]; if (!r) return; if (r.kind === 'addr') searchAddr(r.q); else pick(r.x); }
+qIn.addEventListener('input', () => {
+  clearTimeout(acTimer); if (acCtl) acCtl.abort();
+  const q = qIn.value.trim();
+  if (q.length < 2) { close(); return; }
+  const key = 'p:' + q.toLowerCase();
+  if (cache.has(key)) { render(cache.get(key), q); return; }
+  acTimer = setTimeout(() => {
+    acCtl = new AbortController(); const ctl = acCtl;
+    places(q, ctl).then(l => { if (ctl.signal.aborted) return; cache.set(key, l); render(l, q); })
+      .catch(() => { if (!ctl.signal.aborted) render([], q); });
+  }, 120);
+});
+async function searchAddr(q) {
+  clearTimeout(acTimer); if (acCtl) acCtl.abort();
+  const key = 'a:' + q.toLowerCase();
+  if (cache.has(key)) { showAddr(cache.get(key), q); return; }
+  acCtl = new AbortController(); const ctl = acCtl;
+  rows = []; dd.replaceChildren(); const l = document.createElement('li'); l.className = 'muted'; l.textContent = 'Adresse wird gesucht …'; dd.append(l); dd.hidden = false;
+  try { const list = await addresses(q, ctl); if (ctl.signal.aborted) return; cache.set(key, list); showAddr(list, q); }
+  catch (e) { if (!ctl.signal.aborted) { render([], '', 'Die Adresssuche antwortet gerade nicht. Bitte gleich nochmal.'); } }
+}
+function showAddr(list, q) {
+  if (!list.length) { render([], '', 'Keine Adresse gefunden. Mit Ort versuchen, z. B. „Hauptstraße 5, Leipzig“.'); return; }
+  if (list.length === 1) { pick(list[0]); return; }
+  render(list, '');
+}
+$('sf').addEventListener('submit', e => {
+  e.preventDefault();
+  const q = qIn.value.trim(); if (!q) return;
+  if (!dd.hidden && active >= 0) choose(active); else if (q.length >= 3) searchAddr(q);
+});
+qIn.addEventListener('keydown', e => {
+  if (dd.hidden) return;
+  if (e.key === 'ArrowDown') { e.preventDefault(); setActive(active + 1); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
+  else if (e.key === 'Escape') close();
+});
+qIn.addEventListener('blur', () => setTimeout(close, 150));
+qIn.addEventListener('focus', () => { if (rows.length && qIn.value.trim()) { dd.hidden = false; } });
+function pick(x) {
+  if (acCtl) acCtl.abort();
+  st.title = x.name; st.sub = x.addr ? x.sub : x.country;
+  st.cmode = x.addr ? 'point' : 'center'; st.cpt = x.addr ? [x.lng, x.lat] : null;
+  /* Maßstab so wählen, dass der ganze Ort bei voller Straßendichte passt */
+  st.det = DMIN;
+  let g = geo(); const raw = zoomFor(x.lat, x.span, g);
+  if (raw < 13.25) { st.det = Math.min(DMAX, DMIN * 2 ** (13.25 - raw)); g = geo(); }
+  const z = Math.min(17, zoomFor(x.lat, x.span, g));
+  st.center = [x.lng, x.lat]; st.zoom = z;
+  qIn.value = ''; close(); qIn.blur();
+  if (mq.matches && cur === 0) showStep(1);
+  syncInputs();
+  adjusting = true; apply(false); if (map) map.jumpTo({center: st.center, zoom: z}); restyle(); adjusting = false;
+}
+
+/* ---------- Bedienelemente ---------- */
+function seg(id, key, after) {
+  const el = $(id);
+  const upd = () => { for (const b of el.children) b.setAttribute('aria-pressed', String(b.dataset.v === String(st[key]))); };
+  el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled || !el.contains(b) || b.dataset.v === String(st[key])) return; st[key] = b.dataset.v; upd(); after(); });
+  upd(); return upd;
+}
+$('theme').innerHTML = [...Object.entries(THEMES), ['eigen', null]].map(([k, t]) =>
+  `<button type="button" class="sw" data-v="${k}">${swatch(t || customTheme())}${t ? t.n : 'Eigene'}</button>`).join('');
+
+function cUpd() {
+  $('creset').hidden = st.cmode === 'center';
+  $('symrow').hidden = st.cmode !== 'point';
+  $('chint').textContent = st.cmode === 'manual' ? 'Eigener Text.' : 'Klicke in die Karte, um eine Koordinate auszuwählen.';
+}
+function syncInputs() { tIn.value = st.title; sIn.value = st.sub; cIn.value = coordText(); cUpd(); }
+tIn.addEventListener('input', () => { st.title = tIn.value; apply(false); });
+sIn.addEventListener('input', () => { st.sub = sIn.value; apply(false); });
+cIn.addEventListener('input', () => { st.coords = cIn.value; st.cmode = 'manual'; cUpd(); apply(false); });
+$('creset').addEventListener('click', () => { st.cmode = 'center'; st.cpt = null; cIn.value = coordText(); cUpd(); apply(false); });
+const segUpd = {};
+segUpd.up = seg('up', 'up', () => apply(false));
+segUpd.orient = seg('orient', 'orient', () => apply(true));
+segUpd.layout = seg('lay', 'layout', () => apply(true));
+segUpd.font = seg('font', 'font', () => apply(false));
+segUpd.theme = seg('theme', 'theme', () => { $('cc').hidden = st.theme !== 'eigen'; restyle(); apply(false); });
+segUpd.lw = seg('lw', 'lw', () => { restyle(); lwHint(); save(); });
+segUpd.sym = seg('sym', 'sym', () => { paint(); save(); });
+function lwHint() { $('lwhint').hidden = !(st.det > 85 && st.lw !== '1.5'); }
+function swatch(t) { return `<svg viewBox="0 0 36 46" aria-hidden="true"><rect width="36" height="46" fill="${t.bg}"/><path d="M4 6h11v9H4z" fill="${t.park}"/><path d="M4 20c7-3 12 4 28-2v8c-13 4-19-2-28 2z" fill="${t.water}"/><path d="M4 9l28 10M10 4l4 28M24 4l-3 28M4 15l28-6M6 29l26-4" stroke="${t.road}" stroke-width="1" fill="none"/><rect x="11" y="37" width="14" height="2" fill="${t.text}"/><rect x="14" y="41" width="8" height="1" fill="${t.text}" opacity=".6"/></svg>`; }
+function ccSync() {
+  $('ccbg').value = st.cc.bg; $('ccroad').value = st.cc.road; $('ccwater').value = st.cc.water;
+  const b = $('theme').querySelector('[data-v=eigen]'); if (b) b.firstElementChild.outerHTML = swatch(customTheme());
+  $('cc').hidden = st.theme !== 'eigen';
+}
+for (const k of ['bg', 'road', 'water']) $('cc' + k).addEventListener('input', e => { st.cc = {...st.cc, [k]: e.target.value}; ccSync(); restyle(); apply(false); });
+for (const [k, v] of Object.entries(SYMS)) if (v) $('i-' + k).setAttribute('d', v.d);
+fmtSel.value = st.fmt;
+fmtSel.addEventListener('change', () => { st.fmt = fmtSel.value; apply(true); });
+for (const k of ['bld', 'park']) { const el = $(k); el.checked = !!st[k]; el.addEventListener('change', () => { st[k] = el.checked; restyle(); save(); }); }
+$('go').addEventListener('click', exportImg);
+
+/* Teilen: der ganze Entwurf steckt im Link, kein Server nötig */
+$('share').addEventListener('click', async () => {
+  const o = {}; for (const k of SHARE_KEYS) o[k] = st[k];
+  o.center = st.center.map(v => +v.toFixed(5)); o.zoom = +(+st.zoom).toFixed(2); o.det = Math.round(st.det);
+  if (o.cpt) o.cpt = o.cpt.map(v => +v.toFixed(5));
+  const url = location.origin + location.pathname + '?s=' + b64e(o), stat = $('stat');
+  track('share', true);
+  try {
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) { await navigator.share({title: (st.title || 'Mein Poster') + ' · Mapelier', url}); return; }
+    await navigator.clipboard.writeText(url);
+    stat.textContent = location.protocol === 'file:' ? 'Link kopiert. Er funktioniert für andere erst, wenn die Seite online ist.' : 'Link kopiert. Wer ihn öffnet, sieht genau dieses Poster.';
+  } catch (e) { if (e && e.name !== 'AbortError') stat.textContent = 'Kopieren hat nicht geklappt.'; }
+});
+
+
+/* ---------- Schritte (nur Handy) ---------- */
+const steps = [...document.querySelectorAll('.step')], NST = steps.length + 1;
+let cur = 0;
+$('dots').innerHTML = '<i></i>'.repeat(NST);
+function showStep(i) {
+  cur = Math.max(0, Math.min(NST - 1, i));
+  steps.forEach((el, j) => el.classList.toggle('on', j === cur));
+  $('dlbox').classList.toggle('on', cur === NST - 1);
+  document.querySelector('.panel').classList.toggle('last', cur === NST - 1);
+  [...$('dots').children].forEach((d, j) => d.classList.toggle('on', j === cur));
+  $('back').disabled = cur === 0;
+  $('next').hidden = cur === NST - 1;
+  $('next').textContent = cur === NST - 2 ? 'Zum Download' : 'Weiter';
+  $('scroll').scrollTop = 0;
+}
+$('back').addEventListener('click', () => showStep(cur - 1));
+$('next').addEventListener('click', () => { qIn.blur(); showStep(cur + 1); });
+showStep(0);
+
+/* ---------- Start ---------- */
+ccSync();
+track(location.pathname || '/');
+syncInputs(); apply(false); initMap();
+const ro = new ResizeObserver(() => { fit(); paint(); if (map) map.resize(); });
+ro.observe(stage);
+document.fonts.ready.then(() => { G = geo(); paint(); });
+if (matchMedia('(min-width: 761px)').matches) qIn.focus({preventScroll: true});
+const mq = matchMedia('(max-width: 760px)');
+mq.addEventListener('change', () => { fit(); paint(); if (map) map.resize(); });
+window.__poster = {st, geo, outSize, get map() { return map; }};
+}
+</script>
+</body>
+</html>
