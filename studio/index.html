@@ -49,7 +49,7 @@ a{color:inherit}
 .brand sup{font:700 10px/1 PMont,system-ui,sans-serif;letter-spacing:.08em;background:#FFB8D2;color:#4a4b4f;padding:4px 6px 3px;border-radius:999px;margin-top:-6px}
 .top p{margin:0;color:var(--mute);font-size:15px;text-wrap:pretty}
 .sec{padding:18px 24px 20px;border-top:1px solid var(--line)}
-.sec h2{font-size:15px;font-weight:650;margin:0 0 10px}
+.sec h2{font-size:15px;font-weight:650;margin:0 0 12px}
 .f{display:block;font-size:13px;font-weight:500;color:var(--mute);margin:12px 0 5px}
 .sec h2+.f{margin-top:0}
 input[type=text],input[type=search],select{width:100%;font:inherit;font-size:16px;padding:9px 12px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}
@@ -65,10 +65,16 @@ input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visi
 .fmtrow{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:10px}
 .fmtrow .seg button{padding:4px}
 .sws{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.cc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.cc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
 .cc[hidden]{display:none}
-.cc label{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:10px;padding:5px 8px;cursor:pointer}
+.cc label{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:5px 8px 5px 5px;cursor:pointer;min-height:38px;white-space:nowrap;overflow:hidden}
+.cc label:hover{background:var(--soft)}
 .cc input{width:26px;height:26px;border:0;padding:0;background:none;cursor:pointer;flex:none}
+.sh{font-size:13px;font-weight:500;color:var(--mute);margin:16px 0 6px}
+.sh label{cursor:pointer}
+.sh.mo{display:none}
+.dh+.step>.sh.mo+.f{margin-top:0}
+.step:first-of-type>.sh,.dh+.step>.sh{margin-top:0}
 .cc input::-webkit-color-swatch-wrapper{padding:0}.cc input::-webkit-color-swatch{border:1px solid var(--line);border-radius:6px}
 .sw{font:inherit;font-size:13px;background:none;border:0;padding:0;color:var(--ink);cursor:pointer;text-align:center}
 .sw svg{display:block;width:100%;aspect-ratio:36/46;border-radius:7px;box-shadow:0 0 0 1px var(--line);margin-bottom:5px}
@@ -109,30 +115,33 @@ input[type=search]::-webkit-search-cancel-button{filter:grayscale(1);opacity:.6;
   </section>
  </div>
 
-  <section class="sec step" data-title="Text">
-    <h2>Text</h2>
-    <label class="f" for="t">Titel</label>
-    <input id="t" type="text" maxlength="40">
-    <label class="f" for="s">Untertitel</label>
-    <input id="s" type="text" maxlength="60">
-    <span class="f">Schreibweise</span>
-    <div class="seg" id="up"><button type="button" data-v="1">GROSSBUCHSTABEN</button><button type="button" data-v="0">Wie eingegeben</button></div>
-    <label class="f" for="c">Koordinaten</label>
-    <input id="c" type="text" maxlength="60">
-    <p class="hintline"><span id="chint">Klicke in die Karte, um eine Koordinate auszuwählen.</span><button type="button" id="creset" class="link" hidden>Kartenmitte verwenden</button></p>
-    <div id="symrow" hidden>
-      <span class="f">Symbol</span>
-      <div class="seg" id="sym" aria-label="Symbol">
-        <button type="button" data-v="none" title="Kein Symbol">Keins</button>
-        <button type="button" data-v="dot" aria-label="Punkt" title="Punkt"><svg width="18" height="18" viewBox="0 0 24 24"><path id="i-dot" fill="currentColor"/></svg></button>
-        <button type="button" data-v="heart" aria-label="Herz" title="Herz"><svg width="18" height="18" viewBox="0 0 24 24"><path id="i-heart" fill="currentColor"/></svg></button>
-        <button type="button" data-v="star" aria-label="Stern" title="Stern"><svg width="18" height="18" viewBox="0 0 24 24"><path id="i-star" fill="currentColor"/></svg></button>
-        <button type="button" data-v="pin" aria-label="Pin" title="Pin"><svg width="18" height="18" viewBox="0 0 24 24"><path id="i-pin" fill="currentColor" fill-rule="evenodd"/></svg></button>
+  <section class="sec">
+    <h2 class="dh">Text</h2>
+    <div class="step">
+      <h3 class="sh mo">Text</h3>
+      <label class="f" for="t">Titel</label>
+      <input id="t" type="text" maxlength="40">
+      <label class="f" for="s">Untertitel</label>
+      <input id="s" type="text" maxlength="60">
+    </div>
+    <div class="step">
+      <h3 class="sh"><label for="c">Koordinaten</label></h3>
+      <input id="c" type="text" maxlength="60">
+      <p class="hintline"><span id="chint">Klicke in die Karte, um eine Koordinate auszuwählen.</span><button type="button" id="creset" class="link" hidden>Kartenmitte verwenden</button></p>
+      <div id="symrow" hidden>
+        <span class="f">Symbol</span>
+        <div class="seg" id="sym" aria-label="Symbol">
+          <button type="button" data-v="none" title="Kein Symbol">Keins</button>
+          <button type="button" data-v="dot" aria-label="Punkt" title="Punkt"><svg width="18" height="18" viewBox="0 0 24 24"><path id="i-dot" fill="currentColor"/></svg></button>
+          <button type="button" data-v="heart" aria-label="Herz" title="Herz"><svg width="18" height="18" viewBox="0 0 24 24"><path id="i-heart" fill="currentColor"/></svg></button>
+          <button type="button" data-v="star" aria-label="Stern" title="Stern"><svg width="18" height="18" viewBox="0 0 24 24"><path id="i-star" fill="currentColor"/></svg></button>
+          <button type="button" data-v="pin" aria-label="Pin" title="Pin"><svg width="18" height="18" viewBox="0 0 24 24"><path id="i-pin" fill="currentColor" fill-rule="evenodd"/></svg></button>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="sec step" data-title="Format">
+  <section class="sec step">
     <h2>Format</h2>
     <div class="fmtrow">
       <select id="fmt" aria-label="Format"></select>
@@ -143,37 +152,45 @@ input[type=search]::-webkit-search-cancel-button{filter:grayscale(1);opacity:.6;
     </div>
   </section>
 
-  <section class="sec step" data-title="Stil">
-    <h2>Stil</h2>
-    <div class="sws" id="theme" aria-label="Farbe"></div>
-    <div class="cc" id="cc" hidden>
-      <label>Papier <input type="color" id="ccbg"></label>
-      <label>Straßen <input type="color" id="ccroad"></label>
-      <label>Wasser <input type="color" id="ccwater"></label>
+  <section class="sec">
+    <h2 class="dh">Stil</h2>
+    <div class="step">
+      <h3 class="sh">Farbe</h3>
+      <div class="sws" id="theme" aria-label="Farbe"></div>
+      <div class="cc" id="cc" hidden>
+        <label><input type="color" id="ccbg">Papier</label>
+        <label><input type="color" id="ccroad">Straßen</label>
+        <label><input type="color" id="ccwater">Wasser</label>
+        <label><input type="color" id="ccpark">Grün</label>
+        <label><input type="color" id="ccbuild">Gebäude</label>
+        <label><input type="color" id="cctext">Text</label>
+      </div>
     </div>
-    <span class="f">Layout</span>
-    <div class="seg" id="lay">
-      <button type="button" data-v="klassisch"><svg width="12" height="16" viewBox="0 0 12 16"><rect x=".75" y=".75" width="10.5" height="14.5" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="2.5" y="2.5" width="7" height="7.5" fill="currentColor" opacity=".45"/><rect x="3.5" y="12" width="5" height="1.3" fill="currentColor"/></svg>Klassisch</button>
-      <button type="button" data-v="voll"><svg width="12" height="16" viewBox="0 0 12 16"><rect x=".75" y=".75" width="10.5" height="14.5" fill="currentColor" opacity=".45" stroke="currentColor" stroke-width="1.2"/><rect x="3.5" y="12" width="5" height="1.3" fill="currentColor"/></svg>Vollbild</button>
-      <button type="button" data-v="kreis"><svg width="12" height="16" viewBox="0 0 12 16"><rect x=".75" y=".75" width="10.5" height="14.5" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="6" cy="6.5" r="3.6" fill="currentColor" opacity=".45"/><rect x="3.5" y="12" width="5" height="1.3" fill="currentColor"/></svg>Kreis</button>
+    <div class="step">
+      <h3 class="sh">Layout</h3>
+      <div class="seg" id="lay">
+        <button type="button" data-v="klassisch"><svg width="12" height="16" viewBox="0 0 12 16"><rect x=".75" y=".75" width="10.5" height="14.5" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="2.5" y="2.5" width="7" height="7.5" fill="currentColor" opacity=".45"/><rect x="3.5" y="12" width="5" height="1.3" fill="currentColor"/></svg>Klassisch</button>
+        <button type="button" data-v="voll"><svg width="12" height="16" viewBox="0 0 12 16"><rect x=".75" y=".75" width="10.5" height="14.5" fill="currentColor" opacity=".45" stroke="currentColor" stroke-width="1.2"/><rect x="3.5" y="12" width="5" height="1.3" fill="currentColor"/></svg>Vollbild</button>
+        <button type="button" data-v="kreis"><svg width="12" height="16" viewBox="0 0 12 16"><rect x=".75" y=".75" width="10.5" height="14.5" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="6" cy="6.5" r="3.6" fill="currentColor" opacity=".45"/><rect x="3.5" y="12" width="5" height="1.3" fill="currentColor"/></svg>Kreis</button>
+      </div>
+      <span class="f">Font</span>
+      <div class="seg" id="font">
+        <button type="button" data-v="modern" style="font-family:PMont,sans-serif;font-weight:500;letter-spacing:.06em">MODERN</button>
+        <button type="button" data-v="klassisch" style="font-family:PSerif,serif;font-weight:600;font-size:16px;letter-spacing:.06em">KLASSISCH</button>
+        <button type="button" data-v="leicht" style="font-family:PMont,sans-serif;font-weight:300;letter-spacing:.14em">LEICHT</button>
+      </div>
+      <span class="f">Schreibweise</span>
+      <div class="seg" id="up"><button type="button" data-v="1" style="letter-spacing:.06em">GROSS</button><button type="button" data-v="0">Wie eingegeben</button></div>
     </div>
-    <span class="f">Schrift</span>
-    <div class="seg" id="font">
-      <button type="button" data-v="modern" style="font-family:PMont,sans-serif;font-weight:500;letter-spacing:.06em">MODERN</button>
-      <button type="button" data-v="klassisch" style="font-family:PSerif,serif;font-weight:600;font-size:16px;letter-spacing:.06em">KLASSISCH</button>
-      <button type="button" data-v="leicht" style="font-family:PMont,sans-serif;font-weight:300;letter-spacing:.14em">LEICHT</button>
-    </div>
-  </section>
-
-  <section class="sec step" data-title="Details">
-    <h2>Details</h2>
-      <span class="f">Linien</span>
+    <div class="step">
+      <h3 class="sh">Linien</h3>
       <div class="seg" id="lw"><button type="button" data-v="0.7">Fein</button><button type="button" data-v="1">Normal</button><button type="button" data-v="1.5">Kräftig</button></div>
-      <p class="hintline" id="lwhint" hidden>Großer Ausschnitt: Im Druck wirken die Linien jetzt sehr fein. Mit „Kräftig“ bleiben sie gut sichtbar.</p>
+      <p class="hintline" id="lwhint" hidden>Großer Ausschnitt: Im Druck wirken die Linien sehr fein. Mit „Kräftig“ bleiben sie gut sichtbar.</p>
       <div class="checks">
         <label><input type="checkbox" id="bld"> Gebäude</label>
         <label><input type="checkbox" id="park"> Grünflächen</label>
       </div>
+    </div>
   </section>
  </div>
 
@@ -184,8 +201,6 @@ input[type=search]::-webkit-search-cancel-button{filter:grayscale(1);opacity:.6;
 .out span{display:block;font-size:11.5px;color:var(--mute);margin-bottom:1px}
 .out b{display:block;font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums}
 .out em{display:block;font-style:normal;font-size:12px;color:var(--mute)}
-.dlrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
-.share{display:flex;align-items:center;gap:8px;font:inherit;font-size:15px;font-weight:600;min-height:50px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;font:inherit;font-size:16px;font-weight:600;min-height:50px;border:0;border-radius:12px;background:var(--ink);color:var(--panel);cursor:pointer}
 .btn:disabled{opacity:.6;cursor:progress}
 .stat{font-size:13px;margin:6px 0 0;min-height:19px;color:var(--mute)}
@@ -206,7 +221,7 @@ input[type=search]::-webkit-search-cancel-button{filter:grayscale(1);opacity:.6;
   <section class="dl" id="dlbox">
     <div class="mh"><h2>Download</h2><p>Dein Poster wird als PNG in Druckqualität gespeichert, bereit zum Drucken oder Verschenken.</p></div>
     <div class="out"><div><span>Format</span><b id="oSize"></b><em id="oOr"></em></div><div><span>Auflösung</span><b id="oPx"></b><em>Pixel</em></div><div><span>Qualität</span><b id="oDpi"></b><em>PNG</em></div></div>
-    <div class="dlrow"><button type="button" id="go" class="btn"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 1.5v9M4 7l4 4 4-4M2 14.5h12"/></svg>Poster herunterladen</button><button type="button" id="share" class="share" title="Link zu diesem Poster teilen"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6.5 9.5l3-3"/><path d="M7.5 4.5l1.3-1.3a2.8 2.8 0 0 1 4 4L11.5 8.5"/><path d="M8.5 11.5l-1.3 1.3a2.8 2.8 0 0 1-4-4L4.5 7.5"/></svg>Link</button></div>
+    <button type="button" id="go" class="btn"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 1.5v9M4 7l4 4 4-4M2 14.5h12"/></svg>Poster herunterladen</button>
     <p id="stat" class="stat" role="status"></p>
     <p class="attr">Kartendaten © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL) · <a href="https://openfreemap.org">OpenFreeMap</a> · <a href="https://open-meteo.com">Open-Meteo</a> · <a href="https://nominatim.org">Nominatim</a> · <a href="../datenschutz/">Datenschutz</a></p>
   </section>
@@ -231,11 +246,17 @@ input[type=search]::-webkit-search-cancel-button{filter:grayscale(1);opacity:.6;
   .priv{display:none}
   .app{display:flex;flex-direction:column;height:100dvh}
   .stage{order:-1;flex:1 1 auto;min-height:0;padding-bottom:26px}
-  .panel{flex:none;height:min(46dvh,430px);border-right:0;border-top:1px solid var(--line)}
+  .panel{flex:none;height:clamp(250px,37dvh,330px);border-right:0;border-top:1px solid var(--line);border-radius:18px 18px 0 0;margin-top:-18px;position:relative;z-index:3;box-shadow:0 -10px 24px -18px rgba(0,0,0,.35)}
+  .dh{display:none}
+  .sh,.sh.mo{display:block;font-size:15px;font-weight:650;color:var(--ink);margin:0 0 10px}
   .step{display:none}.step.on{display:block}
+  .scroll>.sec:not(.step):not(:has(.step.on)){display:none}
+  .hint{bottom:26px}
   .step .sec,.sec.step{border-top:0}
-  .top{padding:14px 20px 4px}.brand{margin-bottom:8px}.brand .bear{height:48px}.brand h1{font-size:27px}.top p{font-size:14px}
-  .sec{padding:14px 20px 18px}
+  .top{padding:16px 20px 2px}.brand{margin-bottom:4px}.brand h1{font-size:24px}.top p{font-size:13.5px}
+  .sec{padding:14px 20px 16px}
+  .step .f:first-of-type{margin-top:0}
+  .stage{padding-bottom:40px}
   .dl{display:none;border-top:0;box-shadow:none;padding:16px 20px 14px}.dl.on{display:block}
   .panel.last .scroll{display:none}
   .mh{display:block}
@@ -249,6 +270,33 @@ input[type=search]::-webkit-search-cancel-button{filter:grayscale(1);opacity:.6;
   <a class="priv" href="../datenschutz/">Datenschutz</a>
   <p class="hint"><span class="lg">Ziehen verschiebt · Scrollen zoomt · Klick setzt die Koordinaten</span><span class="sm">Ziehen · zwei Finger zoomen · Tippen = Koordinaten</span></p>
 </main>
+</div>
+
+<style>
+.thx{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;background:rgba(20,20,20,.28);opacity:0;transition:opacity .2s}
+.thx.on{opacity:1}
+.thx[hidden]{display:none}
+.twrap{position:relative;width:min(380px,100%)}
+.tcard{position:relative;z-index:1;width:100%;background:var(--panel);color:var(--ink);border-radius:20px;padding:30px 28px 22px;text-align:center;box-shadow:0 24px 60px -20px rgba(0,0,0,.4);transform:translateY(10px);transition:transform .25s ease}
+.thx.on .tcard{transform:none}
+.thx.on .tbear{transform:translate(-50%,0)}
+.tbear{position:absolute;left:50%;top:-78px;width:60px;height:116px;transform:translate(-50%,18px);object-fit:contain;transition:transform .45s cubic-bezier(.2,.8,.2,1) .08s}
+.tcard h2{font:700 22px/1.2 PMont,system-ui,sans-serif;letter-spacing:-.03em;margin:0 0 10px}
+.tcard p{margin:0 0 22px;color:var(--mute);font-size:15px;line-height:1.55}
+.tact{display:grid;gap:8px}
+.tact .btn{min-height:48px}
+.tact .lk{font:inherit;font-size:14px;background:none;border:0;color:var(--mute);padding:8px;cursor:pointer}
+.tact .lk:hover{color:var(--ink)}
+</style>
+<div class="thx" id="thx" role="dialog" aria-modal="true" aria-labelledby="thx-t" hidden>
+  <div class="twrap">
+  <img class="tbear" alt="" src="data:image/png;base64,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">
+  <div class="tcard">
+    <h2 id="thx-t">Dein Poster ist fertig</h2>
+    <p>Vielen Dank, dass du dieses Open-Source-Projekt unterstützt. Teile Mapelier gerne mit deinen Liebsten.</p>
+    <div class="tact"><button type="button" class="btn" id="thx-share">Mapelier teilen</button><button type="button" class="lk" id="thx-close">Schließen</button></div>
+  </div>
+  </div>
 </div>
 
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
@@ -271,7 +319,7 @@ const FONTS = {
   leicht:    {t:'300 {s}px PMont, sans-serif', tt:.5,  tm:1,    s:'300 {s}px PMont, sans-serif', st:.36, c:'300 {s}px PMont, sans-serif', ct:.16}
 };
 const mix = (a, b, t) => { const x = parseInt(a.slice(1), 16), y = parseInt(b.slice(1), 16); const c = s => Math.round(((x >> s) & 255) * (1 - t) + ((y >> s) & 255) * t); return '#' + ((c(16) << 16) | (c(8) << 8) | c(0)).toString(16).padStart(6, '0'); };
-function customTheme() { const {bg, road, water} = st.cc; return {n: 'Eigene', bg, road, water, park: mix(bg, '#7fa86a', .14), build: mix(bg, road, .08), text: road}; }
+function customTheme() { const c = st.cc; return {n: 'Eigene', bg: c.bg, road: c.road, water: c.water, park: c.park || mix(c.bg, '#7fa86a', .14), build: c.build || mix(c.bg, c.road, .08), text: c.text || c.road}; }
 function TH() { return st.theme === 'eigen' ? customTheme() : THEMES[st.theme]; }
 /* Straßenklassen der OpenMapTiles-Daten: [id, Klassen, Grundbreite, Deckkraft] */
 const ROADS = [
@@ -304,7 +352,7 @@ for (const [grp, items] of FORMATS) {
 
 /* ---------- Zustand ---------- */
 const DMIN = 60, DMAX = 120;   /* logischer Maßstab: höher = größerer Ausschnitt bei voller Straßendichte */
-const DEF = {title:'Hamburg', sub:'Deutschland', coords:'', cmode:'center', cpt:null, fmt:'30x40', orient:'p', theme:'weiss', layout:'klassisch', font:'modern', lw:'1', det:60, bld:false, park:true, sym:'none', up:'1', cc:{bg:'#fffdf8', road:'#3d4b5c', water:'#bcd7e6'}, center:[9.9937, 53.5511], zoom:13.3};
+const DEF = {title:'Hamburg', sub:'Deutschland', coords:'', cmode:'center', cpt:null, fmt:'30x40', orient:'p', theme:'weiss', layout:'klassisch', font:'modern', lw:'1', det:60, bld:false, park:true, sym:'none', up:'1', cc:{bg:'#fffdf8', road:'#3d4b5c', water:'#bcd7e6', park:'#e2ebd6', build:'#eee8de', text:'#2f3a47'}, center:[9.9937, 53.5511], zoom:13.3};
 const st = {...DEF};
 try { Object.assign(st, JSON.parse(localStorage.getItem('mapelier') || '{}')); } catch (e) {}
 if (!FMT[st.fmt]) st.fmt = DEF.fmt;
@@ -315,7 +363,8 @@ const b64d = t => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.rep
 let fromLink = false;
 try { const q = new URLSearchParams(location.search).get('s'); if (q) { const o = b64d(q); for (const k of SHARE_KEYS) if (k in o) st[k] = o[k]; fromLink = true; history.replaceState(null, '', location.pathname + location.hash); } } catch (e) {}
 if (!TH() && st.theme !== 'eigen') st.theme = DEF.theme;
-if (!st.cc || !/^#[0-9a-f]{6}$/i.test(st.cc.bg + '') ) st.cc = {...DEF.cc};
+if (!st.cc || !/^#[0-9a-f]{6}$/i.test(st.cc.bg + '')) st.cc = {...DEF.cc};
+for (const k in DEF.cc) if (!/^#[0-9a-f]{6}$/i.test(st.cc[k] + '')) st.cc[k] = DEF.cc[k];
 st.up = String(st.up) === '0' ? '0' : '1';
 if (!['0.7','1','1.5'].includes(String(st.lw))) st.lw = DEF.lw;
 if (!(st.sym in SYMS)) st.sym = DEF.sym;
@@ -630,6 +679,7 @@ async function exportImg() {
     setTimeout(() => URL.revokeObjectURL(url), 60000);
     track(`download/${g.f.id.toLowerCase()}`, true);
     stat.textContent = `Fertig: ${a.download}, ${dec((blob.size / 1048576).toFixed(1))} MB`;
+    thanks();
   } catch (e) {
     console.error(e);
     stat.textContent = 'Das hat nicht geklappt. Bitte eine niedrigere Qualität wählen.';
@@ -648,6 +698,25 @@ function track(path, isEvent) {
   q.set('rnd', Math.random().toString(36).slice(2, 8));
   new Image().src = `https://${GOATCOUNTER}.goatcounter.com/count?${q}`;
 }
+
+/* ---------- Danke-Fenster nach dem ersten Download einer Sitzung ---------- */
+function thanks() {
+  try { if (sessionStorage.getItem('mapelier-thx')) return; sessionStorage.setItem('mapelier-thx', '1'); } catch (e) {}
+  const d = $('thx'); d.hidden = false; requestAnimationFrame(() => d.classList.add('on'));
+  setTimeout(() => $('thx-close').focus({preventScroll: true}), 50);
+}
+function thanksClose() { const d = $('thx'); d.classList.remove('on'); setTimeout(() => { d.hidden = true; }, 220); $('go').focus({preventScroll: true}); }
+$('thx-close').addEventListener('click', thanksClose);
+$('thx').addEventListener('click', e => { if (e.target.id === 'thx') thanksClose(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('thx').hidden) thanksClose(); });
+$('thx-share').addEventListener('click', async () => {
+  const url = 'https://lars22.github.io/mapelier/', btn = $('thx-share');
+  track('share-projekt', true);
+  try {
+    if (navigator.share) { await navigator.share({title: 'Mapelier', text: 'Gestalte kostenlos ein Kartenposter deines Lieblingsorts.', url}); return; }
+    await navigator.clipboard.writeText(url); btn.textContent = 'Link kopiert ✓';
+  } catch (e) {}
+});
 
 /* ---------- Ortssuche ----------
    Tippen: Orte von Open-Meteo (schnell, ab 2 Zeichen, Präfixsuche).
@@ -800,30 +869,17 @@ segUpd.sym = seg('sym', 'sym', () => { paint(); save(); });
 function lwHint() { $('lwhint').hidden = !(st.det > 85 && st.lw !== '1.5'); }
 function swatch(t) { return `<svg viewBox="0 0 36 46" aria-hidden="true"><rect width="36" height="46" fill="${t.bg}"/><path d="M4 6h11v9H4z" fill="${t.park}"/><path d="M4 20c7-3 12 4 28-2v8c-13 4-19-2-28 2z" fill="${t.water}"/><path d="M4 9l28 10M10 4l4 28M24 4l-3 28M4 15l28-6M6 29l26-4" stroke="${t.road}" stroke-width="1" fill="none"/><rect x="11" y="37" width="14" height="2" fill="${t.text}"/><rect x="14" y="41" width="8" height="1" fill="${t.text}" opacity=".6"/></svg>`; }
 function ccSync() {
-  $('ccbg').value = st.cc.bg; $('ccroad').value = st.cc.road; $('ccwater').value = st.cc.water;
+  for (const k of ['bg', 'road', 'water', 'park', 'build', 'text']) $('cc' + k).value = st.cc[k];
   const b = $('theme').querySelector('[data-v=eigen]'); if (b) b.firstElementChild.outerHTML = swatch(customTheme());
   $('cc').hidden = st.theme !== 'eigen';
 }
-for (const k of ['bg', 'road', 'water']) $('cc' + k).addEventListener('input', e => { st.cc = {...st.cc, [k]: e.target.value}; ccSync(); restyle(); apply(false); });
+for (const k of ['bg', 'road', 'water', 'park', 'build', 'text']) $('cc' + k).addEventListener('input', e => { st.cc = {...st.cc, [k]: e.target.value}; ccSync(); restyle(); apply(false); });
 for (const [k, v] of Object.entries(SYMS)) if (v) $('i-' + k).setAttribute('d', v.d);
 fmtSel.value = st.fmt;
 fmtSel.addEventListener('change', () => { st.fmt = fmtSel.value; apply(true); });
 for (const k of ['bld', 'park']) { const el = $(k); el.checked = !!st[k]; el.addEventListener('change', () => { st[k] = el.checked; restyle(); save(); }); }
 $('go').addEventListener('click', exportImg);
 
-/* Teilen: der ganze Entwurf steckt im Link, kein Server nötig */
-$('share').addEventListener('click', async () => {
-  const o = {}; for (const k of SHARE_KEYS) o[k] = st[k];
-  o.center = st.center.map(v => +v.toFixed(5)); o.zoom = +(+st.zoom).toFixed(2); o.det = Math.round(st.det);
-  if (o.cpt) o.cpt = o.cpt.map(v => +v.toFixed(5));
-  const url = location.origin + location.pathname + '?s=' + b64e(o), stat = $('stat');
-  track('share', true);
-  try {
-    if (navigator.share && matchMedia('(pointer: coarse)').matches) { await navigator.share({title: (st.title || 'Mein Poster') + ' · Mapelier', url}); return; }
-    await navigator.clipboard.writeText(url);
-    stat.textContent = location.protocol === 'file:' ? 'Link kopiert. Er funktioniert für andere erst, wenn die Seite online ist.' : 'Link kopiert. Wer ihn öffnet, sieht genau dieses Poster.';
-  } catch (e) { if (e && e.name !== 'AbortError') stat.textContent = 'Kopieren hat nicht geklappt.'; }
-});
 
 
 /* ---------- Schritte (nur Handy) ---------- */
