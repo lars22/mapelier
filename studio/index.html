@@ -539,7 +539,7 @@ function paint() {
   ctx.setTransform(k, 0, 0, k, 0, 0); ctx.clearRect(0, 0, G.W, G.H);
   drawOverlay(ctx, G);
 }
-function apply(keep) {
+function apply(keep, pin) {
   const old = G; G = geo();
   const r = G.map, key = [G.W, G.H, r.x, r.y, r.w, r.h, G.circle].join();
   poster.style.background = TH().bg;
@@ -548,7 +548,12 @@ function apply(keep) {
     poster.style.width = G.W + 'px'; poster.style.height = G.H + 'px';
     Object.assign(mapEl.style, {left: r.x + 'px', top: r.y + 'px', width: r.w + 'px', height: r.h + 'px', borderRadius: G.circle ? '50%' : '0'});
     fit();
-    if (map) {
+    if (map && pin && old && old.W === G.W && old.H === G.H) {
+      /* Layoutwechsel: Maßstab bleibt, jeder Punkt bleibt an seiner Stelle – nur der Rahmen ändert sich */
+      const o = old.map, c = map.unproject([r.x + r.w / 2 - o.x, r.y + r.h / 2 - o.y]);
+      map.resize(); map.jumpTo({center: c});
+      if (map.redraw) map.redraw();
+    } else if (map) {
       map.resize();
       if (keep) { const a = Math.min(old.map.w, old.map.h), b = Math.min(r.w, r.h); if (a > 0 && b > 0 && Math.abs(b / a - 1) > .001) map.setZoom(map.getZoom() + Math.log2(b / a)); }
     }
@@ -862,7 +867,7 @@ $('creset').addEventListener('click', () => { st.cmode = 'center'; st.cpt = null
 const segUpd = {};
 segUpd.up = seg('up', 'up', () => apply(false));
 segUpd.orient = seg('orient', 'orient', () => apply(true));
-segUpd.layout = seg('lay', 'layout', () => apply(true));
+segUpd.layout = seg('lay', 'layout', () => apply(true, true));
 segUpd.font = seg('font', 'font', () => apply(false));
 segUpd.theme = seg('theme', 'theme', () => { $('cc').hidden = st.theme !== 'eigen'; restyle(); apply(false); });
 segUpd.lw = seg('lw', 'lw', () => { restyle(); lwHint(); save(); });
