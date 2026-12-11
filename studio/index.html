@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Poster-Editor: Kartenposter gestalten | Mapelier</title>
-<link rel="canonical" href="https://lars22.github.io/mapelier/studio/">
+<link rel="canonical" href="https://mapelier.de/studio/">
 <meta name="description" content="Gestalte kostenlos ein Kartenposter deines Lieblingsorts: Ort suchen, Stil wählen, in Druckqualität herunterladen. Ohne Anmeldung.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mapelier">
 <meta property="og:title" content="Mapelier – Karten deiner Lieblingsorte als Poster">
 <meta property="og:description" content="Ort suchen, Stil wählen, in 300 dpi herunterladen. Kostenlos und ohne Anmeldung.">
-<meta property="og:image" content="https://lars22.github.io/mapelier/og.png">
+<meta property="og:image" content="https://mapelier.de/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -938,7 +938,7 @@ $('thx-close').addEventListener('click', thanksClose);
 $('thx').addEventListener('click', e => { if (e.target.id === 'thx') thanksClose(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('thx').hidden) thanksClose(); });
 $('thx-share').addEventListener('click', async () => {
-  const url = 'https://lars22.github.io/mapelier/', btn = $('thx-share');
+  const url = 'https://mapelier.de/', btn = $('thx-share');
   track('share-projekt', true);
   try {
     if (navigator.share) { await navigator.share({title: 'Mapelier', text: 'Gestalte kostenlos ein Kartenposter deines Lieblingsorts.', url}); return; }

@@ -2,7 +2,7 @@
 
 Kartenposter vom Lieblingsort kostenlos gestalten: Ort wählen, Stil anpassen, in 300 dpi herunterladen.
 
-Live: https://lars22.github.io/mapelier/
+Live: https://mapelier.de/
 
 ## Aufbau
 
