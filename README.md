@@ -18,5 +18,3 @@ Live: https://mapelier.de/
 - Kartenbibliothek: MapLibre GL JS
 - Ortssuche: Open-Meteo (Orte), Nominatim (Adressen)
 - Besucherzählung: GoatCounter (ohne Cookies)
-
-Ein Build-Schritt ist nicht nötig: Die Dateien werden direkt über GitHub Pages ausgeliefert.
