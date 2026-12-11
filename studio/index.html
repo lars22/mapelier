@@ -118,12 +118,12 @@ input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visi
 </nav>
 <aside class="panel">
  <div class="scroll" id="scroll">
- <div class="pane on" data-pane="ort">
- <div class="step" data-title="Ort">
   <header class="top">
     <div class="brand"><h1><a href="../" style="color:inherit;text-decoration:none">Mapelier</a><sup>BETA</sup></h1></div>
     <p>Erstelle kostenlos Karten von deinen Lieblingsorten – für dich oder deine Liebsten.</p>
   </header>
+ <div class="pane on" data-pane="ort">
+ <div class="step" data-title="Ort">
 
 <style>
 .search{position:relative}
@@ -257,6 +257,7 @@ input[type=search]::-webkit-search-cancel-button{filter:grayscale(1);opacity:.6;
 .mh p{margin:0 0 14px;font-size:14px;color:var(--mute)}
 .attr{margin:8px 0 0;font-size:10.5px;line-height:1.4;color:var(--mute);opacity:.75}
 .attr a{text-decoration:none}
+.attr{display:none}
 .nav{align-items:center;justify-content:space-between;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--panel)}
 .nav button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:0 16px;border-radius:11px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
 .nav #next{background:var(--ink);color:var(--panel);border-color:var(--ink);min-width:110px}
@@ -279,10 +280,13 @@ input[type=search]::-webkit-search-cancel-button{filter:grayscale(1);opacity:.6;
 .chip{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:max-content;max-width:min(92%,440px);margin:0;padding:7px 14px;border-radius:12px;background:var(--panel);color:var(--ink);font-size:13px;line-height:1.4;box-shadow:0 0 0 1px var(--line),0 4px 14px rgba(0,0,0,.12);text-align:center}
 .hint{position:absolute;bottom:8px;left:0;right:0;margin:0;padding:0 16px;text-align:center;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hint .sm{display:none}
+.src{position:absolute;left:16px;bottom:9px;margin:0;font-size:11px;color:var(--mute);opacity:.75;z-index:2}
+.src a{color:inherit;text-decoration:none}.src a:hover{text-decoration:underline}
 .priv{position:absolute;right:14px;bottom:9px;font-size:11px;color:var(--mute);opacity:.75;text-decoration:none;z-index:2}
 .priv:hover{text-decoration:underline}
 @media(max-width:760px){
-  .priv{display:none}
+  .priv,.src{display:none}
+  .top{display:none}.panel.first .top{display:block}
   .app{display:flex;flex-direction:column;height:100dvh}
   .stage{order:-1;flex:1 1 auto;min-height:0}
   .rail,.nextp,.how .lg{display:none}
@@ -301,6 +305,7 @@ input[type=search]::-webkit-search-cancel-button{filter:grayscale(1);opacity:.6;
   .sec{padding:14px 20px 16px}
   .step .f:first-of-type{margin-top:0}
   .dl{display:none;padding:14px 20px 16px}.dl.on{display:block}
+  .attr{display:block}
   .eh{font-size:15px;line-height:20px;margin:0 0 10px}
   #ex+.hintline{margin:8px 0 12px;min-height:0}
   #txa>label.f,.fc,.fo{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -316,6 +321,7 @@ input[type=search]::-webkit-search-cancel-button{filter:grayscale(1);opacity:.6;
 <main class="stage" id="stage">
   <div class="frame" id="frame"><div class="poster" id="poster"><div id="map"></div><canvas id="ov"></canvas></div></div>
   <p class="chip" id="chip" hidden></p>
+  <p class="src">Kartendaten © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL) · <a href="https://openfreemap.org">OpenFreeMap</a> · <a href="https://open-meteo.com">Open-Meteo</a> · <a href="https://nominatim.org">Nominatim</a></p>
   <a class="priv" href="../datenschutz/">Datenschutz</a>
 </main>
 </div>
@@ -1146,6 +1152,7 @@ function showStep(i) {
   steps.forEach((el, j) => el.classList.toggle('on', j === cur));
   $('dlbox').classList.toggle('on', cur === NST - 1);
   document.querySelector('.panel').classList.toggle('last', cur === NST - 1);
+  document.querySelector('.panel').classList.toggle('first', cur === 0);
   [...$('dots').children].forEach((d, j) => d.classList.toggle('on', j === cur));
   $('back').disabled = cur === 0;
   $('next').hidden = cur === NST - 1;
