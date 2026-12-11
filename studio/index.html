@@ -1063,7 +1063,10 @@ function pick(x) {
   qIn.value = ''; close(); qIn.blur();
   if (mq.matches && cur === 0) showStep(1);
   syncInputs();
-  adjusting = true; apply(false); if (map) map.jumpTo({center: st.center, zoom: z}); restyle(); adjusting = false;
+  /* Ziel festhalten: apply() kann über map.resize() ein moveend auslösen, das st.center überschreibt */
+  const target = {center: [x.lng, x.lat], zoom: z};
+  adjusting = true; apply(false); if (map) map.jumpTo(target); st.center = target.center; st.zoom = z; restyle(); adjusting = false;
+  save();
 }
 
 /* ---------- Bedienelemente ---------- */
@@ -1194,7 +1197,8 @@ function undo() {
   for (const k of ['bld', 'park']) $(k).checked = !!st[k];
   fmtSel.value = st.fmt;
   ccSync(); themeUpd(); exUpd();
-  adjusting = true; apply(false); if (map) map.jumpTo({center: st.center, zoom: st.zoom}); restyle(); adjusting = false;
+  const target = {center: st.center, zoom: st.zoom};
+  adjusting = true; apply(false); if (map) map.jumpTo(target); st.center = target.center; st.zoom = target.zoom; restyle(); adjusting = false;
   $('undo').hidden = !hist.length;
 }
 $('undo').addEventListener('click', undo);
