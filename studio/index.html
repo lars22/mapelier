@@ -32,7 +32,7 @@ html,body{height:100%;margin:0}
 body{background:var(--panel);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 a{color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.app{display:grid;grid-template-columns:minmax(310px,380px) minmax(0,1fr);height:100%}
+.app{display:grid;grid-template-columns:76px minmax(310px,370px) minmax(0,1fr);height:100%}
 </style>
 </head>
 <body>
@@ -83,12 +83,43 @@ input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visi
 .sw[aria-pressed=true]{font-weight:600}
 #symrow[hidden]{display:none}
 #sym button{padding:4px}
+
+.rail{display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px 0;border-right:1px solid var(--line);background:var(--panel)}
+.rail button{display:flex;flex-direction:column;align-items:center;gap:4px;width:62px;padding:9px 0 7px;font:inherit;font-size:11.5px;font-weight:500;color:var(--mute);background:none;border:0;border-radius:12px;cursor:pointer}
+.rail button:hover{background:var(--soft);color:var(--ink)}
+.rail button[aria-pressed=true]{background:#FFE3EE;color:#4a4b4f;font-weight:600}
+.rail button[aria-pressed=true] svg{color:#4a4b4f}
+.pane{display:none}.pane.on{display:block}
+.nextp{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font:inherit;font-size:14px;font-weight:500;color:var(--mute);background:none;border:0;padding:4px 0;cursor:pointer}
+.nextp:hover{color:var(--ink)}
+.how{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:7px}
+.how li{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--mute)}
+.how svg{flex:none;opacity:.8}
+.how .sm{display:none}
+.inrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+.inrow input:disabled{opacity:.45}
+.tgl{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:42px;font-size:14px;cursor:pointer;margin-top:6px}
+.tg{appearance:none;-webkit-appearance:none;position:relative;flex:none;width:42px;height:25px;margin:0;border-radius:99px;background:var(--line);cursor:pointer;transition:background .18s}
+.tg::before{content:"";position:absolute;top:2px;left:2px;width:21px;height:21px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .18s}
+.tg:checked{background:#FFB8D2}
+.tg:checked::before{transform:translateX(17px)}
+.lays{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.lays .sw svg{aspect-ratio:36/46}
+.sws{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
+.sws .sw svg{aspect-ratio:36/30}
 .checks{display:flex;flex-wrap:wrap;gap:2px 22px;margin-top:12px}
 .checks label{display:flex;align-items:center;gap:8px;min-height:36px;font-size:14px;cursor:pointer}
 .checks input{width:18px;height:18px;accent-color:var(--ink);margin:0}
 </style>
+<nav class="rail" id="rail" aria-label="Bereiche">
+  <button type="button" data-pane="ort" aria-pressed="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 21.5s7-6.6 7-12a7 7 0 0 0-14 0c0 5.4 7 12 7 12z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Ort</button>
+  <button type="button" data-pane="text"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 6.5V5h14v1.5M12 5v14M9 19h6"/></svg>Text</button>
+  <button type="button" data-pane="layout"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="1.5"/><rect x="8" y="6" width="8" height="8" rx=".5"/><path d="M9 17.5h6" stroke-linecap="round"/></svg>Layout</button>
+  <button type="button" data-pane="design"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0 0 18c1.1 0 1.7-.8 1.7-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.6 1.7-1.6H16a5 5 0 0 0 5-5C21 6.2 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.1" fill="currentColor" stroke="none"/><circle cx="10" cy="7.3" r="1.1" fill="currentColor" stroke="none"/><circle cx="14.5" cy="7.3" r="1.1" fill="currentColor" stroke="none"/><circle cx="17" cy="11" r="1.1" fill="currentColor" stroke="none"/></svg>Design</button>
+</nav>
 <aside class="panel">
  <div class="scroll" id="scroll">
+ <div class="pane on" data-pane="ort">
  <div class="step" data-title="Ort">
   <header class="top">
     <div class="brand"><h1><a href="../" style="color:inherit;text-decoration:none">Mapelier</a><sup>BETA</sup></h1></div>
@@ -113,9 +144,17 @@ input[type=search]::-webkit-search-cancel-button{filter:grayscale(1);opacity:.6;
       <input id="q" type="search" placeholder="Stadt oder Adresse eingeben" aria-label="Ort suchen" aria-autocomplete="list" aria-controls="dd" aria-expanded="false" enterkeyhint="search">
       <ul id="dd" class="dd" role="listbox" hidden></ul>
     </form>
+    <ul class="how" aria-label="Bedienung">
+      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20M12 2l-3 3M12 2l3 3M12 22l-3-3M12 22l3-3M2 12l3-3M2 12l3 3M22 12l-3-3M22 12l-3 3"/></svg><span class="lg">Ziehen verschiebt die Karte</span><span class="sm">Ziehen verschiebt</span></li>
+      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5M8 11h6M11 8v6"/></svg><span class="lg">Scrollen zoomt</span><span class="sm">Zwei Finger zoomen</span></li>
+      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21.5s7-6.6 7-12a7 7 0 0 0-14 0c0 5.4 7 12 7 12z"/><circle cx="12" cy="9.5" r="2.4"/></svg><span class="lg">Klick setzt einen Punkt</span><span class="sm">Tippen setzt einen Punkt</span></li>
+    </ul>
+    <button type="button" class="nextp" data-go="text">Weiter zu Text <span aria-hidden="true">→</span></button>
   </section>
  </div>
+ </div>
 
+  <div class="pane" data-pane="text">
   <section class="sec">
     <h2 class="dh">Text</h2>
     <div class="step" id="txa">
@@ -123,9 +162,9 @@ input[type=search]::-webkit-search-cancel-button{filter:grayscale(1);opacity:.6;
       <label class="f" for="t">Titel</label>
       <input id="t" type="text" maxlength="40" placeholder="Titel">
       <label class="f" for="s">Untertitel</label>
-      <input id="s" type="text" maxlength="60" placeholder="Untertitel">
+      <div class="inrow"><input id="s" type="text" maxlength="60" placeholder="Untertitel"><input type="checkbox" class="tg" id="shs" aria-label="Untertitel anzeigen" title="Untertitel anzeigen"></div>
       <label class="f" for="c">Koordinaten</label>
-      <input id="c" type="text" maxlength="60" placeholder="Koordinaten">
+      <div class="inrow"><input id="c" type="text" maxlength="60" placeholder="Koordinaten"><input type="checkbox" class="tg" id="shc" aria-label="Koordinaten anzeigen" title="Koordinaten anzeigen"></div>
       <p class="hintline"><span id="chint">Klicke in die Karte, um eine Koordinate auszuwählen.</span><button type="button" id="creset" class="link" hidden>Kartenmitte verwenden</button></p>
       <div id="symrow" hidden>
         <span class="f">Symbol</span>
@@ -146,12 +185,16 @@ input[type=search]::-webkit-search-cancel-button{filter:grayscale(1);opacity:.6;
         <button type="button" data-v="klassisch" style="font-family:PSerif,serif;font-weight:600;font-size:16px;letter-spacing:.06em">KLASSISCH</button>
         <button type="button" data-v="leicht" style="font-family:PMont,sans-serif;font-weight:300;letter-spacing:.14em">LEICHT</button>
       </div>
-      <div class="checks"><label><input type="checkbox" id="upc"> Großbuchstaben</label></div>
+      <label class="tgl">Großbuchstaben<input type="checkbox" class="tg" id="upc"></label>
     </div>
+    <button type="button" class="nextp" data-go="layout">Weiter zu Layout <span aria-hidden="true">→</span></button>
   </section>
+  </div>
 
+  <div class="pane" data-pane="layout">
   <section class="sec step">
-    <h2>Format</h2>
+    <h2>Layout</h2>
+    <span class="f fo">Format</span>
     <div class="fmtrow">
       <select id="fmt" aria-label="Format"></select>
       <div class="seg" id="orient" aria-label="Ausrichtung">
@@ -159,21 +202,20 @@ input[type=search]::-webkit-search-cancel-button{filter:grayscale(1);opacity:.6;
         <button type="button" data-v="l" aria-label="Querformat" title="Querformat"><svg width="18" height="14" viewBox="0 0 18 14"><rect x="1" y="1" width="16" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
       </div>
     </div>
-    <span class="f lf">Layout</span>
-    <div class="seg" id="lay">
-      <button type="button" data-v="klassisch"><svg width="12" height="16" viewBox="0 0 12 16"><rect x=".75" y=".75" width="10.5" height="14.5" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="2.5" y="2.5" width="7" height="7.5" fill="currentColor" opacity=".45"/><rect x="3.5" y="12" width="5" height="1.3" fill="currentColor"/></svg>Klassisch</button>
-      <button type="button" data-v="voll"><svg width="12" height="16" viewBox="0 0 12 16"><rect x=".75" y=".75" width="10.5" height="14.5" fill="currentColor" opacity=".45" stroke="currentColor" stroke-width="1.2"/><rect x="3.5" y="12" width="5" height="1.3" fill="currentColor"/></svg>Vollbild</button>
-      <button type="button" data-v="rand"><svg width="12" height="16" viewBox="0 0 12 16"><rect x=".75" y=".75" width="10.5" height="14.5" fill="currentColor" opacity=".45" stroke="currentColor" stroke-width="1.2"/><rect x="2.5" y="10.5" width="7" height="3.2" fill="var(--panel)"/><rect x="4" y="11.6" width="4" height="1" fill="currentColor"/></svg>Randlos</button>
-      <button type="button" data-v="kreis"><svg width="12" height="16" viewBox="0 0 12 16"><rect x=".75" y=".75" width="10.5" height="14.5" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="6" cy="6.5" r="3.6" fill="currentColor" opacity=".45"/><rect x="3.5" y="12" width="5" height="1.3" fill="currentColor"/></svg>Kreis</button>
-    </div>
+    <span class="f lf">Aufteilung</span>
+    <div class="lays" id="lay" aria-label="Aufteilung"></div>
+    <button type="button" class="nextp" data-go="design">Weiter zu Design <span aria-hidden="true">→</span></button>
   </section>
+  </div>
 
+  <div class="pane" data-pane="design">
   <section class="sec">
-    <h2 class="dh">Stil</h2>
+    <h2 class="dh">Design</h2>
     <div class="step">
     <h3 class="sh mo">Farbe</h3>
     <span class="f fc">Farbe</span>
     <div class="sws" id="theme" aria-label="Farbe"></div>
+    <label class="tgl">Eigene Farben<input type="checkbox" class="tg" id="eig"></label>
     <div class="cc" id="cc" hidden>
       <label><input type="color" id="ccbg">Papier</label>
       <label><input type="color" id="ccroad">Straßen</label>
@@ -187,12 +229,11 @@ input[type=search]::-webkit-search-cancel-button{filter:grayscale(1);opacity:.6;
     <h3 class="sh mo">Kartendetails</h3>
     <span class="f">Linien</span>
     <div class="seg" id="lw"><button type="button" data-v="0.7">Fein</button><button type="button" data-v="1">Normal</button><button type="button" data-v="1.5">Kräftig</button></div>
-    <div class="checks">
-      <label><input type="checkbox" id="bld"> Gebäude</label>
-      <label><input type="checkbox" id="park"> Grünflächen</label>
-    </div>
+    <label class="tgl">Gebäude<input type="checkbox" class="tg" id="bld"></label>
+    <label class="tgl">Grünflächen<input type="checkbox" class="tg" id="park"></label>
     </div>
   </section>
+ </div>
  </div>
 
 <style>
@@ -227,7 +268,7 @@ input[type=search]::-webkit-search-cancel-button{filter:grayscale(1);opacity:.6;
 </aside>
 
 <style>
-.stage{position:relative;background:var(--wall);overflow:hidden;display:grid;place-items:center;padding-bottom:30px}
+.stage{position:relative;background:var(--wall);overflow:hidden;display:grid;place-items:center}
 .frame{position:relative;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.12),0 18px 40px -16px rgba(0,0,0,.38)}
 .poster{position:absolute;left:0;top:0;transform-origin:0 0;background:#fff}
 #map{position:absolute;overflow:hidden;cursor:crosshair}
@@ -240,24 +281,32 @@ input[type=search]::-webkit-search-cancel-button{filter:grayscale(1);opacity:.6;
 .priv{position:absolute;right:14px;bottom:9px;font-size:11px;color:var(--mute);opacity:.75;text-decoration:none;z-index:2}
 .priv:hover{text-decoration:underline}
 @media(max-width:760px){
-  .hint .lg{display:none}.hint .sm{display:inline}
   .priv{display:none}
   .app{display:flex;flex-direction:column;height:100dvh}
-  .stage{order:-1;flex:1 1 auto;min-height:0;padding-bottom:46px}
-  .hint{bottom:15px}
-  .panel{flex:none;height:clamp(256px,37dvh,330px);border-right:0;border-top:1px solid var(--line)}
+  .stage{order:-1;flex:1 1 auto;min-height:0}
+  .rail,.nextp,.how .lg{display:none}
+  .how .sm{display:inline}
+  .pane{display:block}
+  .how{grid-template-columns:repeat(3,auto);justify-content:space-between;gap:6px;margin-top:12px}
+  .how li{font-size:12px;gap:5px}
+  .lf,.fo{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .panel{flex:none;height:clamp(270px,40dvh,360px);border-right:0;border-top:1px solid var(--line)}
   .dh{display:none}
   .sec>h2:not(.dh),.sh,.sh.mo,.mh h2{display:block;font-size:15px;line-height:20px;font-weight:650;color:var(--ink);margin:0 0 10px}
   .chip{top:14px}
   .step{display:none}.step.on{display:block}
-  .scroll>.sec:not(.step):not(:has(.step.on)){display:none}
+  .pane>.sec:not(.step):not(:has(.step.on)){display:none}
   .sec{border-top:0}
   .top{padding:16px 20px 2px}.brand{margin-bottom:4px}.brand h1{font-size:24px}.top p{font-size:13.5px}
   .sec{padding:14px 20px 16px}
   .step .f:first-of-type{margin-top:0}
   .dl{display:none;border-top:0;box-shadow:none;padding:14px 20px 12px;overflow-y:auto}.dl.on{display:block}
   #txa>label.f,.fc,.fo{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  #txa>input+label.f+input{margin-top:8px}
+  #txa .inrow{margin-top:8px}
+  .lays{margin-top:12px}
+  .sws{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:6px!important}
+  .sws .sw{font-size:11px;letter-spacing:-.01em;white-space:nowrap}
+  .sws .sw svg{border-radius:6px;margin-bottom:4px}
   .panel.last .scroll{display:none}
   .mh{display:block}
   .nav{display:flex}
@@ -268,7 +317,6 @@ input[type=search]::-webkit-search-cancel-button{filter:grayscale(1);opacity:.6;
   <div class="frame" id="frame"><div class="poster" id="poster"><div id="map"></div><canvas id="ov"></canvas></div></div>
   <p class="chip" id="chip" hidden></p>
   <a class="priv" href="../datenschutz/">Datenschutz</a>
-  <p class="hint"><span class="lg">Ziehen verschiebt · Scrollen zoomt · Klick setzt die Koordinaten</span><span class="sm">Ziehen · zwei Finger zoomen · Tippen = Koordinaten</span></p>
 </main>
 </div>
 
@@ -310,8 +358,10 @@ const rgba = (h, a) => { const n = parseInt(h.slice(1), 16); return `rgba(${n >>
 const THEMES = {
   weiss:    {n:'Weiß',     bg:'#ffffff', road:'#1b1b1b', water:'#e2e2e2', park:'#f2f2f2', build:'#e9e9e9', text:'#111111'},
   farbig:   {n:'Farbig',   bg:'#ffffff', road:'#56606a', water:'#cfe3ee', park:'#dfeccf', build:'#efe7da', text:'#2a2e33'},
+  sand:     {n:'Sand',     bg:'#f6f0e6', road:'#6b5a4a', water:'#c9d8dc', park:'#e4e3cf', build:'#ece3d4', text:'#4a3e33'},
   kontrast: {n:'Kontrast', bg:'#ffffff', road:'#2a2a2a', water:'#141414', park:'#efefef', build:'#e6e6e6', text:'#111111'},
-  schwarz:  {n:'Schwarz',  bg:'#121212', road:'#e8e8e8', water:'#2d2d2d', park:'#1a1a1a', build:'#202020', text:'#f1f1f1'}
+  schwarz:  {n:'Schwarz',  bg:'#121212', road:'#e8e8e8', water:'#2d2d2d', park:'#1a1a1a', build:'#202020', text:'#f1f1f1'},
+  nacht:    {n:'Nachtblau', bg:'#1d2a3a', road:'#e6e1d6', water:'#2f4257', park:'#223246', build:'#26364a', text:'#f0ece3'}
 };
 const FONTS = {
   modern:    {t:'500 {s}px PMont, sans-serif', tt:.34, tm:1,    s:'400 {s}px PMont, sans-serif', st:.3,  c:'400 {s}px PMont, sans-serif', ct:.12},
@@ -352,18 +402,19 @@ for (const [grp, items] of FORMATS) {
 
 /* ---------- Zustand ---------- */
 const DMIN = 60, DMAX = 120;   /* logischer Maßstab: höher = größerer Ausschnitt bei voller Straßendichte */
-const DEF = {title:'Hamburg', sub:'Deutschland', coords:'', cmode:'center', cpt:null, fmt:'30x40', orient:'p', theme:'weiss', layout:'klassisch', font:'modern', lw:'1', det:60, bld:false, park:true, sym:'none', up:'1', cc:{bg:'#fffdf8', road:'#3d4b5c', water:'#bcd7e6', park:'#e2ebd6', build:'#eee8de', text:'#2f3a47'}, center:[9.9937, 53.5511], zoom:13.3};
+const DEF = {title:'Hamburg', sub:'Deutschland', coords:'', cmode:'center', cpt:null, fmt:'30x40', orient:'p', theme:'weiss', layout:'klassisch', font:'modern', lw:'1', det:60, bld:false, park:true, sym:'none', up:'1', showSub:true, showC:true, base:'weiss', cc:{bg:'#fffdf8', road:'#3d4b5c', water:'#bcd7e6', park:'#e2ebd6', build:'#eee8de', text:'#2f3a47'}, center:[9.9937, 53.5511], zoom:13.3};
 const st = {...DEF};
 try { Object.assign(st, JSON.parse(localStorage.getItem('mapelier') || '{}')); } catch (e) {}
 if (!FMT[st.fmt]) st.fmt = DEF.fmt;
 if (st.sym === 'dot') st.sym = 'house';
 /* geteilter Link: ?s=… überschreibt den Zustand einmalig */
-const SHARE_KEYS = ['title','sub','coords','cmode','cpt','fmt','orient','theme','layout','font','lw','det','bld','park','sym','up','cc','center','zoom'];
+const SHARE_KEYS = ['title','sub','coords','cmode','cpt','fmt','orient','theme','layout','font','lw','det','bld','park','sym','up','showSub','showC','base','cc','center','zoom'];
 const b64e = o => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const b64d = t => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))));
 let fromLink = false;
 try { const q = new URLSearchParams(location.search).get('s'); if (q) { const o = b64d(q); for (const k of SHARE_KEYS) if (k in o) st[k] = o[k]; fromLink = true; history.replaceState(null, '', location.pathname + location.hash); } } catch (e) {}
 if (!TH() && st.theme !== 'eigen') st.theme = DEF.theme;
+if (st.theme !== 'eigen') st.base = st.theme; else if (!THEMES[st.base]) st.base = 'weiss';
 if (!st.cc || !/^#[0-9a-f]{6}$/i.test(st.cc.bg + '')) st.cc = {...DEF.cc};
 for (const k in DEF.cc) if (!/^#[0-9a-f]{6}$/i.test(st.cc[k] + '')) st.cc[k] = DEF.cc[k];
 st.up = String(st.up) === '0' ? '0' : '1';
@@ -410,7 +461,7 @@ function textItems(u, maxW) {
     if (w > maxW) size *= maxW / w;
     it.push({txt, size, tpl, tr, gap, h: size * .72, w: Math.min(w, maxW)});
   };
-  const T = st.title.trim(), S = st.sub.trim(), C = coordText().trim();
+  const T = st.title.trim(), S = st.showSub ? st.sub.trim() : '', C = st.showC ? coordText().trim() : '';
   const up = st.up === '1', serif = st.font === 'klassisch';
   const caps = x => up ? x.replace(/ß/g, serif ? 'SS' : 'ẞ').toUpperCase() : x;
   if (T) add(caps(T), .088 * u * F.tm, F.t, up ? F.tt : F.tt * .12, .05 * u);
@@ -420,7 +471,7 @@ function textItems(u, maxW) {
 }
 /* Höhe des Textblocks hängt nur von Schrift und Zeilen ab, nicht vom Inhalt: die Karte springt beim Tippen nicht */
 function blockH(u, F = FONTS[st.font]) {
-  const hasT = !!st.title.trim(), hasS = !!st.sub.trim(), hasC = !!coordText().trim();
+  const hasT = !!st.title.trim(), hasS = st.showSub && !!st.sub.trim(), hasC = st.showC && !!coordText().trim();
   const parts = [];
   if (hasT) parts.push([.088 * u * F.tm * .72, .05 * u]);
   if (hasS) parts.push([.027 * u * .72, .032 * u]);
@@ -537,7 +588,7 @@ const zoomFor = (lat, span, g = G) => Math.log2(78271.517 * Math.cos(lat * Math.
 
 function fit() {
   const narrow = stage.clientWidth < 600, pad = narrow ? 14 : 40;
-  const sw = stage.clientWidth - 2 * pad, sh = stage.clientHeight - 30 - 2 * pad;
+  const sw = stage.clientWidth - 2 * pad, sh = stage.clientHeight - 2 * pad;
   const s = Math.max(.02, Math.min(sw / G.W, sh / G.H));
   frame.style.width = G.W * s + 'px'; frame.style.height = G.H * s + 'px';
   poster.style.transform = `scale(${s})`;
@@ -864,8 +915,19 @@ function seg(id, key, after) {
   el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled || !el.contains(b) || b.dataset.v === String(st[key])) return; st[key] = b.dataset.v; upd(); after(); });
   upd(); return upd;
 }
-$('theme').innerHTML = [...Object.entries(THEMES), ['eigen', null]].map(([k, t]) =>
-  `<button type="button" class="sw" data-v="${k}">${swatch(t || customTheme())}${t ? t.n : 'Eigene'}</button>`).join('');
+$('theme').innerHTML = Object.entries(THEMES).map(([k, t]) => `<button type="button" class="sw" data-v="${k}">${swatch(t)}${t.n}</button>`).join('');
+function laySw(v) {
+  const m = '#dcdcdc', r = '#9b9b9b', roads = `<path d="M0 9l36 9M9 0l4 46M25 0l-4 46M0 22l36-7" stroke="${r}" stroke-width=".9" fill="none"/>`;
+  const bars = y => `<rect x="11" y="${y}" width="14" height="2" fill="#555"/><rect x="14" y="${y + 4}" width="8" height="1" fill="#555" opacity=".6"/>`;
+  const inner = {
+    klassisch: `<rect x="4" y="4" width="28" height="29" fill="${m}"/><svg x="4" y="4" width="28" height="29" viewBox="4 4 28 29">${roads}</svg>${bars(37)}`,
+    voll: `<defs><linearGradient id="lgv" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#fff"/></linearGradient></defs><rect width="36" height="46" fill="${m}"/>${roads}<rect width="36" height="46" fill="url(#lgv)"/>${bars(37)}`,
+    rand: `<rect width="36" height="46" fill="${m}"/>${roads}<rect x="7" y="33" width="22" height="10" fill="#fff"/>${bars(35.5)}`,
+    kreis: `<clipPath id="lgk"><circle cx="18" cy="17" r="13"/></clipPath><g clip-path="url(#lgk)"><rect width="36" height="34" fill="${m}"/>${roads}</g>${bars(37)}`
+  }[v];
+  return `<svg viewBox="0 0 36 46" aria-hidden="true"><rect width="36" height="46" fill="#fff"/>${inner}</svg>`;
+}
+$('lay').innerHTML = [['klassisch', 'Klassisch'], ['voll', 'Vollbild'], ['rand', 'Randlos'], ['kreis', 'Kreis']].map(([k, n]) => `<button type="button" class="sw" data-v="${k}">${laySw(k)}${n}</button>`).join('');
 
 function cUpd() {
   $('creset').hidden = st.cmode === 'center';
@@ -882,14 +944,29 @@ const segUpd = {};
 segUpd.orient = seg('orient', 'orient', () => apply(true));
 segUpd.layout = seg('lay', 'layout', () => apply(true, true));
 segUpd.font = seg('font', 'font', () => apply(false));
-segUpd.theme = seg('theme', 'theme', () => { $('cc').hidden = st.theme !== 'eigen'; restyle(); apply(false); });
+/* Farben: sechs Vorlagen; „Eigene Farben“ startet mit der gewählten Vorlage */
+const eig = $('eig');
+function themeUpd() {
+  const cur = st.theme === 'eigen' ? st.base : st.theme;
+  for (const b of $('theme').children) b.setAttribute('aria-pressed', String(b.dataset.v === cur));
+  eig.checked = st.theme === 'eigen'; $('cc').hidden = !eig.checked;
+}
+$('theme').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.theme = st.base = b.dataset.v; themeUpd(); restyle(); apply(false); });
+eig.addEventListener('change', () => {
+  if (eig.checked) { const t = THEMES[st.base] || THEMES.weiss; st.cc = {bg: t.bg, road: t.road, water: t.water, park: t.park, build: t.build, text: t.text}; st.theme = 'eigen'; ccSync(); }
+  else st.theme = THEMES[st.base] ? st.base : 'weiss';
+  themeUpd(); restyle(); apply(false);
+});
+for (const [id, k] of [['shs', 'showSub'], ['shc', 'showC']]) {
+  const el = $(id), inp = id === 'shs' ? sIn : cIn;
+  const u = () => { el.checked = st[k] !== false; inp.disabled = !el.checked; };
+  el.addEventListener('change', () => { st[k] = el.checked; u(); apply(false); }); u();
+}
 segUpd.lw = seg('lw', 'lw', () => { restyle(); save(); });
 segUpd.sym = seg('sym', 'sym', () => { paint(); save(); });
-function swatch(t) { return `<svg viewBox="0 0 36 46" aria-hidden="true"><rect width="36" height="46" fill="${t.bg}"/><path d="M4 6h11v9H4z" fill="${t.park}"/><path d="M4 20c7-3 12 4 28-2v8c-13 4-19-2-28 2z" fill="${t.water}"/><path d="M4 9l28 10M10 4l4 28M24 4l-3 28M4 15l28-6M6 29l26-4" stroke="${t.road}" stroke-width="1" fill="none"/><rect x="11" y="37" width="14" height="2" fill="${t.text}"/><rect x="14" y="41" width="8" height="1" fill="${t.text}" opacity=".6"/></svg>`; }
+function swatch(t) { return `<svg viewBox="0 0 36 30" aria-hidden="true"><rect width="36" height="30" fill="${t.bg}"/><path d="M3 3h11v8H3z" fill="${t.park}"/><path d="M0 14c7-3 14 4 36-2v7c-15 4-22-2-36 2z" fill="${t.water}"/><path d="M0 6l36 9M10 0l3 24M25 0l-3 24M0 11l36-6M0 21l36-3" stroke="${t.road}" stroke-width="1" fill="none"/><rect x="11" y="25.5" width="14" height="1.6" fill="${t.text}"/></svg>`; }
 function ccSync() {
   for (const k of ['bg', 'road', 'water', 'park', 'build', 'text']) $('cc' + k).value = st.cc[k];
-  const b = $('theme').querySelector('[data-v=eigen]'); if (b) b.firstElementChild.outerHTML = swatch(customTheme());
-  $('cc').hidden = st.theme !== 'eigen';
 }
 for (const k of ['bg', 'road', 'water', 'park', 'build', 'text']) $('cc' + k).addEventListener('input', e => { st.cc = {...st.cc, [k]: e.target.value}; ccSync(); restyle(); apply(false); });
 for (const [k, v] of Object.entries(SYMS)) if (v) $('i-' + k).setAttribute('d', v.d);
@@ -897,6 +974,15 @@ fmtSel.value = st.fmt;
 fmtSel.addEventListener('change', () => { st.fmt = fmtSel.value; apply(true); });
 for (const k of ['bld', 'park']) { const el = $(k); el.checked = !!st[k]; el.addEventListener('change', () => { st[k] = el.checked; restyle(); save(); }); }
 $('go').addEventListener('click', exportImg);
+
+/* ---------- Bereiche (Laptop): Leiste links ---------- */
+function showPane(name) {
+  for (const p of document.querySelectorAll('.pane')) p.classList.toggle('on', p.dataset.pane === name);
+  for (const b of $('rail').children) b.setAttribute('aria-pressed', String(b.dataset.pane === name));
+  $('scroll').scrollTop = 0;
+}
+$('rail').addEventListener('click', e => { const b = e.target.closest('button'); if (b) showPane(b.dataset.pane); });
+for (const b of document.querySelectorAll('.nextp')) b.addEventListener('click', () => showPane(b.dataset.go));
 
 
 
@@ -920,7 +1006,7 @@ $('next').addEventListener('click', () => { qIn.blur(); showStep(cur + 1); });
 showStep(0);
 
 /* ---------- Start ---------- */
-ccSync();
+ccSync(); themeUpd();
 track(location.pathname || '/');
 syncInputs(); apply(false); initMap();
 const ro = new ResizeObserver(() => { fit(); paint(); if (map) map.resize(); });
