@@ -131,7 +131,7 @@ input[type=search]::-webkit-search-cancel-button{filter:grayscale(1);opacity:.6;
         <span class="f">Symbol</span>
         <div class="seg" id="sym" aria-label="Symbol">
           <button type="button" data-v="none" title="Kein Symbol">Keins</button>
-          <button type="button" data-v="dot" aria-label="Punkt" title="Punkt"><svg width="18" height="18" viewBox="0 0 24 24"><path id="i-dot" fill="currentColor"/></svg></button>
+          <button type="button" data-v="house" aria-label="Haus" title="Haus"><svg width="18" height="18" viewBox="0 0 24 24"><path id="i-house" fill="currentColor"/></svg></button>
           <button type="button" data-v="heart" aria-label="Herz" title="Herz"><svg width="18" height="18" viewBox="0 0 24 24"><path id="i-heart" fill="currentColor"/></svg></button>
           <button type="button" data-v="star" aria-label="Stern" title="Stern"><svg width="18" height="18" viewBox="0 0 24 24"><path id="i-star" fill="currentColor"/></svg></button>
           <button type="button" data-v="pin" aria-label="Pin" title="Pin"><svg width="18" height="18" viewBox="0 0 24 24"><path id="i-pin" fill="currentColor" fill-rule="evenodd"/></svg></button>
@@ -196,14 +196,9 @@ input[type=search]::-webkit-search-cancel-button{filter:grayscale(1);opacity:.6;
 
 <style>
 .dl{background:var(--panel);border-top:1px solid var(--line);padding:14px 24px 12px;box-shadow:0 -8px 20px -16px rgba(0,0,0,.25)}
-.out{display:grid;grid-template-columns:auto auto auto;justify-content:space-between;gap:10px;margin:0 0 12px;padding:10px 14px;border-radius:12px;background:var(--soft)}
-.out div{white-space:nowrap}
-.out span{display:block;font-size:11.5px;color:var(--mute);margin-bottom:1px}
-.out b{display:block;font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums}
-.out em{display:block;font-style:normal;font-size:12px;color:var(--mute)}
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;font:inherit;font-size:16px;font-weight:600;min-height:50px;border:0;border-radius:12px;background:var(--ink);color:var(--panel);cursor:pointer}
 .btn:disabled{opacity:.6;cursor:progress}
-.cap{margin:-4px 0 12px;font-size:12.5px;line-height:1.45;color:var(--mute)}
+.cap{margin:0 0 10px;font-size:12.5px;line-height:1.45;color:var(--mute)}
 .cap[hidden]{display:none}
 .stat{font-size:13px;margin:6px 0 0;min-height:19px;color:var(--mute)}
 .stat:empty{min-height:0;margin:0}
@@ -222,7 +217,6 @@ input[type=search]::-webkit-search-cancel-button{filter:grayscale(1);opacity:.6;
 </style>
   <section class="dl" id="dlbox">
     <div class="mh"><h2>Download</h2><p>Dein Poster wird als PNG in Druckqualität gespeichert, bereit zum Drucken oder Verschenken.</p></div>
-    <div class="out"><div><span>Format</span><b id="oSize"></b><em id="oOr"></em></div><div><span>Auflösung</span><b id="oPx"></b><em>Pixel</em></div><div><span>Qualität</span><b id="oDpi"></b><em>PNG</em></div></div>
     <p class="cap" id="ocap" hidden></p>
     <button type="button" id="go" class="btn"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 1.5v9M4 7l4 4 4-4M2 14.5h12"/></svg>Poster herunterladen</button>
     <p id="stat" class="stat" role="status"></p>
@@ -261,7 +255,6 @@ input[type=search]::-webkit-search-cancel-button{filter:grayscale(1);opacity:.6;
   .sec{padding:14px 20px 16px}
   .step .f:first-of-type{margin-top:0}
   .dl{display:none;border-top:0;box-shadow:none;padding:14px 20px 12px;overflow-y:auto}.dl.on{display:block}
-  .mh p{display:none}
   #txa>label.f,.fc,.fo{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   #txa>input+label.f+input{margin-top:8px}
   .panel.last .scroll{display:none}
@@ -341,7 +334,7 @@ const FORMATS = [
 /* Symbole im 24er-Raster; ay = Ankerpunkt (Spitze beim Pin, sonst Mitte) */
 const SYMS = {
   none: null,
-  dot:   {d: 'M12 4.5a7.5 7.5 0 1 1 0 15a7.5 7.5 0 1 1 0-15zm0 3.2a4.3 4.3 0 1 0 0 8.6a4.3 4.3 0 1 0 0-8.6zm0 1.8a2.5 2.5 0 1 1 0 5a2.5 2.5 0 1 1 0-5z', ay: 12},
+  house: {d: 'M12 2.8L1.8 11.6h3V21h5.4v-5.8h3.6V21h5.4v-9.4h3z', ay: 12},
   heart: {d: 'M12 21s-7.6-4.7-9.7-9.4C.9 8.3 3 4.6 6.6 4.6c2.2 0 3.8 1.3 5.4 3.3 1.6-2 3.2-3.3 5.4-3.3 3.6 0 5.7 3.7 4.3 7C19.6 16.3 12 21 12 21z', ay: 12.8},
   star:  {d: 'M12 2.3l2.95 6.1 6.7.85-4.95 4.65 1.3 6.65L12 17.25l-5.95 3.3 1.3-6.65L2.4 9.25l6.65-.85z', ay: 12},
   pin:   {d: 'M12 22.5s7.2-6.8 7.2-12.4a7.2 7.2 0 0 0-14.4 0c0 5.6 7.2 12.4 7.2 12.4zm0-15.2a2.8 2.8 0 1 1 0 5.6a2.8 2.8 0 1 1 0-5.6z', ay: 22.5}
@@ -362,6 +355,7 @@ const DEF = {title:'Hamburg', sub:'Deutschland', coords:'', cmode:'center', cpt:
 const st = {...DEF};
 try { Object.assign(st, JSON.parse(localStorage.getItem('mapelier') || '{}')); } catch (e) {}
 if (!FMT[st.fmt]) st.fmt = DEF.fmt;
+if (st.sym === 'dot') st.sym = 'house';
 /* geteilter Link: ?s=… überschreibt den Zustand einmalig */
 const SHARE_KEYS = ['title','sub','coords','cmode','cpt','fmt','orient','theme','layout','font','lw','det','bld','park','sym','up','cc','center','zoom'];
 const b64e = o => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -629,10 +623,6 @@ function outSize(g = G) {
 function info() {
   const o = outSize(), n = v => v.toLocaleString('de-DE');
   const sq = G.f.w === G.f.h;
-  $('oSize').textContent = G.f.id.startsWith('A') ? G.f.id + ' · ' + G.f.label.split(' · ')[1].replace(' cm', '') : G.f.label;
-  $('oOr').textContent = sq ? 'Quadrat' : st.orient === 'l' ? 'Querformat' : 'Hochformat';
-  $('oPx').textContent = `${n(o.pw)} × ${n(o.ph)}`;
-  $('oDpi').textContent = `${Math.round(o.dpi)} dpi`;
   const cap = $('ocap'); cap.hidden = !(o.capped && o.dpi < 290);
   if (!cap.hidden) cap.textContent = `Auf diesem Gerät sind bei diesem Format höchstens ${Math.round(o.dpi)} dpi möglich. Für volle 300 dpi am Computer herunterladen.`;
   for (const b of $('orient').children) b.disabled = sq;
