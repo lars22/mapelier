@@ -114,6 +114,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visi
   <button type="button" data-pane="text"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 6.5V5h14v1.5M12 5v14M9 19h6"/></svg>Text</button>
   <button type="button" data-pane="layout"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="1.5"/><rect x="8" y="6" width="8" height="8" rx=".5"/><path d="M9 17.5h6" stroke-linecap="round"/></svg>Layout</button>
   <button type="button" data-pane="design"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0 0 18c1.1 0 1.7-.8 1.7-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.6 1.7-1.6H16a5 5 0 0 0 5-5C21 6.2 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.1" fill="currentColor" stroke="none"/><circle cx="10" cy="7.3" r="1.1" fill="currentColor" stroke="none"/><circle cx="14.5" cy="7.3" r="1.1" fill="currentColor" stroke="none"/><circle cx="17" cy="11" r="1.1" fill="currentColor" stroke="none"/></svg>Design</button>
+  <button type="button" data-pane="export"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11M7.5 10l4.5 4.5 4.5-4.5M4.5 16.5v2a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-2"/></svg>Export</button>
 </nav>
 <aside class="panel">
  <div class="scroll" id="scroll">
@@ -227,10 +228,24 @@ input[type=search]::-webkit-search-cancel-button{filter:grayscale(1);opacity:.6;
     </div>
   </section>
  </div>
+  <div class="pane" data-pane="export">
+  <section class="dl" id="dlbox">
+    <h2 class="eh">Export</h2>
+    <span class="f fo">Dateiformat</span>
+    <div class="seg" id="ex" aria-label="Dateiformat"><button type="button" data-v="png">PNG</button><button type="button" data-v="jpg">JPG</button><button type="button" data-v="pdf">PDF</button><button type="button" data-v="svg">SVG</button></div>
+    <p class="hintline" id="exhint"></p>
+    <p class="cap" id="ocap" hidden></p>
+    <button type="button" id="go" class="btn"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 1.5v9M4 7l4 4 4-4M2 14.5h12"/></svg><span id="golabel">Poster herunterladen</span></button>
+    <p id="stat" class="stat" role="status"></p>
+    <p class="attr">Kartendaten © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL) · <a href="https://openfreemap.org">OpenFreeMap</a> · <a href="https://open-meteo.com">Open-Meteo</a> · <a href="https://nominatim.org">Nominatim</a> · <a href="../datenschutz/">Datenschutz</a></p>
+  </section>
+  </div>
  </div>
 
 <style>
-.dl{background:var(--panel);border-top:1px solid var(--line);padding:14px 24px 12px;box-shadow:0 -8px 20px -16px rgba(0,0,0,.25)}
+.dl{padding:18px 24px 20px}
+.eh{font-size:15px;font-weight:650;margin:0 0 12px}
+#ex+.hintline{margin:9px 0 18px;min-height:39px}
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;font:inherit;font-size:16px;font-weight:600;min-height:50px;border:0;border-radius:12px;background:var(--ink);color:var(--panel);cursor:pointer}
 .btn:disabled{opacity:.6;cursor:progress}
 .cap{margin:0 0 10px;font-size:12.5px;line-height:1.45;color:var(--mute)}
@@ -250,13 +265,6 @@ input[type=search]::-webkit-search-cancel-button{filter:grayscale(1);opacity:.6;
 .dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}
 .dots i.on{background:var(--ink)}
 </style>
-  <section class="dl" id="dlbox">
-    <div class="mh"><h2>Download</h2><p>Dein Poster wird als PNG in Druckqualität gespeichert, bereit zum Drucken oder Verschenken.</p></div>
-    <p class="cap" id="ocap" hidden></p>
-    <button type="button" id="go" class="btn"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 1.5v9M4 7l4 4 4-4M2 14.5h12"/></svg>Poster herunterladen</button>
-    <p id="stat" class="stat" role="status"></p>
-    <p class="attr">Kartendaten © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL) · <a href="https://openfreemap.org">OpenFreeMap</a> · <a href="https://open-meteo.com">Open-Meteo</a> · <a href="https://nominatim.org">Nominatim</a> · <a href="../datenschutz/">Datenschutz</a></p>
-  </section>
   <nav class="nav" id="nav"><button type="button" id="back">Zurück</button><div class="dots" id="dots"></div><button type="button" id="next">Weiter</button></nav>
 </aside>
 
@@ -292,15 +300,15 @@ input[type=search]::-webkit-search-cancel-button{filter:grayscale(1);opacity:.6;
   .top{padding:16px 20px 2px}.brand{margin-bottom:4px}.brand h1{font-size:24px}.top p{font-size:13.5px}
   .sec{padding:14px 20px 16px}
   .step .f:first-of-type{margin-top:0}
-  .dl{display:none;border-top:0;box-shadow:none;padding:14px 20px 12px;overflow-y:auto}.dl.on{display:block}
+  .dl{display:none;padding:14px 20px 16px}.dl.on{display:block}
+  .eh{font-size:15px;line-height:20px;margin:0 0 10px}
+  #ex+.hintline{margin:8px 0 12px;min-height:0}
   #txa>label.f,.fc,.fo{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   #txa .inrow{margin-top:8px}
   .lays{margin-top:12px}
   .sws{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:6px!important}
   .sws .sw{font-size:11px;letter-spacing:-.01em;white-space:nowrap}
   .sws .sw svg{border-radius:6px;margin-bottom:4px}
-  .panel.last .scroll{display:none}
-  .mh{display:block}
   .nav{display:flex}
   .dd{position:static;box-shadow:none;margin-top:8px;max-height:none}
 }
@@ -395,13 +403,13 @@ for (const [grp, items] of FORMATS) {
 
 /* ---------- Zustand ---------- */
 const DMIN = 60, DMAX = 120;   /* logischer Maßstab: höher = größerer Ausschnitt bei voller Straßendichte */
-const DEF = {title:'Hamburg', sub:'Deutschland', coords:'', cmode:'center', cpt:null, fmt:'30x40', orient:'p', theme:'weiss', layout:'klassisch', font:'modern', lw:'1', det:60, bld:false, park:true, sym:'none', up:'1', ts:'m', showSub:true, showC:true, base:'weiss', cc:{bg:'#fffdf8', road:'#3d4b5c', water:'#bcd7e6', park:'#e2ebd6', build:'#eee8de', text:'#2f3a47'}, center:[9.9937, 53.5511], zoom:13.3};
+const DEF = {title:'Hamburg', sub:'Deutschland', coords:'', cmode:'center', cpt:null, fmt:'30x40', orient:'p', theme:'weiss', layout:'klassisch', font:'modern', lw:'1', det:60, bld:false, park:true, sym:'none', up:'1', ts:'m', ex:'png', showSub:true, showC:true, base:'weiss', cc:{bg:'#fffdf8', road:'#3d4b5c', water:'#bcd7e6', park:'#e2ebd6', build:'#eee8de', text:'#2f3a47'}, center:[9.9937, 53.5511], zoom:13.3};
 const st = {...DEF};
 try { Object.assign(st, JSON.parse(localStorage.getItem('mapelier') || '{}')); } catch (e) {}
 if (!FMT[st.fmt]) st.fmt = DEF.fmt;
 if (st.sym === 'dot') st.sym = 'house';
 /* geteilter Link: ?s=… überschreibt den Zustand einmalig */
-const SHARE_KEYS = ['title','sub','coords','cmode','cpt','fmt','orient','theme','layout','font','lw','det','bld','park','sym','up','ts','showSub','showC','base','cc','center','zoom'];
+const SHARE_KEYS = ['title','sub','coords','cmode','cpt','fmt','orient','theme','layout','font','lw','det','bld','park','sym','up','ts','ex','showSub','showC','base','cc','center','zoom'];
 const b64e = o => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const b64d = t => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))));
 let fromLink = false;
@@ -682,7 +690,7 @@ function outSize(g = G) {
 function info() {
   const o = outSize(), n = v => v.toLocaleString('de-DE');
   const sq = G.f.w === G.f.h;
-  const cap = $('ocap'); cap.hidden = !(o.capped && o.dpi < 290);
+  const cap = $('ocap'); cap.hidden = !(o.capped && o.dpi < 290) || st.ex === 'svg';
   if (!cap.hidden) cap.textContent = `Auf diesem Gerät sind bei diesem Format höchstens ${Math.round(o.dpi)} dpi möglich. Für volle 300 dpi am Computer herunterladen.`;
   for (const b of $('orient').children) b.disabled = sq;
 }
@@ -708,16 +716,151 @@ function renderMap(g, k) {
 function fileName(g) {
   const s = (st.title || '').toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss')
     .normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'stadtposter';
-  return `${s}-${g.f.id.toLowerCase()}${g.cw > g.ch ? '-quer' : ''}.png`;
+  return `${s}-${g.f.id.toLowerCase()}${g.cw > g.ch ? '-quer' : ''}.${st.ex || 'png'}`;
 }
 let exporting = false;
+function saveBlob(blob, name) {
+  const url = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = url; a.download = name;
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+/* PDF mit einem JPEG-Bild in exakter Postergröße (Punkte), ohne Bibliothek */
+function makePdf(jpg, pw, ph, wpt, hpt) {
+  const enc = new TextEncoder(), parts = [], offs = [];
+  let len = 0;
+  const put = x => { const b = typeof x === 'string' ? enc.encode(x) : x; parts.push(b); len += b.length; };
+  const obj = (n, body) => { offs[n] = len; put(`${n} 0 obj\n`); body(); put('\nendobj\n'); };
+  const W = wpt.toFixed(2), H = hpt.toFixed(2), content = `q ${W} 0 0 ${H} 0 0 cm /Im0 Do Q`;
+  put('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+  obj(1, () => put('<< /Type /Catalog /Pages 2 0 R >>'));
+  obj(2, () => put('<< /Type /Pages /Kids [3 0 R] /Count 1 >>'));
+  obj(3, () => put(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>`));
+  obj(4, () => { put(`<< /Type /XObject /Subtype /Image /Width ${pw} /Height ${ph} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`); put(jpg); put('\nendstream'); });
+  obj(5, () => put(`<< /Length ${content.length} >>\nstream\n${content}\nendstream`));
+  obj(6, () => put('<< /Producer (Mapelier) /Title (Mapelier Poster) >>'));
+  const xref = len;
+  put(`xref\n0 7\n0000000000 65535 f \n` + offs.slice(1).map(o => String(o).padStart(10, '0') + ' 00000 n \n').join(''));
+  put(`trailer\n<< /Size 7 /Root 1 0 R /Info 6 0 R >>\nstartxref\n${xref}\n%%EOF`);
+  return new Blob(parts, {type: 'application/pdf'});
+}
+/* ---------- SVG: echte Vektorgrafik aus den angezeigten Kartendaten ---------- */
+const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+function evalNum(e, z) {
+  if (typeof e === 'number') return e;
+  if (Array.isArray(e) && e[0] === 'interpolate') {
+    const base = e[1][0] === 'exponential' ? e[1][1] : 1, st = [];
+    for (let i = 3; i < e.length; i += 2) st.push([e[i], evalNum(e[i + 1], z)]);
+    if (z <= st[0][0]) return st[0][1];
+    for (let i = 1; i < st.length; i++) if (z <= st[i][0]) {
+      const [z0, a] = st[i - 1], [z1, b] = st[i], d = z1 - z0;
+      const t = base === 1 ? (z - z0) / d : (Math.pow(base, z - z0) - 1) / (Math.pow(base, d) - 1);
+      return a + (b - a) * t;
+    }
+    return st[st.length - 1][1];
+  }
+  return 1;
+}
+const fontFiles = {'PMont 300': 'montserrat-300', 'PMont 400': 'montserrat-400', 'PMont 500': 'montserrat-500', 'PMont 700': 'montserrat-700', 'PSerif 400': 'crimson-400', 'PSerif 600': 'crimson-600'};
+async function fontCss(used) {
+  let css = '';
+  for (const k of used) {
+    const f = fontFiles[k]; if (!f) continue;
+    try {
+      const b = new Uint8Array(await (await fetch(`../fonts/${f}.woff`)).arrayBuffer());
+      let bin = ''; for (let i = 0; i < b.length; i += 32768) bin += String.fromCharCode.apply(null, b.subarray(i, i + 32768));
+      const [fam, w] = k.split(' ');
+      css += `@font-face{font-family:${fam};font-weight:${w};src:url(data:font/woff;base64,${btoa(bin)}) format('woff')}`;
+    } catch (e) {}
+  }
+  return css;
+}
+function fontAttr(tpl) {   /* '500 {s}px PMont, sans-serif' -> Gewicht, Familie */
+  const w = tpl.split(' ')[0], fam = tpl.includes('PSerif') ? 'PSerif' : 'PMont';
+  return {w, fam, css: fam === 'PSerif' ? `PSerif, 'Crimson Text', Georgia, serif` : `PMont, Montserrat, Arial, sans-serif`};
+}
+async function makeSvg(g) {
+  if (!map.loaded() || !map.areTilesLoaded()) await new Promise(r => map.once('idle', r));
+  const T = TH(), z = map.getZoom(), r = g.map, f1 = v => Math.round(v * 10) / 10;
+  const pt = c => { const p = map.project(c); return f1(p.x) + ' ' + f1(p.y); };
+  const ring = (cs, close) => 'M' + cs.map(pt).join('L') + (close ? 'Z' : '');
+  const out = [];
+  for (const L of map.getStyle().layers) {
+    if (L.type === 'background') continue;
+    const feats = map.queryRenderedFeatures({layers: [L.id]});
+    if (!feats.length) continue;
+    let d = '';
+    for (const ft of feats) {
+      const gm = ft.geometry; if (!gm) continue;
+      if (L.type === 'fill') {
+        const polys = gm.type === 'Polygon' ? [gm.coordinates] : gm.type === 'MultiPolygon' ? gm.coordinates : [];
+        for (const pl of polys) { let pd = ''; for (const rg of pl) if (rg.length > 2) pd += ring(rg, true); if (pd) d += `<path d="${pd}"/>`; }
+      } else {
+        const lines = gm.type === 'LineString' ? [gm.coordinates] : gm.type === 'MultiLineString' ? gm.coordinates : [];
+        for (const ln of lines) if (ln.length > 1) d += ring(ln, false);
+      }
+    }
+    if (!d) continue;
+    const P = L.paint || {};
+    if (L.type === 'fill') out.push(`<g fill="${P['fill-color']}" fill-rule="evenodd" stroke="${P['fill-color']}" stroke-width=".4">${d}</g>`);
+    else {
+      const op = P['line-opacity'] != null ? P['line-opacity'] : 1;
+      out.push(`<path d="${d}" fill="none" stroke="${P['line-color']}" stroke-width="${f1(evalNum(P['line-width'], z) * 100) / 100}" stroke-linecap="round" stroke-linejoin="round"${op < 1 ? ` stroke-opacity="${op}"` : ''}/>`);
+    }
+  }
+  const clip = g.circle ? `<circle cx="${r.w / 2}" cy="${r.h / 2}" r="${r.w / 2}"/>` : `<rect width="${r.w}" height="${r.h}"/>`;
+  let svg = `<g transform="translate(${r.x} ${r.y})" clip-path="url(#mc)"><rect width="${r.w}" height="${r.h}" fill="${T.bg}"/>${out.join('')}</g>`;
+  /* Symbol */
+  const S = SYMS[st.sym];
+  if (S && st.cmode === 'point' && st.cpt) {
+    const p = map.project(st.cpt), k = .05 * g.u / 24;
+    svg += `<g clip-path="url(#mc2)"><path transform="translate(${f1(r.x + p.x)} ${f1(r.y + p.y)}) scale(${k}) translate(-12 ${-S.ay})" d="${S.d}" fill="${T.text}" fill-rule="evenodd" stroke="${T.bg}" stroke-width="3" paint-order="stroke"/></g>`;
+  }
+  /* Verlauf (Vollbild) und Textblock (Randlos) */
+  let defs = `<clipPath id="mc">${clip}</clipPath><clipPath id="mc2">${g.circle ? `<circle cx="${r.x + r.w / 2}" cy="${r.y + r.h / 2}" r="${r.w / 2}"/>` : `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}"/>`}</clipPath>`;
+  if (g.fade) {
+    const [a, b] = g.fade;
+    defs += `<linearGradient id="fd" x1="0" y1="${a}" x2="0" y2="${b}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${T.bg}" stop-opacity="0"/><stop offset=".6" stop-color="${T.bg}" stop-opacity=".85"/><stop offset="1" stop-color="${T.bg}"/></linearGradient>`;
+    svg += `<rect x="0" y="${f1(a)}" width="${g.W}" height="${f1(b - a)}" fill="url(#fd)"/><rect x="0" y="${f1(b - .5)}" width="${g.W}" height="${f1(g.H - b + .5)}" fill="${T.bg}"/>`;
+  }
+  if (g.box) svg += `<rect x="${g.box.x}" y="${g.box.y}" width="${g.box.w}" height="${g.box.h}" fill="${T.bg}"/>`;
+  /* Text: jede Zeile mit Zeichenpositionen wie in der Vorschau */
+  const used = new Set();
+  let y = g.text; const cx = g.W / 2;
+  for (const it of g.items) {
+    if (it.rule) { svg += `<rect x="${f1(cx - it.w / 2)}" y="${f1(y)}" width="${f1(it.w)}" height="${f1(it.h)}" fill="${T.text}" opacity=".5"/>`; y += it.h + it.gap; continue; }
+    mctx.font = fs(it.tpl, it.size);
+    const a = [...it.txt], ws = a.map(ch => mctx.measureText(ch).width), tr = it.tr * it.size;
+    let x = cx - (ws.reduce((p, q) => p + q, 0) + tr * Math.max(0, a.length - 1)) / 2;
+    const xs = ws.map(w => { const v = f1(x); x += w + tr; return v; });
+    const fa = fontAttr(it.tpl); used.add(fa.fam + ' ' + fa.w);
+    const base = y + it.h;
+    svg += `<text x="${xs.join(' ')}" y="${f1(base)}" font-family="${fa.css}" font-weight="${fa.w}" font-size="${f1(it.size * 100) / 100}" fill="${T.text}">${esc(it.txt)}</text>`;
+    y = base + it.gap;
+  }
+  /* Quellenangabe */
+  { const pad = g.u * .012; let x = r.x + r.w - pad, yy = r.y + r.h - pad;
+    if (g.circle) { const c = Math.SQRT1_2 * r.w / 2; x = r.x + r.w / 2 + c; yy = r.y + r.h / 2 + c; }
+    used.add('PMont 400');
+    svg += `<text x="${f1(x)}" y="${f1(yy)}" text-anchor="end" font-family="PMont, Montserrat, Arial, sans-serif" font-size="${f1(g.u * .0042 * 100) / 100}" fill="${T.text}" fill-opacity=".45" stroke="${T.bg}" stroke-opacity=".8" stroke-width="${f1(g.u * .0016 * 100) / 100}" paint-order="stroke">© OpenStreetMap, ODbL</text>`; }
+  const css = await fontCss(used);
+  const doc = `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="${dec(g.cw).replace(',', '.')}cm" height="${dec(g.ch).replace(',', '.')}cm" viewBox="0 0 ${g.W} ${g.H}">\n<title>${esc(st.title || 'Mapelier')}</title>\n<desc>Erstellt mit Mapelier. Kartendaten © OpenStreetMap-Mitwirkende, ODbL.</desc>\n<defs><style>${css}</style>${defs}</defs>\n<rect width="${g.W}" height="${g.H}" fill="${T.bg}"/>\n${svg}\n</svg>`;
+  return new Blob([doc], {type: 'image/svg+xml'});
+}
 async function exportImg() {
   if (!map || exporting) return;
   exporting = true;
   const go = $('go'), stat = $('stat');
-  go.disabled = true; stat.textContent = 'Poster wird in voller Auflösung gezeichnet …';
+  go.disabled = true; stat.textContent = st.ex === 'svg' ? 'Vektorgrafik wird erstellt …' : 'Poster wird in voller Auflösung gezeichnet …';
   try {
     await document.fonts.ready;
+    if (st.ex === 'svg') {
+      const g = geo(), blob = await makeSvg(g);
+      saveBlob(blob, fileName(g));
+      track(`download/${g.f.id.toLowerCase()}-svg`, true);
+      stat.textContent = `Fertig: ${fileName(g)}, ${dec((blob.size / 1048576).toFixed(1))} MB`;
+      thanks(); return;
+    }
     const g = geo();
     let o = outSize(g), k = o.pw / g.W;
     let r = await renderMap(g, k);
@@ -736,14 +879,17 @@ async function exportImg() {
     ctx.drawImage(r.canvas, mr.x, mr.y, mr.w, mr.h);
     ctx.restore(); r.done();
     drawOverlay(ctx, g);
-    const blob = await new Promise(res => c.toBlob(res, 'image/png'));
+    let blob;
+    if (st.ex === 'png') blob = await new Promise(res => c.toBlob(res, 'image/png'));
+    else {
+      const jb = await new Promise(res => c.toBlob(res, 'image/jpeg', st.ex === 'pdf' ? .95 : .92));
+      if (!jb) throw new Error('Bild zu groß');
+      blob = st.ex === 'jpg' ? jb : makePdf(new Uint8Array(await jb.arrayBuffer()), c.width, c.height, g.cw / 2.54 * 72, g.ch / 2.54 * 72);
+    }
     if (!blob) throw new Error('Bild zu groß');
-    const url = URL.createObjectURL(blob), a = document.createElement('a');
-    a.href = url; a.download = fileName(g);
-    document.body.append(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 60000);
-    track(`download/${g.f.id.toLowerCase()}`, true);
-    stat.textContent = `Fertig: ${a.download}, ${dec((blob.size / 1048576).toFixed(1))} MB`;
+    saveBlob(blob, fileName(g));
+    track(`download/${g.f.id.toLowerCase()}-${st.ex}`, true);
+    stat.textContent = `Fertig: ${fileName(g)}, ${dec((blob.size / 1048576).toFixed(1))} MB`;
     thanks();
   } catch (e) {
     console.error(e);
@@ -940,6 +1086,15 @@ segUpd.orient = seg('orient', 'orient', () => apply(true));
 segUpd.layout = seg('lay', 'layout', () => apply(true, true));
 segUpd.font = seg('font', 'font', () => apply(false));
 segUpd.ts = seg('ts', 'ts', () => apply(false));
+const EX = {
+  png: {n: 'PNG', h: 'Beste Bildqualität in 300 dpi – ideal für Fotodienste und zum Ausdrucken.'},
+  jpg: {n: 'JPG', h: 'Kleinere Datei, gut zum Verschicken. Fast so scharf wie PNG.'},
+  pdf: {n: 'PDF', h: 'In genau der Postergröße – ideal für Druckereien und Copyshops.'},
+  svg: {n: 'SVG', h: 'Vektorgrafik zum Weiterbearbeiten, z. B. in Illustrator, Affinity oder Inkscape.'}
+};
+if (!EX[st.ex]) st.ex = 'png';
+function exUpd() { $('exhint').textContent = EX[st.ex].h; $('golabel').textContent = EX[st.ex].n + ' herunterladen'; info(); }
+segUpd.ex = seg('ex', 'ex', () => { exUpd(); save(); });
 /* Farben: sechs Vorlagen; „Eigene Farben“ startet mit der gewählten Vorlage */
 const eig = $('eig');
 function themeUpd() {
@@ -1002,7 +1157,7 @@ $('next').addEventListener('click', () => { qIn.blur(); showStep(cur + 1); });
 showStep(0);
 
 /* ---------- Start ---------- */
-ccSync(); themeUpd();
+ccSync(); themeUpd(); exUpd();
 track(location.pathname || '/');
 syncInputs(); apply(false); initMap();
 const ro = new ResizeObserver(() => { fit(); paint(); if (map) map.resize(); });
