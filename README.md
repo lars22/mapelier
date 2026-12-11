@@ -1,6 +1,6 @@
 # Mapelier
 
-Kartenposter vom Lieblingsort kostenlos gestalten: Ort wählen, Stil anpassen, in 300 dpi herunterladen.
+Kartenposter vom Lieblingsort kostenlos gestalten: Ort wählen, Stil anpassen und herunterladen.
 
 Live: https://mapelier.de/
 
