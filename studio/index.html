@@ -92,9 +92,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visi
 .pane{display:none}.pane.on{display:block}
 .nextp{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font:inherit;font-size:14px;font-weight:500;color:var(--mute);background:none;border:0;padding:4px 0;cursor:pointer}
 .nextp:hover{color:var(--ink)}
-.how{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:7px}
-.how li{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--mute)}
-.how svg{flex:none;opacity:.8}
+.how{margin:12px 0 0;font-size:13px;line-height:1.5;color:var(--mute);text-wrap:pretty}
 .how .sm{display:none}
 .inrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
 .inrow input:disabled{opacity:.45}
@@ -144,12 +142,7 @@ input[type=search]::-webkit-search-cancel-button{filter:grayscale(1);opacity:.6;
       <input id="q" type="search" placeholder="Stadt oder Adresse eingeben" aria-label="Ort suchen" aria-autocomplete="list" aria-controls="dd" aria-expanded="false" enterkeyhint="search">
       <ul id="dd" class="dd" role="listbox" hidden></ul>
     </form>
-    <ul class="how" aria-label="Bedienung">
-      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20M12 2l-3 3M12 2l3 3M12 22l-3-3M12 22l3-3M2 12l3-3M2 12l3 3M22 12l-3-3M22 12l-3 3"/></svg><span class="lg">Ziehen verschiebt die Karte</span><span class="sm">Ziehen verschiebt</span></li>
-      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5M8 11h6M11 8v6"/></svg><span class="lg">Scrollen zoomt</span><span class="sm">Zwei Finger zoomen</span></li>
-      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21.5s7-6.6 7-12a7 7 0 0 0-14 0c0 5.4 7 12 7 12z"/><circle cx="12" cy="9.5" r="2.4"/></svg><span class="lg">Klick setzt einen Punkt</span><span class="sm">Tippen setzt einen Punkt</span></li>
-    </ul>
-    <button type="button" class="nextp" data-go="text">Weiter zu Text <span aria-hidden="true">→</span></button>
+    <p class="how"><span class="lg">Verschiebe die Karte im Poster mit der Maus und zoome mit dem Mausrad genau auf den Ausschnitt, den du zeigen möchtest.</span><span class="sm">Verschiebe die Karte mit dem Finger und zoome mit zwei Fingern auf deinen Ausschnitt.</span></p>
   </section>
  </div>
  </div>
@@ -185,9 +178,10 @@ input[type=search]::-webkit-search-cancel-button{filter:grayscale(1);opacity:.6;
         <button type="button" data-v="klassisch" style="font-family:PSerif,serif;font-weight:600;font-size:16px;letter-spacing:.06em">KLASSISCH</button>
         <button type="button" data-v="leicht" style="font-family:PMont,sans-serif;font-weight:300;letter-spacing:.14em">LEICHT</button>
       </div>
+      <span class="f fo">Schriftgröße</span>
+      <div class="seg" id="ts" aria-label="Schriftgröße"><button type="button" data-v="s">Klein</button><button type="button" data-v="m">Mittel</button><button type="button" data-v="l">Groß</button></div>
       <label class="tgl">Großbuchstaben<input type="checkbox" class="tg" id="upc"></label>
     </div>
-    <button type="button" class="nextp" data-go="layout">Weiter zu Layout <span aria-hidden="true">→</span></button>
   </section>
   </div>
 
@@ -204,7 +198,6 @@ input[type=search]::-webkit-search-cancel-button{filter:grayscale(1);opacity:.6;
     </div>
     <span class="f lf">Aufteilung</span>
     <div class="lays" id="lay" aria-label="Aufteilung"></div>
-    <button type="button" class="nextp" data-go="design">Weiter zu Design <span aria-hidden="true">→</span></button>
   </section>
   </div>
 
@@ -286,9 +279,8 @@ input[type=search]::-webkit-search-cancel-button{filter:grayscale(1);opacity:.6;
   .stage{order:-1;flex:1 1 auto;min-height:0}
   .rail,.nextp,.how .lg{display:none}
   .how .sm{display:inline}
+  #ts{margin-top:10px}
   .pane{display:block}
-  .how{grid-template-columns:repeat(3,auto);justify-content:space-between;gap:6px;margin-top:12px}
-  .how li{font-size:12px;gap:5px}
   .lf,.fo{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   .panel{flex:none;height:clamp(270px,40dvh,360px);border-right:0;border-top:1px solid var(--line)}
   .dh{display:none}
@@ -363,6 +355,7 @@ const THEMES = {
   schwarz:  {n:'Schwarz',  bg:'#121212', road:'#e8e8e8', water:'#2d2d2d', park:'#1a1a1a', build:'#202020', text:'#f1f1f1'},
   nacht:    {n:'Nachtblau', bg:'#1d2a3a', road:'#e6e1d6', water:'#2f4257', park:'#223246', build:'#26364a', text:'#f0ece3'}
 };
+const TSZ = {s: .82, m: 1, l: 1.2};   /* Schriftgröße klein / mittel / groß */
 const FONTS = {
   modern:    {t:'500 {s}px PMont, sans-serif', tt:.34, tm:1,    s:'400 {s}px PMont, sans-serif', st:.3,  c:'400 {s}px PMont, sans-serif', ct:.12},
   klassisch: {t:'600 {s}px PSerif, serif',     tt:.16, tm:1.12, s:'400 {s}px PSerif, serif',     st:.24, c:'400 {s}px PSerif, serif',     ct:.08},
@@ -402,13 +395,13 @@ for (const [grp, items] of FORMATS) {
 
 /* ---------- Zustand ---------- */
 const DMIN = 60, DMAX = 120;   /* logischer Maßstab: höher = größerer Ausschnitt bei voller Straßendichte */
-const DEF = {title:'Hamburg', sub:'Deutschland', coords:'', cmode:'center', cpt:null, fmt:'30x40', orient:'p', theme:'weiss', layout:'klassisch', font:'modern', lw:'1', det:60, bld:false, park:true, sym:'none', up:'1', showSub:true, showC:true, base:'weiss', cc:{bg:'#fffdf8', road:'#3d4b5c', water:'#bcd7e6', park:'#e2ebd6', build:'#eee8de', text:'#2f3a47'}, center:[9.9937, 53.5511], zoom:13.3};
+const DEF = {title:'Hamburg', sub:'Deutschland', coords:'', cmode:'center', cpt:null, fmt:'30x40', orient:'p', theme:'weiss', layout:'klassisch', font:'modern', lw:'1', det:60, bld:false, park:true, sym:'none', up:'1', ts:'m', showSub:true, showC:true, base:'weiss', cc:{bg:'#fffdf8', road:'#3d4b5c', water:'#bcd7e6', park:'#e2ebd6', build:'#eee8de', text:'#2f3a47'}, center:[9.9937, 53.5511], zoom:13.3};
 const st = {...DEF};
 try { Object.assign(st, JSON.parse(localStorage.getItem('mapelier') || '{}')); } catch (e) {}
 if (!FMT[st.fmt]) st.fmt = DEF.fmt;
 if (st.sym === 'dot') st.sym = 'house';
 /* geteilter Link: ?s=… überschreibt den Zustand einmalig */
-const SHARE_KEYS = ['title','sub','coords','cmode','cpt','fmt','orient','theme','layout','font','lw','det','bld','park','sym','up','showSub','showC','base','cc','center','zoom'];
+const SHARE_KEYS = ['title','sub','coords','cmode','cpt','fmt','orient','theme','layout','font','lw','det','bld','park','sym','up','ts','showSub','showC','base','cc','center','zoom'];
 const b64e = o => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const b64d = t => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))));
 let fromLink = false;
@@ -454,6 +447,7 @@ function coordText() {
 }
 
 function textItems(u, maxW) {
+  const v = u * (TSZ[st.ts] || 1);
   const F = FONTS[st.font], it = [];
   const add = (txt, size, tpl, tr, gap) => {
     mctx.font = fs(tpl, size);
@@ -464,18 +458,19 @@ function textItems(u, maxW) {
   const T = st.title.trim(), S = st.showSub ? st.sub.trim() : '', C = st.showC ? coordText().trim() : '';
   const up = st.up === '1', serif = st.font === 'klassisch';
   const caps = x => up ? x.replace(/ß/g, serif ? 'SS' : 'ẞ').toUpperCase() : x;
-  if (T) add(caps(T), .088 * u * F.tm, F.t, up ? F.tt : F.tt * .12, .05 * u);
-  if (S) add(caps(S), .027 * u, F.s, up ? F.st : F.st * .3, .032 * u);
-  if (C) { if (it.length) it.push({rule: true, w: .07 * u, h: Math.max(.0016 * u, .6), gap: .032 * u}); add(C, .021 * u, F.c, F.ct, 0); }
+  if (T) add(caps(T), .088 * v * F.tm, F.t, up ? F.tt : F.tt * .12, .05 * v);
+  if (S) add(caps(S), .027 * v, F.s, up ? F.st : F.st * .3, .032 * v);
+  if (C) { if (it.length) it.push({rule: true, w: .07 * v, h: Math.max(.0016 * v, .6), gap: .032 * v}); add(C, .021 * v, F.c, F.ct, 0); }
   return it;
 }
 /* Höhe des Textblocks hängt nur von Schrift und Zeilen ab, nicht vom Inhalt: die Karte springt beim Tippen nicht */
 function blockH(u, F = FONTS[st.font]) {
+  const v = u * (TSZ[st.ts] || 1);
   const hasT = !!st.title.trim(), hasS = st.showSub && !!st.sub.trim(), hasC = st.showC && !!coordText().trim();
   const parts = [];
-  if (hasT) parts.push([.088 * u * F.tm * .72, .05 * u]);
-  if (hasS) parts.push([.027 * u * .72, .032 * u]);
-  if (hasC) { if (parts.length) parts.push([Math.max(.0016 * u, .6), .032 * u]); parts.push([.021 * u * .72, 0]); }
+  if (hasT) parts.push([.088 * v * F.tm * .72, .05 * v]);
+  if (hasS) parts.push([.027 * v * .72, .032 * v]);
+  if (hasC) { if (parts.length) parts.push([Math.max(.0016 * v, .6), .032 * v]); parts.push([.021 * v * .72, 0]); }
   return parts.reduce((a, [h, g], i) => a + h + (i < parts.length - 1 ? g : 0), 0);
 }
 
@@ -944,6 +939,7 @@ const segUpd = {};
 segUpd.orient = seg('orient', 'orient', () => apply(true));
 segUpd.layout = seg('lay', 'layout', () => apply(true, true));
 segUpd.font = seg('font', 'font', () => apply(false));
+segUpd.ts = seg('ts', 'ts', () => apply(false));
 /* Farben: sechs Vorlagen; „Eigene Farben“ startet mit der gewählten Vorlage */
 const eig = $('eig');
 function themeUpd() {
@@ -982,7 +978,7 @@ function showPane(name) {
   $('scroll').scrollTop = 0;
 }
 $('rail').addEventListener('click', e => { const b = e.target.closest('button'); if (b) showPane(b.dataset.pane); });
-for (const b of document.querySelectorAll('.nextp')) b.addEventListener('click', () => showPane(b.dataset.go));
+
 
 
 
