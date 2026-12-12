@@ -1157,48 +1157,33 @@ function showPane(name) {
 /* ---------- Handy: Leiste unten, Fenster gleitet hoch ---------- */
 const panelEl = $('panel'), mqM = matchMedia('(max-width: 760px)');
 let pane = 'ort';
-/* Zwei Höhen wie bei Apple Karten: halb (Poster bleibt sichtbar) und hoch (2/3, legt sich über das Poster) */
-let tall = false;
+/* Fenster legt sich über das Poster (das Poster bleibt groß); immer gleich hoch: 2/3 des Bildschirms */
 const barH = () => $('rail').offsetHeight;
-const hHalf = () => Math.round(Math.min(innerHeight * .47, 420));
-const hTall = () => Math.max(hHalf(), Math.round(innerHeight * 2 / 3 - barH()));
+const hSheet = () => Math.round(Math.max(300, innerHeight * 2 / 3 - barH()));
 function sheetSync() {
   const open = mqM.matches && panelEl.classList.contains('open');
-  document.documentElement.style.setProperty('--ph', (tall ? hTall() : hHalf()) + 'px');
-  document.documentElement.style.setProperty('--sh', open ? hHalf() + 'px' : '0px');
+  document.documentElement.style.setProperty('--ph', hSheet() + 'px');
+  document.documentElement.style.setProperty('--sh', '0px');
   for (const b of $('rail').children) b.setAttribute('aria-pressed', String(b.dataset.pane === pane && (!mqM.matches || open)));
 }
 function sheetOpen(name) {
   pane = name; showPane(name);
   $('sheett').textContent = $('rail').querySelector(`[data-pane="${name}"]`).textContent.trim();
-  if (!panelEl.classList.contains('open')) tall = false;
   panelEl.classList.add('open'); sheetSync();
 }
-function sheetClose() { qIn.blur(); panelEl.classList.remove('open'); tall = false; sheetSync(); }
+function sheetClose() { qIn.blur(); panelEl.classList.remove('open'); sheetSync(); }
 $('rail').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (!mqM.matches) { pane = b.dataset.pane; showPane(pane); return; }
   if (panelEl.classList.contains('open') && pane === b.dataset.pane) sheetClose(); else sheetOpen(b.dataset.pane);
 });
 $('sheetx').addEventListener('click', sheetClose);
-/* Griff: hochziehen = groß, runterziehen = klein bzw. schließen, antippen = umschalten */
-{ let y0 = null, dy = 0, h0 = 0;
+/* Am Griff runterziehen schließt das Fenster */
+{ let y0 = null, dy = 0;
   const hd = $('sheethd');
-  hd.addEventListener('pointerdown', e => { if (e.target.closest('#sheetx')) return; y0 = e.clientY; dy = 0; h0 = panelEl.offsetHeight; hd.setPointerCapture(e.pointerId); panelEl.classList.add('drag'); });
-  hd.addEventListener('pointermove', e => {
-    if (y0 === null) return; dy = e.clientY - y0;
-    const h = h0 - dy;
-    if (h >= hHalf()) { panelEl.style.height = Math.min(h, hTall() + 24) + 'px'; panelEl.style.transform = ''; }
-    else { panelEl.style.height = hHalf() + 'px'; panelEl.style.transform = `translateY(${hHalf() - h}px)`; }
-  });
-  const end = () => {
-    if (y0 === null) return; y0 = null;
-    panelEl.classList.remove('drag'); panelEl.style.height = ''; panelEl.style.transform = '';
-    if (Math.abs(dy) < 6) tall = !tall;
-    else if (dy < -50) tall = true;
-    else if (dy > 50) { if (tall && h0 - dy > hHalf() - 70) tall = false; else return sheetClose(); }
-    sheetSync();
-  };
+  hd.addEventListener('pointerdown', e => { if (e.target.closest('#sheetx')) return; y0 = e.clientY; dy = 0; hd.setPointerCapture(e.pointerId); panelEl.classList.add('drag'); });
+  hd.addEventListener('pointermove', e => { if (y0 === null) return; dy = Math.max(0, e.clientY - y0); panelEl.style.transform = `translateY(${dy}px)`; });
+  const end = () => { if (y0 === null) return; y0 = null; panelEl.classList.remove('drag'); panelEl.style.transform = ''; if (dy > 70) sheetClose(); };
   hd.addEventListener('pointerup', end); hd.addEventListener('pointercancel', end);
 }
 addEventListener('resize', sheetSync);
