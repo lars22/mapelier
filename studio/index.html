@@ -718,7 +718,10 @@ function initMap() {
   map.keyboard.disableRotation();
   map.on('move', redraw);
   map.on('moveend', () => { const c = map.getCenter(); st.center = [c.lng, c.lat]; st.zoom = map.getZoom(); save(); autoDetail(); chipUpd(); });
-  map.on('click', e => { st.cmode = 'point'; st.cpt = [e.lngLat.lng, e.lngLat.lat]; cIn.value = coordText(); cUpd(); apply(false); });
+  map.on('click', e => {
+    /* Handy: Ein Tipp in die Karte schließt das Fenster. Gesetzt wird der Punkt dabei nur im Bereich Text. */
+    if (mqM.matches && panelEl.classList.contains('open')) { const keep = pane === 'text'; sheetClose(); if (!keep) return; }
+    st.cmode = 'point'; st.cpt = [e.lngLat.lng, e.lngLat.lat]; cIn.value = coordText(); cUpd(); apply(false); });
   map.on('dataloading', () => { if (!loadT && !loadingShown) loadT = setTimeout(() => { loadingShown = true; chipUpd(); }, 600); });
   map.on('idle', () => { firstIdle = true; clearTimeout(slowT); clearTimeout(loadT); loadT = 0; loadingShown = false; err = ''; chipUpd(); });
   map.on('error', e => { console.warn(e && e.error); if (!map.loaded()) { err = 'Kartendaten konnten nicht geladen werden.'; chipUpd(); } });
@@ -1212,6 +1215,8 @@ $('rail').addEventListener('click', e => {
   if (panelEl.classList.contains('open') && pane === b.dataset.pane) sheetClose(); else sheetOpen(b.dataset.pane);
 });
 $('sheetx').addEventListener('click', sheetClose);
+/* Tipp auf die graue Fläche um das Poster schließt das Fenster ebenfalls */
+$('stage').addEventListener('click', e => { if (mqM.matches && panelEl.classList.contains('open') && !e.target.closest('.uh, .mbrand, .chip')) sheetClose(); });
 /* Am Griff runterziehen schließt das Fenster */
 { let y0 = null, dy = 0;
   const hd = $('sheethd');
