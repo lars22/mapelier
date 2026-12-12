@@ -249,7 +249,7 @@ h1,h2,h3{font-family:PMont,system-ui,sans-serif;font-weight:700;letter-spacing:-
 {
 /* Saisonhinweis: Weihnachten (15.11.–24.12.) und Valentinstag (15.1.–14.2.) */
 const now = new Date(), md = (now.getMonth() + 1) * 100 + now.getDate();
-const SEASON = md >= 1115 && md <= 1224 ? ['Still looking for a Christmas gift?', 'Give your favorite place.']
+const SEASON = md >= 1115 && md <= 1224 ? ['Still looking for a Christmas gift?', 'Gift your favorite place.']
   : md >= 115 && md <= 214 ? ['Valentine’s Day is coming.', 'Give the place you share.'] : null;
 if (SEASON) { const b = document.createElement('b'); b.textContent = SEASON[0]; const l = document.getElementById('seasonlink'); l.append(b, ' ' + SEASON[1]); document.getElementById('season').hidden = false; }
 /* Besucherzählung (GoatCounter, ohne Cookies, ohne Speicherung im Browser) */
