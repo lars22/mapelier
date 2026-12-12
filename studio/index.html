@@ -316,6 +316,9 @@ input[type=search]::-webkit-search-cancel-button{filter:grayscale(1);opacity:.6;
   .mbrand sup{margin-left:4px;padding:2px 6px;border-radius:99px;background:#FFB8D2;color:#4a4b4f;font-size:9px;font-weight:700;letter-spacing:.05em;vertical-align:4px}
   .uh{position:fixed;top:6px;left:auto;right:12px}
   .chip{top:10px}
+  html,body{overflow:hidden;overscroll-behavior:none}
+  .kb .panel{bottom:calc(var(--kb) + 8px);height:min(var(--ph), calc(var(--vvh) - 24px));transition:none}
+  .kb .rail{visibility:hidden}
 }
 </style>
 <main class="stage" id="stage">
@@ -1068,6 +1071,8 @@ function pick(x) {
   const target = {center: [x.lng, x.lat], zoom: z};
   adjusting = true; apply(false); if (map) map.jumpTo(target); st.center = target.center; st.zoom = z; restyle(); adjusting = false;
   save();
+  /* Handy: Fenster schließen, damit man das neue Poster sofort sieht */
+  if (typeof sheetClose === 'function' && matchMedia('(max-width: 760px)').matches) sheetClose();
 }
 
 /* ---------- Bedienelemente ---------- */
@@ -1094,7 +1099,7 @@ $('lay').innerHTML = [['klassisch', 'Klassisch'], ['voll', 'Vollbild'], ['rand',
 function cUpd() {
   $('creset').hidden = st.cmode === 'center';
   $('symrow').hidden = st.cmode !== 'point';
-  $('chint').textContent = st.cmode === 'manual' ? 'Eigener Text.' : 'Klicke in die Karte, um eine Koordinate auszuwählen.';
+  $('chint').textContent = st.cmode === 'manual' ? 'Eigener Text.' : matchMedia('(max-width: 760px)').matches ? 'Tippe in die Karte, um eine Koordinate auszuwählen.' : 'Klicke in die Karte, um eine Koordinate auszuwählen.';
 }
 function syncInputs() { tIn.value = st.title; sIn.value = st.sub; cIn.value = coordText(); cUpd(); }
 tIn.addEventListener('input', () => { st.title = tIn.value; apply(false); });
@@ -1189,6 +1194,19 @@ $('sheetx').addEventListener('click', sheetClose);
 addEventListener('resize', sheetSync);
 mqM.addEventListener('change', () => { if (!mqM.matches) showPane(pane); sheetSync(); });
 sheetSync();
+mqM.addEventListener('change', cUpd);
+/* Tastatur am Handy: Fenster sitzt direkt über der Tastatur und wird bei Bedarf niedriger */
+if (window.visualViewport) {
+  const vv = visualViewport, root = document.documentElement;
+  const kb = () => {
+    const k = mqM.matches ? Math.max(0, Math.round(innerHeight - vv.height - vv.offsetTop)) : 0;
+    root.classList.toggle('kb', k > 80);
+    root.style.setProperty('--kb', (k > 80 ? k : 0) + 'px');
+    root.style.setProperty('--vvh', Math.round(vv.height) + 'px');
+    if (k > 80) { const a = document.activeElement; if (a && panelEl.contains(a)) a.scrollIntoView({block: 'nearest'}); }
+  };
+  vv.addEventListener('resize', kb); vv.addEventListener('scroll', kb); kb();
+}
 
 
 
