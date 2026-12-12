@@ -17,7 +17,8 @@ Die Seite besteht nur aus statischen Dateien und läuft vollständig im Browser.
 ## Dateien
 
 ```
-index.html      Startseite
+index.html      Startseite (Deutsch)
+en/             Startseite und Datenschutz auf Englisch
 studio/         Editor (eine HTML-Datei mit CSS und JavaScript)
 datenschutz/    Datenschutzhinweise
 fonts/          Montserrat und Crimson Text (WOFF)

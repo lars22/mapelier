@@ -239,7 +239,7 @@ input[type=search]::-webkit-search-cancel-button{filter:grayscale(1);opacity:.6;
     <p class="cap" id="ocap" hidden></p>
     <button type="button" id="go" class="btn"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 1.5v9M4 7l4 4 4-4M2 14.5h12"/></svg><span id="golabel">Poster herunterladen</span></button>
     <p id="stat" class="stat" role="status"></p>
-    <p class="attr">Kartendaten © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL) · <a href="https://openfreemap.org">OpenFreeMap</a> · <a href="https://open-meteo.com">Open-Meteo</a> · <a href="https://nominatim.org">Nominatim</a> · <a href="../datenschutz/">Datenschutz</a></p>
+    <p class="attr">Kartendaten © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL) · <a href="https://openfreemap.org">OpenFreeMap</a> · <a href="https://open-meteo.com">Open-Meteo</a> · <a href="https://nominatim.org">Nominatim</a> · <a class="privl" href="../datenschutz/">Datenschutz</a> · <a class="langsw" href="?lang=en">English</a></p>
   </section>
   </div>
  </div>
@@ -288,8 +288,8 @@ input[type=search]::-webkit-search-cancel-button{filter:grayscale(1);opacity:.6;
 .hint .sm{display:none}
 .src{position:absolute;left:16px;bottom:9px;margin:0;font-size:11px;color:var(--mute);opacity:.75;z-index:2}
 .src a{color:inherit;text-decoration:none}.src a:hover{text-decoration:underline}
-.priv{position:absolute;right:14px;bottom:9px;font-size:11px;color:var(--mute);opacity:.75;text-decoration:none;z-index:2}
-.priv:hover{text-decoration:underline}
+.priv{position:absolute;right:14px;bottom:9px;margin:0;font-size:11px;color:var(--mute);opacity:.75;z-index:2}
+.priv a{color:inherit;text-decoration:none}.priv a:hover{text-decoration:underline}
 @media(max-width:760px){
   :root{--bar:60px;--safe:env(safe-area-inset-bottom,0px)}
   .app{display:block;height:100dvh}
@@ -330,7 +330,7 @@ input[type=search]::-webkit-search-cancel-button{filter:grayscale(1);opacity:.6;
     <button type="button" class="undo" id="redo" hidden aria-label="Wiederherstellen" title="Wiederherstellen (Strg+Umschalt+Z)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
   </div>
   <p class="src">Kartendaten © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL) · <a href="https://openfreemap.org">OpenFreeMap</a> · <a href="https://open-meteo.com">Open-Meteo</a> · <a href="https://nominatim.org">Nominatim</a></p>
-  <a class="priv" href="../datenschutz/">Datenschutz</a>
+  <p class="priv"><a class="langsw" href="?lang=en">English</a> · <a class="privl" href="../datenschutz/">Datenschutz</a></p>
 </main>
 </div>
 
@@ -364,6 +364,22 @@ input[type=search]::-webkit-search-cancel-button{filter:grayscale(1);opacity:.6;
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script>
 {
+/* ---------- Sprache: Deutsch / Englisch ---------- */
+const LANG = (() => {
+  const q = new URLSearchParams(location.search).get('lang');
+  if (q === 'de' || q === 'en') { try { localStorage.setItem('mapelier-lang', q); } catch (e) {} return q; }
+  try { const v = localStorage.getItem('mapelier-lang'); if (v === 'de' || v === 'en') return v; } catch (e) {}
+  return /^de\b/i.test(navigator.language || '') ? 'de' : 'en';
+})();
+const EN = {"KLASSISCH": "CLASSIC", "LEICHT": "LIGHT", "Ort": "Place", "Text": "Text", "Layout": "Layout", "Design": "Design", "Export": "Export", "Titel": "Title", "Untertitel": "Subtitle", "Koordinaten": "Coordinates", "Font": "Font", "Schriftgröße": "Text size", "Klein": "Small", "Mittel": "Medium", "Groß": "Large", "Großbuchstaben": "Uppercase", "Symbol": "Symbol", "Keins": "None", "Format": "Size", "Aufteilung": "Frame", "Farbe": "Color", "Eigene Farben": "Custom colors", "Linien": "Lines", "Fein": "Fine", "Normal": "Normal", "Kräftig": "Bold", "Gebäude": "Buildings", "Grünflächen": "Green spaces", "Papier": "Paper", "Straßen": "Streets", "Wasser": "Water", "Natur": "Nature", "Dateiformat": "File format", "Schrift": "Font", "Kartendetails": "Map details", "Schließen": "Close", "Datenschutz": "Privacy", "Kartendaten ©": "Map data ©", "Kartenmitte verwenden": "Use map center", "Poster herunterladen": "Download poster", "Dein Poster ist fertig": "Your poster is ready", "Mapelier teilen": "Share Mapelier", "Vielen Dank, dass du dieses Open-Source-Projekt unterstützt. Teile Mapelier gerne mit deinen Liebsten.": "Thank you for supporting this open-source project. Feel free to share Mapelier with the people you love.", "Erstelle kostenlos Karten von deinen Lieblingsorten – für dich oder deine Liebsten.": "Create free map posters of your favorite places – for yourself or the people you love.", "Verschiebe die Karte im Poster mit der Maus und zoome mit dem Mausrad genau auf den Ausschnitt, den du zeigen möchtest.": "Drag the map inside the poster with your mouse and use the scroll wheel to zoom in on exactly the area you want to show.", "Verschiebe die Karte mit dem Finger und zoome mit zwei Fingern auf deinen Ausschnitt.": "Drag the map with one finger and pinch with two fingers to frame your area.", "Klicke in die Karte, um eine Koordinate auszuwählen.": "Click on the map to pick a coordinate.", "Tippe in die Karte, um eine Koordinate auszuwählen.": "Tap on the map to pick a coordinate.", "Eigener Text.": "Custom text.", "Weiß": "White", "Farbig": "Pastel", "Sand": "Sand", "Kontrast": "Contrast", "Schwarz": "Black", "Nachtblau": "Midnight", "Klassisch": "Classic", "Vollbild": "Full", "Randlos": "Borderless", "Kreis": "Circle", "Stadt oder Adresse eingeben": "Enter a city or address", "Ort suchen": "Search place", "Bereiche": "Sections", "Ausrichtung": "Orientation", "Hochformat": "Portrait", "Querformat": "Landscape", "Haus": "House", "Herz": "Heart", "Stern": "Star", "Pin": "Pin", "Kein Symbol": "No symbol", "Untertitel anzeigen": "Show subtitle", "Koordinaten anzeigen": "Show coordinates", "Rückgängig": "Undo", "Wiederherstellen": "Redo", "Rückgängig (Strg+Z)": "Undo (Ctrl+Z)", "Wiederherstellen (Strg+Umschalt+Z)": "Redo (Ctrl+Shift+Z)", "Karte lädt …": "Loading map …", "Bei so großen Ausschnitten fehlen kleine Straßen.": "Small streets are hidden at this scale.", "Die Kartenbibliothek konnte nicht geladen werden. Internetverbindung prüfen.": "The map library could not be loaded. Please check your connection.", "Dein Browser unterstützt kein WebGL, das für die Karte nötig ist.": "Your browser does not support WebGL, which the map needs.", "Der Kartendienst antwortet gerade nicht. Bitte die Seite gleich neu laden.": "The map service is not responding right now. Please reload the page in a moment.", "Kartendaten konnten nicht geladen werden.": "Map data could not be loaded.", "Adresse wird gesucht …": "Searching address …", "Die Adresssuche antwortet gerade nicht. Bitte gleich nochmal.": "Address search is not responding right now. Please try again in a moment.", "Keine Adresse gefunden. Mit Ort versuchen, z. B. „Hauptstraße 5, Leipzig“.": "No address found. Try adding the city, e.g. “10 Downing Street, London”.", "Straße, Hausnummer, Ort": "Street, number, city", "Poster wird in voller Auflösung gezeichnet …": "Drawing the poster in full resolution …", "Vektorgrafik wird erstellt …": "Creating vector graphic …", "Das hat nicht geklappt. Bitte ein kleineres Format wählen oder das Poster am Computer herunterladen.": "That didn’t work. Please choose a smaller size or download the poster on a computer.", "Link kopiert ✓": "Link copied ✓", "Beste Bildqualität in 300 dpi – ideal für Fotodienste und zum Ausdrucken.": "Best image quality at 300 dpi – ideal for photo print services and printing at home.", "Kleinere Datei, gut zum Verschicken. Fast so scharf wie PNG.": "Smaller file, good for sending. Almost as sharp as PNG.", "In genau der Postergröße – ideal für Druckereien und Copyshops.": "Exactly the poster size – ideal for print shops.", "Vektorgrafik zum Weiterbearbeiten, z. B. in Illustrator, Affinity oder Inkscape.": "Vector graphic for further editing, e.g. in Illustrator, Affinity or Inkscape.", "Poster-Editor: Kartenposter gestalten | Mapelier": "Map poster editor | Mapelier"};
+const T = s => (LANG === 'en' && EN[s]) || s;
+function translateDom(root) {
+  if (LANG !== 'en') return;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  for (let n; (n = w.nextNode());) { const t = n.nodeValue.trim(); if (t && EN[t]) n.nodeValue = n.nodeValue.replace(t, EN[t]); }
+  for (const el of root.querySelectorAll('[placeholder],[title],[aria-label]'))
+    for (const a of ['placeholder', 'title', 'aria-label']) { const v = el.getAttribute(a); if (v && EN[v]) el.setAttribute(a, EN[v]); }
+}
 const $ = id => document.getElementById(id);
 const dec = n => String(n).replace('.', ',');
 const rgba = (h, a) => { const n = parseInt(h.slice(1), 16); return `rgba(${n >> 16},${n >> 8 & 255},${n & 255},${a})`; };
@@ -417,7 +433,7 @@ for (const [grp, items] of FORMATS) {
 
 /* ---------- Zustand ---------- */
 const DMIN = 60, DMAX = 120;   /* logischer Maßstab: höher = größerer Ausschnitt bei voller Straßendichte */
-const DEF = {title:'Hamburg', sub:'Deutschland', coords:'', cmode:'center', cpt:null, fmt:'30x40', orient:'p', theme:'weiss', layout:'klassisch', font:'modern', lw:'1', det:60, bld:false, park:true, sym:'none', up:'1', ts:'m', ex:'png', showSub:true, showC:true, base:'weiss', cc:{bg:'#fffdf8', road:'#3d4b5c', water:'#bcd7e6', park:'#e2ebd6', build:'#eee8de', text:'#2f3a47'}, center:[9.9937, 53.5511], zoom:13.3};
+const DEF = {title:'Hamburg', sub: LANG === 'en' ? 'Germany' : 'Deutschland', coords:'', cmode:'center', cpt:null, fmt:'30x40', orient:'p', theme:'weiss', layout:'klassisch', font:'modern', lw:'1', det:60, bld:false, park:true, sym:'none', up:'1', ts:'m', ex:'png', showSub:true, showC:true, base:'weiss', cc:{bg:'#fffdf8', road:'#3d4b5c', water:'#bcd7e6', park:'#e2ebd6', build:'#eee8de', text:'#2f3a47'}, center:[9.9937, 53.5511], zoom:13.3};
 const st = {...DEF};
 try { Object.assign(st, JSON.parse(localStorage.getItem('mapelier') || '{}')); } catch (e) {}
 if (!FMT[st.fmt]) st.fmt = DEF.fmt;
@@ -665,7 +681,7 @@ const chip = $('chip'); let err = '', loadT = 0, loadingShown = false, slowT = 0
 function chipUpd() {
   const low = map && map.getZoom() < 12.95 && st.det >= DMAX - .5;
   const t = err || (loadingShown ? 'Karte lädt …' : '') || (low ? 'Bei so großen Ausschnitten fehlen kleine Straßen.' : '');
-  chip.textContent = t; chip.hidden = !t;
+  chip.textContent = T(t); chip.hidden = !t;
 }
 let raf = 0;
 function redraw() {
@@ -713,7 +729,7 @@ function info() {
   const o = outSize(), n = v => v.toLocaleString('de-DE');
   const sq = G.f.w === G.f.h;
   const cap = $('ocap'); cap.hidden = !(o.capped && o.dpi < 290) || st.ex === 'svg';
-  if (!cap.hidden) cap.textContent = `Auf diesem Gerät sind bei diesem Format höchstens ${Math.round(o.dpi)} dpi möglich. Für volle 300 dpi am Computer herunterladen.`;
+  if (!cap.hidden) cap.textContent = LANG === 'en' ? `This device can export at most ${Math.round(o.dpi)} dpi at this size. Download on a computer for full 300 dpi.` : `Auf diesem Gerät sind bei diesem Format höchstens ${Math.round(o.dpi)} dpi möglich. Für volle 300 dpi am Computer herunterladen.`;
   for (const b of $('orient').children) b.disabled = sq;
 }
 function renderMap(g, k) {
@@ -873,14 +889,14 @@ async function exportImg() {
   if (!map || exporting) return;
   exporting = true;
   const go = $('go'), stat = $('stat');
-  go.disabled = true; stat.textContent = st.ex === 'svg' ? 'Vektorgrafik wird erstellt …' : 'Poster wird in voller Auflösung gezeichnet …';
+  go.disabled = true; stat.textContent = T(st.ex === 'svg' ? 'Vektorgrafik wird erstellt …' : 'Poster wird in voller Auflösung gezeichnet …');
   try {
     await document.fonts.ready;
     if (st.ex === 'svg') {
       const g = geo(), blob = await makeSvg(g);
       saveBlob(blob, fileName(g));
       track(`download/${g.f.id.toLowerCase()}-svg`, true);
-      stat.textContent = `Fertig: ${fileName(g)}, ${dec((blob.size / 1048576).toFixed(1))} MB`;
+      stat.textContent = `${LANG === 'en' ? 'Done' : 'Fertig'}: ${fileName(g)}, ${dec((blob.size / 1048576).toFixed(1))} MB`;
       thanks(); return;
     }
     const g = geo();
@@ -911,11 +927,11 @@ async function exportImg() {
     if (!blob) throw new Error('Bild zu groß');
     saveBlob(blob, fileName(g));
     track(`download/${g.f.id.toLowerCase()}-${st.ex}`, true);
-    stat.textContent = `Fertig: ${fileName(g)}, ${dec((blob.size / 1048576).toFixed(1))} MB`;
+    stat.textContent = `${LANG === 'en' ? 'Done' : 'Fertig'}: ${fileName(g)}, ${dec((blob.size / 1048576).toFixed(1))} MB`;
     thanks();
   } catch (e) {
     console.error(e);
-    stat.textContent = 'Das hat nicht geklappt. Bitte ein kleineres Format wählen oder das Poster am Computer herunterladen.';
+    stat.textContent = T('Das hat nicht geklappt. Bitte ein kleineres Format wählen oder das Poster am Computer herunterladen.');
   } finally { exporting = false; go.disabled = false; }
 }
 
@@ -943,11 +959,11 @@ $('thx-close').addEventListener('click', thanksClose);
 $('thx').addEventListener('click', e => { if (e.target.id === 'thx') thanksClose(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('thx').hidden) thanksClose(); });
 $('thx-share').addEventListener('click', async () => {
-  const url = 'https://mapelier.de/', btn = $('thx-share');
+  const url = LANG === 'en' ? 'https://mapelier.de/en/' : 'https://mapelier.de/', btn = $('thx-share');
   track('share-projekt', true);
   try {
     if (navigator.share) { await navigator.share({title: 'Mapelier', text: 'Gestalte kostenlos ein Kartenposter deines Lieblingsorts.', url}); return; }
-    await navigator.clipboard.writeText(url); btn.textContent = 'Link kopiert ✓';
+    await navigator.clipboard.writeText(url); btn.textContent = T('Link kopiert ✓');
   } catch (e) {}
 });
 
@@ -967,7 +983,7 @@ function getJSON(url, ms, ctl) {
 }
 const spanPop = p => p >= 1e6 ? 14000 : p >= 2e5 ? 9000 : p >= 5e4 ? 6000 : p >= 1e4 ? 4000 : 2500;
 function places(q, ctl) {
-  return getJSON('https://geocoding-api.open-meteo.com/v1/search?count=6&language=de&format=json&name=' + encodeURIComponent(q), 3000, ctl)
+  return getJSON(`https://geocoding-api.open-meteo.com/v1/search?count=6&language=${LANG}&format=json&name=` + encodeURIComponent(q), 3000, ctl)
     .then(j => (j.results || []).map(r => ({name: r.name, lat: r.latitude, lng: r.longitude, country: r.country || '',
       detail: [...new Set([r.admin1, r.country].filter(Boolean))].join(', '), span: spanPop(r.population || 0)})));
 }
@@ -976,7 +992,7 @@ async function addresses(q, ctl) {
   const wait = 1100 - (Date.now() - lastNomi);
   if (wait > 0) await new Promise(r => setTimeout(r, wait));
   lastNomi = Date.now();
-  const j = await getJSON('https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=6&accept-language=de&q=' + encodeURIComponent(q), 8000, ctl);
+  const j = await getJSON(`https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=6&accept-language=${LANG}&q=` + encodeURIComponent(q), 8000, ctl);
   return j.map(x => {
     const a = x.address || {}, street = [a.road, a.house_number].filter(Boolean).join(' ');
     const city = a.city || a.town || a.village || a.municipality || '';
@@ -998,7 +1014,7 @@ function render(list, q, msg) {
     const l = document.createElement('li'), b = document.createElement('button'), box = document.createElement('div'), n = document.createElement('b'), d = document.createElement('span');
     b.type = 'button'; b.tabIndex = -1; b.setAttribute('role', 'option'); b.setAttribute('aria-selected', String(i === active));
     b.insertAdjacentHTML('afterbegin', r.kind === 'addr' ? ICON_ADDR : ICON_PLACE);
-    if (r.kind === 'addr') { n.textContent = `„${r.q}“ als Adresse suchen`; d.textContent = 'Straße, Hausnummer, Ort'; }
+    if (r.kind === 'addr') { n.textContent = LANG === 'en' ? `Search “${r.q}” as an address` : `„${r.q}“ als Adresse suchen`; d.textContent = T('Straße, Hausnummer, Ort'); }
     else { n.textContent = r.x.name; d.textContent = r.x.detail; }
     box.append(n, d); b.append(box);
     b.addEventListener('mousedown', e => e.preventDefault());
@@ -1033,12 +1049,12 @@ async function searchAddr(q) {
   const key = 'a:' + q.toLowerCase();
   if (cache.has(key)) { showAddr(cache.get(key), q); return; }
   acCtl = new AbortController(); const ctl = acCtl;
-  rows = []; dd.replaceChildren(); const l = document.createElement('li'); l.className = 'muted'; l.textContent = 'Adresse wird gesucht …'; dd.append(l); dd.hidden = false;
+  rows = []; dd.replaceChildren(); const l = document.createElement('li'); l.className = 'muted'; l.textContent = T('Adresse wird gesucht …'); dd.append(l); dd.hidden = false;
   try { const list = await addresses(q, ctl); if (ctl.signal.aborted) return; cache.set(key, list); showAddr(list, q); }
-  catch (e) { if (!ctl.signal.aborted) { render([], '', 'Die Adresssuche antwortet gerade nicht. Bitte gleich nochmal.'); } }
+  catch (e) { if (!ctl.signal.aborted) { render([], '', T('Die Adresssuche antwortet gerade nicht. Bitte gleich nochmal.')); } }
 }
 function showAddr(list, q) {
-  if (!list.length) { render([], '', 'Keine Adresse gefunden. Mit Ort versuchen, z. B. „Hauptstraße 5, Leipzig“.'); return; }
+  if (!list.length) { render([], '', T('Keine Adresse gefunden. Mit Ort versuchen, z. B. „Hauptstraße 5, Leipzig“.')); return; }
   if (list.length === 1) { pick(list[0]); return; }
   render(list, '');
 }
@@ -1099,7 +1115,7 @@ $('lay').innerHTML = [['klassisch', 'Klassisch'], ['voll', 'Vollbild'], ['rand',
 function cUpd() {
   $('creset').hidden = st.cmode === 'center';
   $('symrow').hidden = st.cmode !== 'point';
-  $('chint').textContent = st.cmode === 'manual' ? 'Eigener Text.' : matchMedia('(max-width: 760px)').matches ? 'Tippe in die Karte, um eine Koordinate auszuwählen.' : 'Klicke in die Karte, um eine Koordinate auszuwählen.';
+  $('chint').textContent = T(st.cmode === 'manual' ? 'Eigener Text.' : matchMedia('(max-width: 760px)').matches ? 'Tippe in die Karte, um eine Koordinate auszuwählen.' : 'Klicke in die Karte, um eine Koordinate auszuwählen.');
 }
 function syncInputs() { tIn.value = st.title; sIn.value = st.sub; cIn.value = coordText(); cUpd(); }
 tIn.addEventListener('input', () => { st.title = tIn.value; apply(false); });
@@ -1119,7 +1135,7 @@ const EX = {
   svg: {n: 'SVG', h: 'Vektorgrafik zum Weiterbearbeiten, z. B. in Illustrator, Affinity oder Inkscape.'}
 };
 if (!EX[st.ex]) st.ex = 'png';
-function exUpd() { $('exhint').textContent = EX[st.ex].h; $('golabel').textContent = EX[st.ex].n + ' herunterladen'; info(); }
+function exUpd() { $('exhint').textContent = T(EX[st.ex].h); $('golabel').textContent = LANG === 'en' ? 'Download ' + EX[st.ex].n : EX[st.ex].n + ' herunterladen'; info(); }
 segUpd.ex = seg('ex', 'ex', () => { exUpd(); save(); });
 /* Farben: sechs Vorlagen; „Eigene Farben“ startet mit der gewählten Vorlage */
 const eig = $('eig');
@@ -1212,6 +1228,14 @@ if (window.visualViewport) {
 
 
 /* ---------- Start ---------- */
+if (LANG === 'en') {
+  document.documentElement.lang = 'en';
+  document.title = T(document.title);
+  translateDom(document.body);
+  for (const a of document.querySelectorAll('.privl')) a.href = '../en/privacy/';
+  for (const a of document.querySelectorAll('.brand a, .mbrand')) a.href = '../en/';
+}
+for (const a of document.querySelectorAll('.langsw')) { a.textContent = LANG === 'en' ? 'Deutsch' : 'English'; a.href = '?lang=' + (LANG === 'en' ? 'de' : 'en'); }
 ccSync(); themeUpd(); exUpd();
 track(location.pathname || '/');
 syncInputs(); apply(false); initMap();

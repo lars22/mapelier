@@ -8,6 +8,9 @@
 <meta name="keywords" content="Kartenposter, Stadtposter, Stadtkarte Poster, Poster Lieblingsort, personalisiertes Poster, Karte Poster kostenlos, Geschenk Stadtkarte, Weihnachtsgeschenk personalisiert, Koordinaten Poster, Map Poster">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://mapelier.de/">
+<link rel="alternate" hreflang="de" href="https://mapelier.de/">
+<link rel="alternate" hreflang="en" href="https://mapelier.de/en/">
+<link rel="alternate" hreflang="x-default" href="https://mapelier.de/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
 <meta property="og:site_name" content="Mapelier">
@@ -70,8 +73,8 @@ h1,h2,h3{font-family:PMont,system-ui,sans-serif;font-weight:700;letter-spacing:-
 <header class="nav" id="nav">
   <div class="wrap">
     <a class="logo" href="./" aria-label="Mapelier Startseite">Mapelier<sup>BETA</sup></a>
-    <ul><li><a href="#beispiele">Beispiele</a></li><li><a href="#so-gehts">So geht’s</a></li><li><a href="#fragen">Fragen</a></li></ul>
-    <a class="btn" href="studio/">Poster gestalten</a>
+    <ul><li><a href="#beispiele">Beispiele</a></li><li><a href="#so-gehts">So geht’s</a></li><li><a href="#fragen">Fragen</a></li><li><a href="en/" hreflang="en" lang="en">English</a></li></ul>
+    <a class="btn" href="studio/?lang=de">Poster gestalten</a>
   </div>
 </header>
 
@@ -88,11 +91,11 @@ h1,h2,h3{font-family:PMont,system-ui,sans-serif;font-weight:700;letter-spacing:-
 </style>
 <section class="hero">
   <div class="wrap">
-    <p class="season" id="season" hidden><a href="studio/" id="seasonlink"></a></p>
+    <p class="season" id="season" hidden><a href="studio/?lang=de" id="seasonlink"></a></p>
     <h1>Die Karte deines <span class="hl">Lieblingsorts</span> als Poster.</h1>
     <p class="sub">Wähle deinen Lieblingsort und gestalte das Poster ganz in deinem Stil. 100 % kostenlos und in 5 Minuten erstellt.</p>
     <div class="go">
-      <a class="btn" href="studio/">Jetzt Poster gestalten <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      <a class="btn" href="studio/?lang=de">Jetzt Poster gestalten <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
     </div>
   </div>
 </section>
@@ -232,13 +235,13 @@ h1,h2,h3{font-family:PMont,system-ui,sans-serif;font-weight:700;letter-spacing:-
   <div class="wrap">
     <h2>Welcher Ort bedeutet dir etwas?</h2>
     <p>In wenigen Minuten wird er zu deinem Poster – für deine Wand oder als Geschenk.</p>
-    <a class="btn" href="studio/">Poster gestalten <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    <a class="btn" href="studio/?lang=de">Poster gestalten <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
   </div>
 </section>
 <footer class="foot">
   <div class="wrap">
     <span>Mapelier · Kartendaten © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a> (ODbL)</span>
-    <a class="priv" href="datenschutz/">Datenschutz</a>
+    <span class="priv"><a href="en/" hreflang="en" lang="en">English</a> · <a href="datenschutz/">Datenschutz</a></span>
   </div>
 </footer>
 
@@ -286,7 +289,7 @@ function style(T) {
 const dms = (v, p, n) => { const h = v >= 0 ? p : n; v = Math.abs(v); let d = Math.floor(v), m = Math.round((v - d) * 60); if (m === 60) { m = 0; d++; } return `${d}°${String(m).padStart(2, '0')}′${h}`; };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const b64e = o => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-const link = c => 'studio/?s=' + b64e({title: c.title, sub: c.sub, cmode: 'center', fmt: '30x40', orient: 'p', theme: c.theme, layout: c.layout, font: c.font, lw: '1', det: 60, bld: false, park: true, sym: 'none', up: '1', center: c.center, zoom: c.zoom});
+const link = c => 'studio/?lang=de&s=' + b64e({title: c.title, sub: c.sub, cmode: 'center', fmt: '30x40', orient: 'p', theme: c.theme, layout: c.layout, font: c.font, lw: '1', det: 60, bld: false, park: true, sym: 'none', up: '1', center: c.center, zoom: c.zoom});
 const up = (s, serif) => s.replace(/ß/g, serif ? 'SS' : 'ẞ').toUpperCase();
 const card = c => { const T = THEMES[c.theme];
   return `<a class="poster ${c.layout} f-${c.font}" href="${link(c)}" style="background:${T.bg};--pb:${T.bg};--pi:${T.text}" aria-label="Kartenposter ${esc(c.title)} im Editor öffnen">
