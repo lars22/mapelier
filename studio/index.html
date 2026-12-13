@@ -582,9 +582,9 @@ function mixHex(a, b, t) {
   return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join('');
 }
 const CREDIT = '© OpenStreetMap contributors';
-function creditGeo(g) {
+function creditGeo(g, minPx = 0) {
   const T = TH(), cm = g.W / g.cw;
-  const size = Math.max(g.u * .0042, .176 * cm);      /* 5 pt = 0,176 cm */
+  const size = Math.max(g.u * .0042, .176 * cm, minPx);      /* 5 pt = 0,176 cm */
   /* Exakt auf die Kante: rechte Glyphenkante = rechter Rand, unterste Kante (Unterlänge) = unterer Rand */
   mctx.font = fs('400 {s}px PMont, sans-serif', size); mctx.textAlign = 'right';
   const mt = mctx.measureText(CREDIT); mctx.textAlign = 'left';
@@ -596,8 +596,9 @@ function creditGeo(g) {
   if (c.y - size > bottom + .1 * cm || c.x - w > (g.W + textW) / 2 + .2 * cm || !(g.items || []).length) return c;
   return Object.assign(c, {rot: true, x: g.W - (mt.actualBoundingBoxDescent || 0), y: g.H});
 }
-function drawCredit(ctx, g) {
-  const c = creditGeo(g);
+function drawCredit(ctx, g, preview) {
+  /* In der Vorschau mind. 8 Bildschirmpixel groß, damit man die Angabe sieht; im Export die echte Größe */
+  const c = creditGeo(g, preview ? 8 / scale : 0);
   ctx.save();
   if (c.rot) { ctx.translate(c.x, c.y); ctx.rotate(-Math.PI / 2); c.x = 0; c.y = 0; }
   ctx.font = fs('400 {s}px PMont, sans-serif', c.size); ctx.textAlign = c.rot ? 'left' : 'right'; ctx.textBaseline = 'alphabetic';
@@ -606,7 +607,7 @@ function drawCredit(ctx, g) {
   ctx.globalAlpha = 1; ctx.fillStyle = c.color; ctx.fillText(CREDIT, c.x, c.y);
   ctx.restore();
 }
-function drawOverlay(ctx, g) {
+function drawOverlay(ctx, g, preview) {
   const T = TH();
   drawSymbol(ctx, g);
   if (g.fade) {
@@ -625,7 +626,7 @@ function drawOverlay(ctx, g) {
     spaced(ctx, it.txt, cx, base, it.tr * it.size);
     y = base + it.gap;
   }
-  drawCredit(ctx, g);
+  drawCredit(ctx, g, preview);
 }
 
 /* ---------- Kartenstil ---------- */
@@ -668,7 +669,7 @@ function paint() {
   if (ov.width !== w || ov.height !== h) { ov.width = w; ov.height = h; }
   const ctx = ov.getContext('2d');
   ctx.setTransform(k, 0, 0, k, 0, 0); ctx.clearRect(0, 0, G.W, G.H);
-  drawOverlay(ctx, G);
+  drawOverlay(ctx, G, true);
 }
 function apply(keep, pin) {
   const old = G; G = geo();
