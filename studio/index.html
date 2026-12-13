@@ -585,14 +585,16 @@ const CREDIT = '© OpenStreetMap contributors';
 function creditGeo(g) {
   const T = TH(), cm = g.W / g.cw;
   const size = Math.max(g.u * .0042, .176 * cm);      /* 5 pt = 0,176 cm */
-  const c = {x: g.W - size * .35, y: g.H - size * .4, size, color: mixHex(T.bg, T.text, .42), halo: T.bg, rot: false};
+  /* Exakt auf die Kante: rechte Glyphenkante = rechter Rand, unterste Kante (Unterlänge) = unterer Rand */
+  mctx.font = fs('400 {s}px PMont, sans-serif', size); mctx.textAlign = 'right';
+  const mt = mctx.measureText(CREDIT); mctx.textAlign = 'left';
+  const c = {x: g.W - (mt.actualBoundingBoxRight || 0), y: g.H - (mt.actualBoundingBoxDescent || 0), size, color: mixHex(T.bg, T.text, .42), halo: T.bg, rot: false};
   /* Kleine Formate: Liegt die Zeile im Textblock, wird sie senkrecht an den rechten Rand gestellt */
   let y = g.text, bottom = g.text;
   for (const it of g.items || []) { bottom = y + it.h; y = bottom + it.gap; }
-  mctx.font = fs('400 {s}px PMont, sans-serif', size);
-  const w = mctx.measureText(CREDIT).width, textW = Math.max(0, ...(g.items || []).map(i => i.w || 0));
+  const w = mt.width, textW = Math.max(0, ...(g.items || []).map(i => i.w || 0));
   if (c.y - size > bottom + .1 * cm || c.x - w > (g.W + textW) / 2 + .2 * cm || !(g.items || []).length) return c;
-  return Object.assign(c, {rot: true, x: g.W - size * .4, y: g.H - size * .35});
+  return Object.assign(c, {rot: true, x: g.W - (mt.actualBoundingBoxDescent || 0), y: g.H});
 }
 function drawCredit(ctx, g) {
   const c = creditGeo(g);
