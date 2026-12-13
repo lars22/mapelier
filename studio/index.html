@@ -575,7 +575,7 @@ function drawSymbol(ctx, g) {
   ctx.restore();
 }
 /* Quellenangabe: ganz unten rechts in der Posterecke, bündig mit dem Rand,
-   mind. 5 pt groß, als schwacher Kontrast zur Papierfarbe */
+   mind. 4 pt groß, als schwacher Kontrast zur Papierfarbe */
 function mixHex(a, b, t) {
   const p = h => { h = h.replace('#', ''); if (h.length === 3) h = h.replace(/./g, c => c + c); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
   const x = p(a), y = p(b);
@@ -584,7 +584,7 @@ function mixHex(a, b, t) {
 const CREDIT = '© OpenStreetMap contributors';
 function creditGeo(g, minPx = 0) {
   const T = TH(), cm = g.W / g.cw;
-  const size = Math.max(g.u * .0042, .176 * cm, minPx);      /* 5 pt = 0,176 cm */
+  const size = Math.max(g.u * .0032, .141 * cm, minPx);      /* 4 pt = 0,141 cm */
   /* Exakt auf die Kante: rechte Glyphenkante = rechter Rand, unterste Kante (Unterlänge) = unterer Rand */
   mctx.font = fs('400 {s}px PMont, sans-serif', size); mctx.textAlign = 'right';
   const mt = mctx.measureText(CREDIT); mctx.textAlign = 'left';
@@ -597,8 +597,8 @@ function creditGeo(g, minPx = 0) {
   return Object.assign(c, {rot: true, x: g.W - (mt.actualBoundingBoxDescent || 0), y: g.H});
 }
 function drawCredit(ctx, g, preview) {
-  /* In der Vorschau mind. 8 Bildschirmpixel groß, damit man die Angabe sieht; im Export die echte Größe */
-  const c = creditGeo(g, preview ? 8 / scale : 0);
+  /* In der Vorschau mind. 5 Bildschirmpixel groß, damit man die Angabe sieht; im Export die echte Größe */
+  const c = creditGeo(g, preview ? 5 / scale : 0);
   ctx.save();
   if (c.rot) { ctx.translate(c.x, c.y); ctx.rotate(-Math.PI / 2); c.x = 0; c.y = 0; }
   ctx.font = fs('400 {s}px PMont, sans-serif', c.size); ctx.textAlign = c.rot ? 'left' : 'right'; ctx.textBaseline = 'alphabetic';
