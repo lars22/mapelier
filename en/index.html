@@ -109,7 +109,8 @@ h1,h2,h3{font-family:PMont,system-ui,sans-serif;font-weight:700;letter-spacing:-
 .lead{font-size:19px;color:var(--mute);max-width:54ch;margin:18px 0 0}
 .wall{background:var(--wall)}
 .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,56px);align-items:end;max-width:1000px;margin:56px auto 0}
-.row .poster:nth-child(2){transform:translateY(-22px)}
+.row .poster:nth-child(3n+2){transform:translateY(-22px)}
+.row{row-gap:clamp(36px,5vw,72px)}
 .poster{position:relative;display:block;aspect-ratio:3/4;container-type:inline-size;box-shadow:0 1px 2px rgba(0,0,0,.1),0 22px 44px -22px rgba(0,0,0,.45);transition:box-shadow .25s ease;text-decoration:none;overflow:hidden}
 .poster:hover{box-shadow:0 1px 2px rgba(0,0,0,.1),0 30px 56px -24px rgba(0,0,0,.5)}
 .pmap{position:absolute;overflow:hidden;background:color-mix(in srgb,var(--pi) 7%,var(--pb))}
@@ -117,11 +118,12 @@ h1,h2,h3{font-family:PMont,system-ui,sans-serif;font-weight:700;letter-spacing:-
 .pmap img.on{opacity:1}
 .klassisch .pmap{left:7.5cqw;top:7.5cqw;width:85cqw;height:89cqw}
 .kreis .pmap{left:7.5cqw;top:9.5cqw;width:85cqw;height:85cqw;border-radius:50%}
-.voll .pmap{inset:0}
+.voll .pmap,.rand .pmap{inset:0}
 .voll .pmap::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 58%,var(--pb) 80%)}
 .ptx{position:absolute;left:0;right:0;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--pi)}
 .klassisch .ptx,.kreis .ptx{top:96.5cqw;bottom:0;justify-content:center}
 .voll .ptx{bottom:9cqw}
+.rand .ptx{left:50%;right:auto;transform:translateX(-50%);bottom:8.25cqw;min-width:50cqw;padding:7.5cqw 7cqw 6.5cqw;background:var(--pb)}
 .ptx b{font-weight:500;font-size:8.8cqw;line-height:.72;letter-spacing:.34em;margin-right:-.34em;white-space:nowrap}
 .ptx span{font-size:2.7cqw;letter-spacing:.3em;margin:5cqw -.3em 0 0;line-height:.72}
 .ptx i{display:block;width:7cqw;height:.18cqw;min-height:1px;background:currentColor;opacity:.5;margin:3.2cqw 0}
@@ -132,7 +134,7 @@ h1,h2,h3{font-family:PMont,system-ui,sans-serif;font-weight:700;letter-spacing:-
 @media(max-width:760px){
   .row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:18px;padding:30px max(24px,4vw) 10px;margin:28px calc(-1 * max(24px,4vw)) 0}
   .row .poster{flex:0 0 72%;scroll-snap-align:center}
-  .row .poster:nth-child(2){transform:none}
+  .row .poster:nth-child(3n+2){transform:none}
 }
 </style>
 <section class="sec wall" id="gallery">
@@ -268,13 +270,18 @@ const THEMES = {
   weiss:    {n:'White',     bg:'#ffffff', road:'#1b1b1b', water:'#e2e2e2', park:'#f2f2f2', text:'#111111'},
   farbig:   {n:'Pastel',   bg:'#ffffff', road:'#56606a', water:'#cfe3ee', park:'#dfeccf', text:'#2a2e33'},
   kontrast: {n:'Contrast', bg:'#ffffff', road:'#2a2a2a', water:'#141414', park:'#efefef', text:'#111111'},
-  schwarz:  {n:'Black',  bg:'#121212', road:'#e8e8e8', water:'#2d2d2d', park:'#1a1a1a', text:'#f1f1f1'}
+  schwarz:  {n:'Black',  bg:'#121212', road:'#e8e8e8', water:'#2d2d2d', park:'#1a1a1a', text:'#f1f1f1'},
+  sand:     {n:'Sand',     bg:'#f6f0e6', road:'#6b5a4a', water:'#c9d8dc', park:'#e4e3cf', text:'#4a3e33'},
+  nacht:    {n:'Midnight', bg:'#1d2a3a', road:'#e6e1d6', water:'#2f4257', park:'#223246', text:'#f0ece3'}
 };
-const LAYOUT = {klassisch: [1530, 1600, 'Classic'], kreis: [1530, 1530, 'Circle'], voll: [1800, 2400, 'Full']};
+const LAYOUT = {klassisch: [1530, 1600, 'Classic'], kreis: [1530, 1530, 'Circle'], voll: [1800, 2400, 'Full'], rand: [1800, 2400, 'Borderless']};
 const EX = [
   {title:'Paris', sub:'France', center:[2.3417, 48.8577], zoom:13.3, theme:'kontrast', layout:'klassisch', font:'modern'},
   {title:'Lisbon', sub:'Portugal', center:[-9.1405, 38.7105], zoom:13.45, theme:'farbig', layout:'kreis', font:'klassisch'},
-  {title:'New York', sub:'USA', center:[-73.9857, 40.7484], zoom:13.1, theme:'schwarz', layout:'voll', font:'leicht'}
+  {title:'New York', sub:'USA', center:[-73.9857, 40.7484], zoom:13.1, theme:'schwarz', layout:'voll', font:'leicht'},
+  {title:'Rio de Janeiro', sub:'Brazil', center:[-43.1900, -22.9400], zoom:12.75, theme:'sand', layout:'klassisch', font:'modern'},
+  {title:'London', sub:'United Kingdom', center:[-0.1050, 51.5072], zoom:13.2, theme:'nacht', layout:'rand', font:'klassisch'},
+  {title:'Barcelona', sub:'Spain', center:[2.1700, 41.3920], zoom:13.4, theme:'weiss', layout:'kreis', font:'leicht'}
 ];
 const ROADS = [['path',['path','track'],.35,.7],['service',['service'],.5,1],['minor',['minor'],.9,1],['tertiary',['tertiary'],1.2,1],['secondary',['secondary'],1.5,1],['primary',['primary','trunk'],1.9,1],['motorway',['motorway'],2.4,1]];
 function style(T) {
