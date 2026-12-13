@@ -124,13 +124,13 @@ h1,h2,h3{font-family:PMont,system-ui,sans-serif;font-weight:700;letter-spacing:-
 .klassisch .ptx,.kreis .ptx{top:96.5cqw;bottom:0;justify-content:center}
 .voll .ptx{bottom:9cqw}
 .rand .ptx{left:50%;right:auto;transform:translateX(-50%);bottom:8.25cqw;min-width:50cqw;padding:7.5cqw 7cqw 6.5cqw;background:var(--pb)}
-.ptx b{font-weight:500;font-size:8.8cqw;line-height:.72;letter-spacing:.34em;margin-right:-.34em;white-space:nowrap}
-.ptx span{font-size:2.7cqw;letter-spacing:.3em;margin:5cqw -.3em 0 0;line-height:.72}
+.ptx b{font-weight:500;font-size:calc(8.8cqw * var(--k,1));line-height:.72;letter-spacing:.34em;margin-right:-.34em;white-space:nowrap}
+.ptx span{white-space:nowrap;font-size:2.7cqw;letter-spacing:.3em;margin:5cqw -.3em 0 0;line-height:.72}
 .ptx i{display:block;width:7cqw;height:.18cqw;min-height:1px;background:currentColor;opacity:.5;margin:3.2cqw 0}
 .ptx small{font-size:2.1cqw;letter-spacing:.12em;line-height:.72}
 .f-modern .ptx{font-family:PMont,sans-serif}
 .f-leicht .ptx{font-family:PMont,sans-serif;font-weight:300}.f-leicht .ptx b{font-weight:300;letter-spacing:.5em;margin-right:-.5em}
-.f-klassisch .ptx{font-family:PSerif,serif}.f-klassisch .ptx b{font-weight:600;font-size:9.8cqw;letter-spacing:.16em;margin-right:-.16em}
+.f-klassisch .ptx{font-family:PSerif,serif}.f-klassisch .ptx b{font-weight:600;font-size:calc(9.8cqw * var(--k,1));letter-spacing:.16em;margin-right:-.16em}
 @media(max-width:760px){
   .row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:18px;padding:30px max(24px,4vw) 10px;margin:28px calc(-1 * max(24px,4vw)) 0}
   .row .poster{flex:0 0 72%;scroll-snap-align:center}
@@ -279,8 +279,8 @@ const EX = [
   {title:'Paris', sub:'France', center:[2.3417, 48.8577], zoom:13.3, theme:'kontrast', layout:'klassisch', font:'modern'},
   {title:'Lisbon', sub:'Portugal', center:[-9.1405, 38.7105], zoom:13.45, theme:'farbig', layout:'kreis', font:'klassisch'},
   {title:'New York', sub:'USA', center:[-73.9857, 40.7484], zoom:13.1, theme:'schwarz', layout:'voll', font:'leicht'},
-  {title:'Rio de Janeiro', sub:'Brazil', center:[-43.1900, -22.9400], zoom:12.75, theme:'sand', layout:'klassisch', font:'modern'},
-  {title:'London', sub:'United Kingdom', center:[-0.1050, 51.5072], zoom:13.2, theme:'nacht', layout:'rand', font:'klassisch'},
+  {title:'Rio de Janeiro', sub:'Brazil', center:[-43.1950, -22.9480], zoom:12.95, theme:'sand', layout:'klassisch', font:'modern'},
+  {title:'London', sub:'England', center:[-0.1050, 51.5072], zoom:13.2, theme:'nacht', layout:'rand', font:'klassisch'},
   {title:'Barcelona', sub:'Spain', center:[2.1700, 41.3920], zoom:13.4, theme:'weiss', layout:'kreis', font:'leicht'}
 ];
 const ROADS = [['path',['path','track'],.35,.7],['service',['service'],.5,1],['minor',['minor'],.9,1],['tertiary',['tertiary'],1.2,1],['secondary',['secondary'],1.5,1],['primary',['primary','trunk'],1.9,1],['motorway',['motorway'],2.4,1]];
@@ -303,7 +303,7 @@ const up = (s, serif) => s.replace(/ß/g, serif ? 'SS' : 'ẞ').toUpperCase();
 const card = c => { const T = THEMES[c.theme];
   return `<a class="poster ${c.layout} f-${c.font}" href="${link(c)}" style="background:${T.bg};--pb:${T.bg};--pi:${T.text}" aria-label="Open the ${esc(c.title)} map poster in the editor">
     <div class="pmap"><img alt="Map poster of ${esc(c.title)} in ${T.n} style, ${LAYOUT[c.layout][2]} layout"></div>
-    <div class="ptx" aria-hidden="true"><b>${esc(up(c.title, c.font === 'klassisch'))}</b><span>${esc(up(c.sub, c.font === 'klassisch'))}</span><i></i><small>${dms(c.center[1], 'N', 'S')} / ${dms(c.center[0], 'E', 'W')}</small></div></a>`; };
+    <div class="ptx" aria-hidden="true"><b style="--k:${Math.min(1, (c.font === 'klassisch' ? 10 : 8.5) / c.title.length).toFixed(3)}">${esc(up(c.title, c.font === 'klassisch'))}</b><span>${esc(up(c.sub, c.font === 'klassisch'))}</span><i></i><small>${dms(c.center[1], 'N', 'S')} / ${dms(c.center[0], 'E', 'W')}</small></div></a>`; };
 document.getElementById('row').innerHTML = EX.map(card).join('');
 
 /* Karten nacheinander unsichtbar zeichnen und als Bild einsetzen: nur ein WebGL-Kontext zur Zeit */
