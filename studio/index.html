@@ -574,7 +574,7 @@ function drawSymbol(ctx, g) {
   ctx.fillStyle = T.text; ctx.fill(path, 'evenodd');
   ctx.restore();
 }
-/* Quellenangabe: unten rechts in der Posterecke, ca. 1 cm vom Rand (sichtbar auch im Rahmen),
+/* Quellenangabe: ganz unten rechts in der Posterecke, bündig mit dem Rand,
    mind. 5 pt groß, als schwacher Kontrast zur Papierfarbe */
 function mixHex(a, b, t) {
   const p = h => { h = h.replace('#', ''); if (h.length === 3) h = h.replace(/./g, c => c + c); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
@@ -585,14 +585,14 @@ const CREDIT = '© OpenStreetMap contributors';
 function creditGeo(g) {
   const T = TH(), cm = g.W / g.cw;
   const size = Math.max(g.u * .0042, .176 * cm);      /* 5 pt = 0,176 cm */
-  const c = {x: g.W - cm, y: g.H - cm, size, color: mixHex(T.bg, T.text, .42), halo: T.bg, rot: false};
+  const c = {x: g.W - size * .35, y: g.H - size * .4, size, color: mixHex(T.bg, T.text, .42), halo: T.bg, rot: false};
   /* Kleine Formate: Liegt die Zeile im Textblock, wird sie senkrecht an den rechten Rand gestellt */
   let y = g.text, bottom = g.text;
   for (const it of g.items || []) { bottom = y + it.h; y = bottom + it.gap; }
   mctx.font = fs('400 {s}px PMont, sans-serif', size);
   const w = mctx.measureText(CREDIT).width, textW = Math.max(0, ...(g.items || []).map(i => i.w || 0));
   if (c.y - size > bottom + .1 * cm || c.x - w > (g.W + textW) / 2 + .2 * cm || !(g.items || []).length) return c;
-  return Object.assign(c, {rot: true, x: g.W - .7 * cm, y: g.H - cm});
+  return Object.assign(c, {rot: true, x: g.W - size * .4, y: g.H - size * .35});
 }
 function drawCredit(ctx, g) {
   const c = creditGeo(g);
