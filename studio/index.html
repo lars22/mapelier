@@ -574,27 +574,44 @@ function drawSymbol(ctx, g) {
   ctx.fillStyle = T.text; ctx.fill(path, 'evenodd');
   ctx.restore();
 }
+/* Quellenangabe: unten rechts in der Posterecke, ca. 1 cm vom Rand (sichtbar auch im Rahmen),
+   mind. 5 pt groß, als schwacher Kontrast zur Papierfarbe */
+function mixHex(a, b, t) {
+  const p = h => { h = h.replace('#', ''); if (h.length === 3) h = h.replace(/./g, c => c + c); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
+  const x = p(a), y = p(b);
+  return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join('');
+}
+const CREDIT = '© OpenStreetMap contributors';
+function creditGeo(g) {
+  const T = TH(), cm = g.W / g.cw;
+  const size = Math.max(g.u * .0042, .176 * cm);      /* 5 pt = 0,176 cm */
+  const c = {x: g.W - cm, y: g.H - cm, size, color: mixHex(T.bg, T.text, .42), halo: T.bg, rot: false};
+  /* Kleine Formate: Liegt die Zeile im Textblock, wird sie senkrecht an den rechten Rand gestellt */
+  let y = g.text, bottom = g.text;
+  for (const it of g.items || []) { bottom = y + it.h; y = bottom + it.gap; }
+  mctx.font = fs('400 {s}px PMont, sans-serif', size);
+  const w = mctx.measureText(CREDIT).width, textW = Math.max(0, ...(g.items || []).map(i => i.w || 0));
+  if (c.y - size > bottom + .1 * cm || c.x - w > (g.W + textW) / 2 + .2 * cm || !(g.items || []).length) return c;
+  return Object.assign(c, {rot: true, x: g.W - .7 * cm, y: g.H - cm});
+}
 function drawCredit(ctx, g) {
-  const T = TH(), r = g.map, pad = g.u * .012;
-  let x = r.x + r.w - pad, y = r.y + r.h - pad;
-  if (g.circle) { const c = Math.SQRT1_2 * r.w / 2; x = r.x + r.w / 2 + c; y = r.y + r.h / 2 + c; }
+  const c = creditGeo(g);
   ctx.save();
-  ctx.font = fs('400 {s}px PMont, sans-serif', g.u * .0042); ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic';
-  ctx.lineJoin = 'round'; ctx.lineWidth = g.u * .0016; ctx.strokeStyle = T.bg; ctx.globalAlpha = .8;
-  ctx.strokeText('© OpenStreetMap, ODbL', x, y);
-  ctx.globalAlpha = .45; ctx.fillStyle = T.text; ctx.fillText('© OpenStreetMap, ODbL', x, y);
+  if (c.rot) { ctx.translate(c.x, c.y); ctx.rotate(-Math.PI / 2); c.x = 0; c.y = 0; }
+  ctx.font = fs('400 {s}px PMont, sans-serif', c.size); ctx.textAlign = c.rot ? 'left' : 'right'; ctx.textBaseline = 'alphabetic';
+  ctx.lineJoin = 'round'; ctx.lineWidth = c.size * .35; ctx.strokeStyle = c.halo; ctx.globalAlpha = .85;
+  ctx.strokeText(CREDIT, c.x, c.y);
+  ctx.globalAlpha = 1; ctx.fillStyle = c.color; ctx.fillText(CREDIT, c.x, c.y);
   ctx.restore();
 }
 function drawOverlay(ctx, g) {
   const T = TH();
   drawSymbol(ctx, g);
-  if (!g.fade) drawCredit(ctx, g);
   if (g.fade) {
     const [a, b] = g.fade, gr = ctx.createLinearGradient(0, a, 0, b);
     gr.addColorStop(0, rgba(T.bg, 0)); gr.addColorStop(.6, rgba(T.bg, .85)); gr.addColorStop(1, rgba(T.bg, 1));
     ctx.fillStyle = gr; ctx.fillRect(0, a, g.W, b - a);
     ctx.fillStyle = T.bg; ctx.fillRect(0, b - .5, g.W, g.H - b + .5);
-    drawCredit(ctx, g);
   }
   if (g.box) { const b = g.box; ctx.fillStyle = T.bg; ctx.fillRect(b.x, b.y, b.w, b.h); }
   ctx.fillStyle = T.text; ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
@@ -606,6 +623,7 @@ function drawOverlay(ctx, g) {
     spaced(ctx, it.txt, cx, base, it.tr * it.size);
     y = base + it.gap;
   }
+  drawCredit(ctx, g);
 }
 
 /* ---------- Kartenstil ---------- */
@@ -887,10 +905,8 @@ async function makeSvg(g) {
     y = base + it.gap;
   }
   /* Quellenangabe */
-  { const pad = g.u * .012; let x = r.x + r.w - pad, yy = r.y + r.h - pad;
-    if (g.circle) { const c = Math.SQRT1_2 * r.w / 2; x = r.x + r.w / 2 + c; yy = r.y + r.h / 2 + c; }
-    used.add('PMont 400');
-    svg += `<text x="${f1(x)}" y="${f1(yy)}" text-anchor="end" font-family="PMont, Montserrat, Arial, sans-serif" font-size="${f1(g.u * .0042 * 100) / 100}" fill="${T.text}" fill-opacity=".45" stroke="${T.bg}" stroke-opacity=".8" stroke-width="${f1(g.u * .0016 * 100) / 100}" paint-order="stroke">© OpenStreetMap, ODbL</text>`; }
+  { const c = creditGeo(g); used.add('PMont 400');
+    svg += `<text ${c.rot ? `transform="translate(${f1(c.x)} ${f1(c.y)}) rotate(-90)" x="0" y="0" text-anchor="start"` : `x="${f1(c.x)}" y="${f1(c.y)}" text-anchor="end"`} font-family="PMont, Montserrat, Arial, sans-serif" font-size="${f1(c.size * 100) / 100}" fill="${c.color}" stroke="${c.halo}" stroke-opacity=".85" stroke-width="${f1(c.size * 35) / 100}" stroke-linejoin="round" paint-order="stroke">${esc(CREDIT)}</text>`; }
   const css = await fontCss(used);
   const doc = `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="${dec(g.cw).replace(',', '.')}cm" height="${dec(g.ch).replace(',', '.')}cm" viewBox="0 0 ${g.W} ${g.H}">\n<title>${esc(st.title || 'Mapelier')}</title>\n<desc>Erstellt mit Mapelier. Kartendaten © OpenStreetMap-Mitwirkende, ODbL.</desc>\n<defs><style>${css}</style>${defs}</defs>\n<rect width="${g.W}" height="${g.H}" fill="${T.bg}"/>\n${svg}\n</svg>`;
   return new Blob([doc], {type: 'image/svg+xml'});
