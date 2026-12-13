@@ -581,7 +581,7 @@ function mixHex(a, b, t) {
   const x = p(a), y = p(b);
   return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join('');
 }
-const CREDIT = '© OpenStreetMap contributors';
+const CREDIT = '© OpenStreetMap';
 function creditGeo(g, minPx = 0) {
   const T = TH(), cm = g.W / g.cw;
   const size = Math.max(g.u * .0032, .141 * cm, minPx);      /* 4 pt = 0,141 cm */
