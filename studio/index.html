@@ -1250,7 +1250,7 @@ $('rail').addEventListener('click', e => {
 $('sheetx').addEventListener('click', sheetClose);
 /* Tipp auf die graue Fläche um das Poster schließt das Fenster ebenfalls */
 $('stage').addEventListener('click', e => { if (mqM.matches && panelEl.classList.contains('open') && !e.target.closest('.uh, .mbrand, .chip')) sheetClose(); });
-/* Am Griff ziehen: hoch = ganz offen, runter = halb offen bzw. zu */
+/* Am Griff ziehen: hoch = ganz offen, runter = zu */
 { let y0 = null, h0 = 0, h = 0, t0 = 0;
   const hd = $('sheethd'), root = document.documentElement;
   hd.addEventListener('pointerdown', e => { if (e.target.closest('#sheetx')) return; y0 = e.clientY; t0 = performance.now(); h0 = h = sheetH(); hd.setPointerCapture(e.pointerId); panelEl.classList.add('drag'); });
@@ -1268,8 +1268,9 @@ $('stage').addEventListener('click', e => { if (mqM.matches && panelEl.classList
     y0 = null; panelEl.classList.remove('drag'); panelEl.style.transform = '';
     const hs = hSheet(), hb = hBig();
     if (Math.abs(h - h0) < 6) { sheetSync(); return; }      /* nur angetippt */
-    if (h < hs - 70 || (v < -.6 && h0 <= hs + 2)) { sheetClose(); return; }
-    big = v > .5 ? true : v < -.5 ? false : h > (hs + hb) / 2;
+    /* runterziehen schließt direkt, egal aus welcher Stufe */
+    if (h < h0 - 70 || v < -.5) { sheetClose(); return; }
+    if (h > h0 + 30 || v > .5) big = true;
     sheetSync();
   };
   hd.addEventListener('pointerup', end); hd.addEventListener('pointercancel', end);
