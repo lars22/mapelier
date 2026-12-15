@@ -113,24 +113,7 @@ h1,h2,h3{font-family:PMont,system-ui,sans-serif;font-weight:700;letter-spacing:-
 .row{row-gap:clamp(36px,5vw,72px)}
 .poster{position:relative;display:block;aspect-ratio:3/4;container-type:inline-size;box-shadow:0 1px 2px rgba(0,0,0,.1),0 22px 44px -22px rgba(0,0,0,.45);transition:box-shadow .25s ease;text-decoration:none;overflow:hidden}
 .poster:hover{box-shadow:0 1px 2px rgba(0,0,0,.1),0 30px 56px -24px rgba(0,0,0,.5)}
-.pmap{position:absolute;overflow:hidden;background:color-mix(in srgb,var(--pi) 7%,var(--pb))}
-.pmap img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
-.pmap img.on{opacity:1}
-.klassisch .pmap{left:7.5cqw;top:7.5cqw;width:85cqw;height:89cqw}
-.kreis .pmap{left:7.5cqw;top:9.5cqw;width:85cqw;height:85cqw;border-radius:50%}
-.voll .pmap,.rand .pmap{inset:0}
-.voll .pmap::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 58%,var(--pb) 80%)}
-.ptx{position:absolute;left:0;right:0;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--pi)}
-.klassisch .ptx,.kreis .ptx{top:96.5cqw;bottom:0;justify-content:center}
-.voll .ptx{bottom:9cqw}
-.rand .ptx{left:50%;right:auto;transform:translateX(-50%);bottom:8.25cqw;min-width:50cqw;padding:7.5cqw 7cqw 6.5cqw;background:var(--pb)}
-.ptx b{font-weight:500;font-size:calc(8.8cqw * var(--k,1));line-height:.72;letter-spacing:.34em;margin-right:-.34em;white-space:nowrap}
-.ptx span{white-space:nowrap;font-size:2.7cqw;letter-spacing:.3em;margin:5cqw -.3em 0 0;line-height:.72}
-.ptx i{display:block;width:7cqw;height:.18cqw;min-height:1px;background:currentColor;opacity:.5;margin:3.2cqw 0}
-.ptx small{font-size:2.1cqw;letter-spacing:.12em;line-height:.72}
-.f-modern .ptx{font-family:PMont,sans-serif}
-.f-leicht .ptx{font-family:PMont,sans-serif;font-weight:300}.f-leicht .ptx b{font-weight:300;letter-spacing:.5em;margin-right:-.5em}
-.f-klassisch .ptx{font-family:PSerif,serif}.f-klassisch .ptx b{font-weight:600;font-size:calc(9.8cqw * var(--k,1));letter-spacing:.16em;margin-right:-.16em}
+.poster img{display:block;width:100%;height:100%}
 @media(max-width:760px){
   .row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:18px;padding:30px max(24px,4vw) 10px;margin:28px calc(-1 * max(24px,4vw)) 0}
   .row .poster{flex:0 0 72%;scroll-snap-align:center}
@@ -142,7 +125,14 @@ h1,h2,h3{font-family:PMont,system-ui,sans-serif;font-weight:700;letter-spacing:-
     <p class="kick">Galerie</p>
     <h2>Ein Ort, der etwas bedeutet. In deinem Stil.</h2>
     <p class="lead">Die erste gemeinsame Wohnung, die Stadt der Hochzeit oder der Ort, an dem alles anfing: Ein Kartenposter ist ein persönliches Geschenk, das bleibt.</p>
-    <div class="row" id="row"></div>
+    <div class="row" id="row">
+      <a class="poster" href="studio/?lang=de&amp;s=eyJ0aXRsZSI6IlBhcmlzIiwic3ViIjoiRnJhbmtyZWljaCIsImNtb2RlIjoiY2VudGVyIiwiZm10IjoiMzB4NDAiLCJvcmllbnQiOiJwIiwidGhlbWUiOiJrb250cmFzdCIsImxheW91dCI6ImtsYXNzaXNjaCIsImZvbnQiOiJtb2Rlcm4iLCJsdyI6IjEiLCJkZXQiOjYwLCJibGQiOmZhbHNlLCJwYXJrIjp0cnVlLCJzeW0iOiJub25lIiwidXAiOiIxIiwiY2VudGVyIjpbMi4zNDE3LDQ4Ljg1NzddLCJ6b29tIjoxMy4zfQ" aria-label="Poster Paris im Editor öffnen"><img src="galerie/paris-640.webp" srcset="galerie/paris-640.webp 640w, galerie/paris-1200.webp 1200w" sizes="(max-width: 760px) 72vw, 300px" width="1200" height="1600" loading="lazy" decoding="async" alt="Stadtposter Paris, Frankreich: Kartenposter im Stil Kontrast, Layout klassisch"></a>
+      <a class="poster" href="studio/?lang=de&amp;s=eyJ0aXRsZSI6Ikxpc3NhYm9uIiwic3ViIjoiUG9ydHVnYWwiLCJjbW9kZSI6ImNlbnRlciIsImZtdCI6IjMweDQwIiwib3JpZW50IjoicCIsInRoZW1lIjoiZmFyYmlnIiwibGF5b3V0Ijoia3JlaXMiLCJmb250Ijoia2xhc3Npc2NoIiwibHciOiIxIiwiZGV0Ijo2MCwiYmxkIjpmYWxzZSwicGFyayI6dHJ1ZSwic3ltIjoibm9uZSIsInVwIjoiMSIsImNlbnRlciI6Wy05LjE0MDUsMzguNzEwNV0sInpvb20iOjEzLjQ1fQ" aria-label="Poster Lissabon im Editor öffnen"><img src="galerie/lissabon-640.webp" srcset="galerie/lissabon-640.webp 640w, galerie/lissabon-1200.webp 1200w" sizes="(max-width: 760px) 72vw, 300px" width="1200" height="1600" loading="lazy" decoding="async" alt="Stadtposter Lissabon, Portugal: Kartenposter im Stil Farbig, Layout Kreis"></a>
+      <a class="poster" href="studio/?lang=de&amp;s=eyJ0aXRsZSI6Ik5ldyBZb3JrIiwic3ViIjoiVVNBIiwiY21vZGUiOiJjZW50ZXIiLCJmbXQiOiIzMHg0MCIsIm9yaWVudCI6InAiLCJ0aGVtZSI6InNjaHdhcnoiLCJsYXlvdXQiOiJ2b2xsIiwiZm9udCI6ImxlaWNodCIsImx3IjoiMSIsImRldCI6NjAsImJsZCI6ZmFsc2UsInBhcmsiOnRydWUsInN5bSI6Im5vbmUiLCJ1cCI6IjEiLCJjZW50ZXIiOlstNzMuOTg1Nyw0MC43NDg0XSwiem9vbSI6MTMuMX0" aria-label="Poster New York im Editor öffnen"><img src="galerie/new-york-640.webp" srcset="galerie/new-york-640.webp 640w, galerie/new-york-1200.webp 1200w" sizes="(max-width: 760px) 72vw, 300px" width="1200" height="1600" loading="lazy" decoding="async" alt="Stadtposter New York, USA: Kartenposter im Stil Schwarz, Layout Vollbild"></a>
+      <a class="poster" href="studio/?lang=de&amp;s=eyJ0aXRsZSI6IlJpbyBkZSBKYW5laXJvIiwic3ViIjoiQnJhc2lsaWVuIiwiY21vZGUiOiJjZW50ZXIiLCJmbXQiOiIzMHg0MCIsIm9yaWVudCI6InAiLCJ0aGVtZSI6InNhbmQiLCJsYXlvdXQiOiJrbGFzc2lzY2giLCJmb250IjoibW9kZXJuIiwibHciOiIxIiwiZGV0Ijo2MCwiYmxkIjpmYWxzZSwicGFyayI6dHJ1ZSwic3ltIjoibm9uZSIsInVwIjoiMSIsImNlbnRlciI6Wy00My4xOTUsLTIyLjk0OF0sInpvb20iOjEyLjk1fQ" aria-label="Poster Rio de Janeiro im Editor öffnen"><img src="galerie/rio-de-janeiro-640.webp" srcset="galerie/rio-de-janeiro-640.webp 640w, galerie/rio-de-janeiro-1200.webp 1200w" sizes="(max-width: 760px) 72vw, 300px" width="1200" height="1600" loading="lazy" decoding="async" alt="Stadtposter Rio de Janeiro, Brasilien: Kartenposter im Stil Sand, Layout klassisch"></a>
+      <a class="poster" href="studio/?lang=de&amp;s=eyJ0aXRsZSI6IkxvbmRvbiIsInN1YiI6IkVuZ2xhbmQiLCJjbW9kZSI6ImNlbnRlciIsImZtdCI6IjMweDQwIiwib3JpZW50IjoicCIsInRoZW1lIjoibmFjaHQiLCJsYXlvdXQiOiJyYW5kIiwiZm9udCI6ImtsYXNzaXNjaCIsImx3IjoiMSIsImRldCI6NjAsImJsZCI6ZmFsc2UsInBhcmsiOnRydWUsInN5bSI6Im5vbmUiLCJ1cCI6IjEiLCJjZW50ZXIiOlstMC4xMDUsNTEuNTA3Ml0sInpvb20iOjEzLjJ9" aria-label="Poster London im Editor öffnen"><img src="galerie/london-640.webp" srcset="galerie/london-640.webp 640w, galerie/london-1200.webp 1200w" sizes="(max-width: 760px) 72vw, 300px" width="1200" height="1600" loading="lazy" decoding="async" alt="Stadtposter London, England: Kartenposter im Stil Nachtblau, Layout randlos"></a>
+      <a class="poster" href="studio/?lang=de&amp;s=eyJ0aXRsZSI6IkJhcmNlbG9uYSIsInN1YiI6IlNwYW5pZW4iLCJjbW9kZSI6ImNlbnRlciIsImZtdCI6IjMweDQwIiwib3JpZW50IjoicCIsInRoZW1lIjoid2Vpc3MiLCJsYXlvdXQiOiJrcmVpcyIsImZvbnQiOiJsZWljaHQiLCJsdyI6IjEiLCJkZXQiOjYwLCJibGQiOmZhbHNlLCJwYXJrIjp0cnVlLCJzeW0iOiJub25lIiwidXAiOiIxIiwiY2VudGVyIjpbMi4xNyw0MS4zOTJdLCJ6b29tIjoxMy40fQ" aria-label="Poster Barcelona im Editor öffnen"><img src="galerie/barcelona-640.webp" srcset="galerie/barcelona-640.webp 640w, galerie/barcelona-1200.webp 1200w" sizes="(max-width: 760px) 72vw, 300px" width="1200" height="1600" loading="lazy" decoding="async" alt="Stadtposter Barcelona, Spanien: Kartenposter im Stil Weiß, Layout Kreis"></a>
+    </div>
   </div>
 </section>
 
@@ -265,75 +255,6 @@ const GOATCOUNTER = 'lars';
   q.set('rnd', Math.random().toString(36).slice(2, 8));
   new Image().src = `https://${GOATCOUNTER}.goatcounter.com/count?${q}`;
 })();
-
-const THEMES = {
-  weiss:    {n:'Weiß',     bg:'#ffffff', road:'#1b1b1b', water:'#e2e2e2', park:'#f2f2f2', text:'#111111'},
-  farbig:   {n:'Farbig',   bg:'#ffffff', road:'#56606a', water:'#cfe3ee', park:'#dfeccf', text:'#2a2e33'},
-  kontrast: {n:'Kontrast', bg:'#ffffff', road:'#2a2a2a', water:'#141414', park:'#efefef', text:'#111111'},
-  schwarz:  {n:'Schwarz',  bg:'#121212', road:'#e8e8e8', water:'#2d2d2d', park:'#1a1a1a', text:'#f1f1f1'},
-  sand:     {n:'Sand',     bg:'#f6f0e6', road:'#6b5a4a', water:'#c9d8dc', park:'#e4e3cf', text:'#4a3e33'},
-  nacht:    {n:'Nachtblau', bg:'#1d2a3a', road:'#e6e1d6', water:'#2f4257', park:'#223246', text:'#f0ece3'}
-};
-const LAYOUT = {klassisch: [1530, 1600, 'Klassisch'], kreis: [1530, 1530, 'Kreis'], voll: [1800, 2400, 'Vollbild'], rand: [1800, 2400, 'Randlos']};
-const EX = [
-  {title:'Paris', sub:'Frankreich', center:[2.3417, 48.8577], zoom:13.3, theme:'kontrast', layout:'klassisch', font:'modern'},
-  {title:'Lissabon', sub:'Portugal', center:[-9.1405, 38.7105], zoom:13.45, theme:'farbig', layout:'kreis', font:'klassisch'},
-  {title:'New York', sub:'USA', center:[-73.9857, 40.7484], zoom:13.1, theme:'schwarz', layout:'voll', font:'leicht'},
-  {title:'Rio de Janeiro', sub:'Brasilien', center:[-43.1950, -22.9480], zoom:12.95, theme:'sand', layout:'klassisch', font:'modern'},
-  {title:'London', sub:'England', center:[-0.1050, 51.5072], zoom:13.2, theme:'nacht', layout:'rand', font:'klassisch'},
-  {title:'Barcelona', sub:'Spanien', center:[2.1700, 41.3920], zoom:13.4, theme:'weiss', layout:'kreis', font:'leicht'}
-];
-const ROADS = [['path',['path','track'],.35,.7],['service',['service'],.5,1],['minor',['minor'],.9,1],['tertiary',['tertiary'],1.2,1],['secondary',['secondary'],1.5,1],['primary',['primary','trunk'],1.9,1],['motorway',['motorway'],2.4,1]];
-function style(T) {
-  const lw = b => ['interpolate', ['exponential', 1.45], ['zoom'], 8, b * .16, 13, b, 18, b * 6.4];
-  const noT = ['!=', ['get', 'brunnel'], 'tunnel'], round = {'line-cap': 'round', 'line-join': 'round'};
-  const L = [{id: 'bg', type: 'background', paint: {'background-color': T.bg}},
-    {id: 'green', type: 'fill', source: 'o', 'source-layer': 'landcover', filter: ['match', ['get', 'class'], ['wood', 'grass'], true, false], paint: {'fill-color': T.park}},
-    {id: 'park', type: 'fill', source: 'o', 'source-layer': 'park', paint: {'fill-color': T.park}},
-    {id: 'water', type: 'fill', source: 'o', 'source-layer': 'water', filter: ['!=', ['get', 'class'], 'swimming_pool'], paint: {'fill-color': T.water}},
-    {id: 'river', type: 'line', source: 'o', 'source-layer': 'waterway', filter: ['all', noT, ['match', ['get', 'class'], ['river', 'canal'], true, false]], layout: round, paint: {'line-color': T.water, 'line-width': lw(1.6)}}];
-  for (const [id, cls, b, op] of ROADS) L.push({id: 'r-' + id, type: 'line', source: 'o', 'source-layer': 'transportation', filter: ['all', ['match', ['get', 'class'], cls, true, false], noT], layout: round, paint: {'line-color': T.road, 'line-width': lw(b), 'line-opacity': op}});
-  return {version: 8, sources: {o: {type: 'vector', url: 'https://tiles.openfreemap.org/planet'}}, layers: L};
-}
-const dms = (v, p, n) => { const h = v >= 0 ? p : n; v = Math.abs(v); let d = Math.floor(v), mf = (v - d) * 60, m = Math.floor(mf), s = Math.round((mf - m) * 60); if (s === 60) { s = 0; m++; } if (m === 60) { m = 0; d++; } return `${d}°${String(m).padStart(2, '0')}′${String(s).padStart(2, '0')}″${h}`; };
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
-const b64e = o => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-const link = c => 'studio/?lang=de&s=' + b64e({title: c.title, sub: c.sub, cmode: 'center', fmt: '30x40', orient: 'p', theme: c.theme, layout: c.layout, font: c.font, lw: '1', det: 60, bld: false, park: true, sym: 'none', up: '1', center: c.center, zoom: c.zoom});
-const up = (s, serif) => s.replace(/ß/g, serif ? 'SS' : 'ẞ').toUpperCase();
-const card = c => { const T = THEMES[c.theme];
-  return `<a class="poster ${c.layout} f-${c.font}" href="${link(c)}" style="background:${T.bg};--pb:${T.bg};--pi:${T.text}" aria-label="Kartenposter ${esc(c.title)} im Editor öffnen">
-    <div class="pmap"><img alt="Kartenposter von ${esc(c.title)} im Stil ${T.n}, Layout ${LAYOUT[c.layout][2]}"></div>
-    <div class="ptx" aria-hidden="true"><b style="--k:${Math.min(1, (c.font === 'klassisch' ? 10 : 8.5) / c.title.length).toFixed(3)}">${esc(up(c.title, c.font === 'klassisch'))}</b><span>${esc(up(c.sub, c.font === 'klassisch'))}</span><i></i><small>${dms(c.center[1], 'N', 'S')} / ${dms(c.center[0], 'E', 'W')}</small></div></a>`; };
-document.getElementById('row').innerHTML = EX.map(card).join('');
-
-/* Karten nacheinander unsichtbar zeichnen und als Bild einsetzen: nur ein WebGL-Kontext zur Zeit */
-const queue = []; let busy = false;
-function render(c, img) {
-  return new Promise(res => {
-    if (!window.maplibregl) return res();
-    const [w, h] = LAYOUT[c.layout], target = img.parentElement.clientWidth || 300;
-    const box = document.createElement('div');
-    box.style.cssText = `position:fixed;left:-30000px;top:0;width:${w}px;height:${h}px;pointer-events:none`;
-    document.body.append(box);
-    let m;
-    try { m = new maplibregl.Map({container: box, style: style(THEMES[c.theme]), center: c.center, zoom: c.zoom, interactive: false, attributionControl: false, preserveDrawingBuffer: true, fadeDuration: 0, pixelRatio: Math.min(1, target * Math.min(2, devicePixelRatio || 1) / w)}); }
-    catch (e) { box.remove(); return res(); }
-    const done = () => { try { m.remove(); } catch (e) {} box.remove(); res(); };
-    const to = setTimeout(done, 25000);
-    m.once('idle', () => {
-      clearTimeout(to);
-      try { img.onload = () => img.classList.add('on'); img.src = m.getCanvas().toDataURL('image/webp', .9); } catch (e) {}
-      done();
-    });
-  });
-}
-/* Kartenbibliothek erst laden, wenn die Beispiele in Sicht kommen */
-let lib = null;
-const loadLib = () => lib || (lib = new Promise(res => { if (window.maplibregl) return res(); const s = document.createElement('script'); s.src = 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js'; s.onload = s.onerror = res; document.head.append(s); }));
-async function pump() { if (busy) return; busy = true; await loadLib(); while (queue.length) { const [c, img] = queue.shift(); await render(c, img); } busy = false; }
-const imgs = [...document.querySelectorAll('.pmap img')];
-const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); imgs.forEach((img, i) => queue.push([EX[i], img])); pump(); } }, {rootMargin: '600px'});
-io.observe(document.getElementById('row'));
 
 const nav = document.getElementById('nav');
 addEventListener('scroll', () => nav.classList.toggle('sc', scrollY > 8), {passive: true});
