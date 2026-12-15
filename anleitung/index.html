@@ -7,6 +7,9 @@
 <meta name="description" content="So gestaltest du ein schönes Kartenposter deines Lieblingsorts: Ausschnitt, Text, Layout, Stil, Format und Druck. Mit Beispielen aus Hamburg, Berlin, Lissabon, Paris, New York und London.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://mapelier.de/anleitung/">
+<link rel="alternate" hreflang="de" href="https://mapelier.de/anleitung/">
+<link rel="alternate" hreflang="en" href="https://mapelier.de/en/guide/">
+<link rel="alternate" hreflang="x-default" href="https://mapelier.de/anleitung/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Kartenposter selbst gestalten: Schritt für Schritt">
 <meta property="og:description" content="So einfach erstellst du in 5 Minuten das passende Poster für dein Zuhause.">
@@ -32,6 +35,8 @@ h1,h2,h3{font-family:PMont,system-ui,sans-serif;font-weight:700;letter-spacing:-
 .nav .wrap{display:flex;align-items:center;gap:28px;height:68px}
 .logo{display:flex;align-items:flex-start;gap:5px;font:700 24px/1 PMont,sans-serif;letter-spacing:-.04em;color:var(--ink2);text-decoration:none}
 .logo sup{font:700 9px/1 PMont,sans-serif;letter-spacing:.08em;background:var(--pink);color:var(--ink2);padding:4px 6px 3px;border-radius:99px;margin-top:-4px}
+.nav .lng{margin-left:auto;font-size:15px;color:var(--mute);text-decoration:none}.nav .lng:hover{color:var(--ink)}
+.nav .lng+.btn{margin-left:0}
 .nav .btn{margin-left:auto;min-height:42px;padding:0 16px;font-size:15px;border-radius:11px}
 .concept{background:#fff4f8;border-bottom:1px solid #ffd9e7;font-size:13px;color:#a2557a;text-align:center;padding:7px 16px}
 .hero{padding:clamp(40px,6vw,84px) 0 clamp(28px,4vw,48px)}
@@ -92,10 +97,14 @@ h1,h2,h3{font-family:PMont,system-ui,sans-serif;font-weight:700;letter-spacing:-
   .ex{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:18px;padding:10px max(24px,4vw) 14px;margin:36px calc(-1 * max(24px,4vw)) 0;max-width:none}
   .ex figure{flex:0 0 68%;scroll-snap-align:center}
 }
+
+.nav .logo,.nav .btn{flex:none;white-space:nowrap}
+@media(max-width:400px){.nav .wrap{gap:12px!important}.nav .btn{padding:0 12px!important;font-size:14px!important}.nav .logo{font-size:21px!important}.nav ul{flex:none}}
+@media(max-width:370px){.nav .logo sup{display:none}}
 </style>
 </head>
 <body>
-<header class="nav"><div class="wrap"><a class="logo" href="../">Mapelier<sup>BETA</sup></a><a class="btn" href="../studio/?lang=de">Poster gestalten</a></div></header>
+<header class="nav"><div class="wrap"><a class="logo" href="../">Mapelier<sup>BETA</sup></a><a class="lng" href="../en/guide/" hreflang="en" lang="en">English</a><a class="btn" href="../studio/?lang=de">Poster gestalten</a></div></header>
 
 <section class="hero"><div class="wrap">
   <p class="kick">Anleitung</p>
