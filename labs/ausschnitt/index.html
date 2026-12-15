@@ -32,11 +32,12 @@ label.sw{display:flex;align-items:center;justify-content:space-between;margin-to
 .note{margin-top:26px;font-size:12.5px;color:var(--mute);border-top:1px solid var(--line);padding-top:14px}
 .stage{display:grid;place-items:center;padding:28px;overflow:hidden}
 .poster{background:#fff;height:min(88vh,calc((100vw - 400px) * 4 / 3));aspect-ratio:3/4;box-shadow:0 1px 2px rgba(0,0,0,.1),0 22px 44px -22px rgba(0,0,0,.45);position:relative;container-type:inline-size}
-#map{position:absolute;left:7.5cqw;top:7.5cqw;width:85cqw;height:89cqw}
+#mapbox{position:absolute;left:7.5cqw;top:7.5cqw;width:85cqw;height:89cqw;overflow:hidden}
+#map{position:absolute;left:0;top:0;width:1530px;height:1600px;transform-origin:0 0}
 .ptx{position:absolute;left:0;right:0;top:96.5cqw;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:PMont,sans-serif;color:#111}
 .ptx b{font-weight:500;font-size:calc(8.8cqw * var(--k,1));letter-spacing:.34em;margin-right:-.34em;line-height:.72;white-space:nowrap}
 .ptx span{font-size:2.7cqw;letter-spacing:.3em;margin:5cqw -.3em 0 0;line-height:.72}
-.selmode #map{outline:2px dashed var(--pinkink);outline-offset:4px}
+.selmode #mapbox{outline:2px dashed var(--pinkink);outline-offset:4px}
 .selmode .maplibregl-canvas{cursor:crosshair}
 .busy{opacity:.6}
 @media(max-width:760px){body{grid-template-columns:1fr;grid-template-rows:auto 1fr;height:auto;overflow:auto}.stage{padding:16px}.poster{height:auto;width:100%}}
@@ -54,13 +55,13 @@ label.sw{display:flex;align-items:center;justify-content:space-between;margin-to
   <button class="main" id="cut">Gebiet ausschneiden</button>
   <p class="hint" id="hint">Wähle danach per Klick das Gebiet auf der Karte.</p>
   <div class="chips" id="chips"></div>
-  <label class="sw" id="olrow" hidden>Umriss zeigen <input type="checkbox" id="outline"></label>
+  <label class="sw" id="olrow" hidden>Umriss zeigen <input type="checkbox" id="outline" checked></label>
   <button class="main sec" id="clear" hidden>Ausschnitt entfernen</button>
 
   <p class="note">Grenzen und Gebiete: © OpenStreetMap-Mitwirkende, abgefragt über Nominatim. Pro Klick werden bis zu drei Ebenen gesucht (Viertel, Bezirk, Stadt). Inseln und Exklaven werden weggelassen.</p>
 </aside>
 <main class="stage" id="stage">
-  <div class="poster"><div id="map"></div><div class="ptx"><b id="pt">HAMBURG</b><span id="ps">DEUTSCHLAND</span></div></div>
+  <div class="poster"><div id="mapbox"><div id="map"></div></div><div class="ptx"><b id="pt">HAMBURG</b><span id="ps">DEUTSCHLAND</span></div></div>
 </main>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script>
@@ -76,16 +77,19 @@ const L = [{id:'bg',type:'background',paint:{'background-color':T.bg}},
   {id:'river',type:'line',source:'o','source-layer':'waterway',filter:['all',noT,['match',['get','class'],['river','canal'],true,false]],layout:round,paint:{'line-color':T.water,'line-width':lw(1.6)}}];
 for (const [id, cls, b, op] of ROADS) L.push({id:'r-'+id,type:'line',source:'o','source-layer':'transportation',filter:['all',['match',['get','class'],cls,true,false],noT],layout:round,paint:{'line-color':T.road,'line-width':lw(b),'line-opacity':op}});
 /* Auswahlmodus: Grenzen als feine gestrichelte Linien */
-L.push({id:'bounds',type:'line',source:'o','source-layer':'boundary',filter:['all',['>=',['get','admin_level'],4],['!=',['get','maritime'],1]],layout:{visibility:'none'},paint:{'line-color':'#E98BAE','line-width':['interpolate',['linear'],['get','admin_level'],4,2,10,1],'line-dasharray':[2,2],'line-opacity':.8}});
+L.push({id:'bounds',type:'line',source:'o','source-layer':'boundary',filter:['all',['>=',['get','admin_level'],4],['!=',['get','maritime'],1]],layout:{visibility:'none'},paint:{'line-color':'#E98BAE','line-width':['interpolate',['linear'],['get','admin_level'],4,5,10,3],'line-dasharray':[2,2],'line-opacity':.8}});
 L.push({id:'mask',type:'fill',source:'mask',paint:{'fill-color':T.bg}});
-L.push({id:'outline',type:'line',source:'sel',layout:{visibility:'none',...round},paint:{'line-color':T.road,'line-width':1.2}});
+L.push({id:'outline',type:'line',source:'sel',layout:{visibility:'none',...round},paint:{'line-color':T.road,'line-width':3}});
 L.push({id:'hl-fill',type:'fill',source:'hl',paint:{'fill-color':'#FFB8D2','fill-opacity':.18}});
-L.push({id:'hl',type:'line',source:'hl',layout:round,paint:{'line-color':'#E98BAE','line-width':2.5}});
+L.push({id:'hl',type:'line',source:'hl',layout:round,paint:{'line-color':'#E98BAE','line-width':6}});
+/* wie im Studio: Karte in Postergröße zeichnen und verkleinert anzeigen, damit mehr Details sichtbar sind */
+function fit() { const w = $('mapbox').clientWidth; $('map').style.transform = `scale(${w / 1530})`; }
+new ResizeObserver(fit).observe(document.querySelector('.poster')); fit();
 const EMPTY = {type:'FeatureCollection',features:[]};
-const map = new maplibregl.Map({container:'map', attributionControl:false, center:[9.9937,53.5511], zoom:11.2,
+const map = new maplibregl.Map({container:'map', attributionControl:false, center:[9.9937,53.5511], zoom:12.6,
   style:{version:8,sources:{o:{type:'vector',url:'https://tiles.openfreemap.org/planet'},mask:{type:'geojson',data:EMPTY},sel:{type:'geojson',data:EMPTY},hl:{type:'geojson',data:EMPTY}},layers:L}});
 
-const CITIES = [['Hamburg','Deutschland',[9.9937,53.5511],11.2],['Berlin','Deutschland',[13.405,52.52],11],['Paris','Frankreich',[2.3417,48.8577],12],['London','England',[-0.1276,51.5072],10.6],['Lissabon','Portugal',[-9.1393,38.7223],12],['New York','USA',[-73.9712,40.7831],11.4]];
+const CITIES = [['Hamburg','Deutschland',[9.9937,53.5511],12.6],['Berlin','Deutschland',[13.405,52.52],12.4],['Paris','Frankreich',[2.3417,48.8577],13.2],['London','England',[-0.1276,51.5072],12.2],['Lissabon','Portugal',[-9.1393,38.7223],13.2],['New York','USA',[-73.9712,40.7831],12.8]];
 $('cities').innerHTML = CITIES.map((c, i) => `<button data-i="${i}">${c[0]}</button>`).join('');
 $('cities').onclick = e => { const b = e.target.closest('button'); if (!b) return; const c = CITIES[b.dataset.i]; clearCut(); setTitle(c[0], c[1]); map.jumpTo({center:c[2], zoom:c[3]}); };
 function setTitle(t, s) { $('pt').textContent = t.toUpperCase(); $('ps').textContent = (s || '').toUpperCase(); $('pt').style.setProperty('--k', Math.min(1, 8.5 / t.length)); }
@@ -142,11 +146,10 @@ function apply(f) {
   map.getSource('mask').setData({type:'Feature', geometry:{type:'Polygon', coordinates:[world, outer]}});
   map.getSource('sel').setData({type:'Feature', geometry:{type:'Polygon', coordinates:[outer]}});
   const b = outer.reduce((b, [x, y]) => [Math.min(b[0], x), Math.min(b[1], y), Math.max(b[2], x), Math.max(b[3], y)], [180, 90, -180, -90]);
-  const w = map.getContainer().clientWidth;
-  map.fitBounds([[b[0], b[1]], [b[2], b[3]]], {padding: w * .06, duration: 700});
+  map.fitBounds([[b[0], b[1]], [b[2], b[3]]], {padding: 90, duration: 700});
   setTitle(f.name, f.kind === 'Stadt' || f.kind === 'Bundesland' ? f.country : f.kind);
   setSel(false);
-  $('clear').hidden = false; $('olrow').hidden = false;
+  $('clear').hidden = false; $('olrow').hidden = false; map.setLayoutProperty('outline', 'visibility', $('outline').checked ? 'visible' : 'none');
 }
 function clearCut() { chosen = null; map.getSource('mask').setData(EMPTY); map.getSource('sel').setData(EMPTY); $('clear').hidden = true; $('olrow').hidden = true; setSel(false); }
 $('clear').onclick = clearCut;
