@@ -3,69 +3,116 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Test: Gebiet ausschneiden | Mapelier</title>
+<title>Test: Ort und Gebiet ausschneiden | Mapelier</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../fonts/fonts.css">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <style>
-:root{--ink:#151515;--ink2:#4a4b4f;--mute:#6b6b6b;--line:#e5e4e1;--pink:#FFB8D2;--pinkink:#E98BAE;--wall:#e7e6e3}
-*{box-sizing:border-box}
+:root{--wall:#e3e2df;--panel:#fff;--ink:#141414;--mute:#6b6b6b;--line:#e4e4e2;--soft:#f4f4f2;--pink:#FFB8D2;--pinkink:#E98BAE}
+*{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;font:15px/1.5 system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--wall);display:grid;grid-template-columns:340px 1fr;height:100vh;overflow:hidden}
-aside{background:#fff;padding:22px 22px 30px;overflow:auto;border-right:1px solid var(--line)}
-.brand{font:700 22px/1 PMont,sans-serif;letter-spacing:-.04em;color:var(--ink2)}
-.tag{display:inline-block;font:700 9px/1 PMont,sans-serif;letter-spacing:.08em;background:var(--pink);padding:4px 6px 3px;border-radius:99px;vertical-align:top;margin-left:4px}
-h2{font:600 13px/1 system-ui;color:var(--mute);margin:26px 0 10px;text-transform:none}
-.cities{display:flex;flex-wrap:wrap;gap:6px}
-.cities button,.chip{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 13px;cursor:pointer;color:var(--ink2)}
-.cities button:hover,.chip:hover{border-color:var(--ink2)}
-.main{display:flex;width:100%;justify-content:center;align-items:center;gap:8px;font:600 15px/1 system-ui;border:0;border-radius:12px;min-height:46px;cursor:pointer;background:var(--ink);color:#fff;margin-top:6px}
-.main.sec{background:#fff;color:var(--ink);border:1px solid var(--line)}
-.main.on{background:var(--pinkink)}
-.hint{color:var(--mute);font-size:14px;margin:10px 0 0}
+html,body{height:100%;margin:0}
+body{background:var(--panel);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.app{display:grid;grid-template-columns:76px minmax(310px,370px) minmax(0,1fr);height:100%}
+.rail{display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px 0;border-right:1px solid var(--line)}
+.rail span{display:flex;flex-direction:column;align-items:center;gap:4px;width:62px;padding:9px 0 7px;font-size:11.5px;font-weight:500;color:#c4c3bf;border-radius:12px}
+.rail span.on{background:#FFE3EE;color:#4a4b4f;font-weight:600}
+.panel{border-right:1px solid var(--line);overflow-y:auto}
+.top{padding:24px 24px 18px}
+.brand h1{margin:0 0 12px;font:700 34px/1 PMont,system-ui,sans-serif;letter-spacing:-.035em;color:#4a4b4f;display:flex;align-items:flex-start;gap:5px}
+.brand sup{font:700 10px/1 PMont,system-ui,sans-serif;letter-spacing:.08em;background:var(--pink);color:#4a4b4f;padding:4px 6px 3px;border-radius:999px;margin-top:-6px}
+.top p{margin:0;color:var(--mute);font-size:15px}
+.sec{padding:18px 24px 20px;border-top:1px solid var(--line)}
+.sec h2{font-size:15px;font-weight:650;margin:0 0 12px}
+.search{position:relative}
+input[type=search]{width:100%;font:inherit;font-size:16px;padding:9px 40px;min-height:44px;border:1px solid var(--line);border-radius:10px;color:var(--ink);background:var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%23777' stroke-width='1.8'%3E%3Ccircle cx='8' cy='8' r='5.5'/%3E%3Cpath d='M12.2 12.2l4 4' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 12px center}
+input[type=search]::-webkit-search-cancel-button{display:none}
+input:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.qx{position:absolute;right:8px;top:9px;display:grid;place-items:center;width:26px;height:26px;padding:0;border:0;border-radius:50%;background:none;color:#a3a29e;cursor:pointer}
+.dd{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;list-style:none;margin:0;padding:5px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.16);max-height:340px;overflow:auto}
+.dd button{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;font:inherit;background:none;color:var(--ink);border:0;border-radius:8px;padding:8px 10px;cursor:pointer}
+.dd button:hover,.dd button[aria-selected=true]{background:var(--soft)}
+.dd svg{flex:none;margin-top:3px;color:var(--mute)}
+.dd b{display:block;font-weight:600}
+.dd span{display:block;font-size:13px;color:var(--mute)}
+.dd .muted{font-size:13px;color:var(--mute);padding:9px 10px}
+.how{margin:12px 0 0;font-size:13px;color:var(--mute)}
+.btn{display:flex;width:100%;justify-content:center;align-items:center;gap:8px;font:600 15px/1 system-ui;border:1px solid var(--line);border-radius:11px;min-height:44px;cursor:pointer;background:var(--panel);color:var(--ink)}
+.btn:hover{background:var(--soft)}
+.btn.on{background:#FFE3EE;border-color:#FFB8D2;color:#4a4b4f}
 .chips{display:flex;flex-direction:column;gap:6px;margin-top:12px}
-.chip{display:flex;justify-content:space-between;align-items:center;border-radius:12px;padding:10px 13px;text-align:left}
-.chip small{color:var(--mute);font-size:12px}
-.chip.act{border-color:var(--pinkink);background:#fff4f8}
-label.sw{display:flex;align-items:center;justify-content:space-between;margin-top:12px;color:var(--ink2)}
-.note{margin-top:26px;font-size:12.5px;color:var(--mute);border-top:1px solid var(--line);padding-top:14px}
-.stage{display:grid;place-items:center;padding:28px;overflow:hidden}
-.poster{background:#fff;height:min(88vh,calc((100vw - 400px) * 4 / 3));aspect-ratio:3/4;box-shadow:0 1px 2px rgba(0,0,0,.1),0 22px 44px -22px rgba(0,0,0,.45);position:relative;container-type:inline-size}
+.chip{display:flex;justify-content:space-between;align-items:center;gap:10px;font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;border-radius:11px;padding:10px 13px;cursor:pointer;color:var(--ink);text-align:left}
+.chip:hover{border-color:var(--pinkink);background:#fff7fa}
+.chip small{color:var(--mute);font-size:12px;white-space:nowrap}
+.row{display:flex;align-items:center;justify-content:space-between;margin-top:14px;font-size:14px}
+.tg{appearance:none;width:42px;height:26px;border-radius:99px;background:#e4e4e2;position:relative;cursor:pointer;transition:background .2s;margin:0}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.tg:checked{background:#FFB8D2}.tg:checked::after{transform:translateX(16px)}
+.link{font:inherit;font-size:13px;background:none;border:0;padding:0;margin-top:12px;color:var(--ink);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.stage{position:relative;background:var(--wall);display:grid;place-items:center;padding:32px;overflow:hidden}
+.poster{background:#fff;height:min(86vh,calc((100vw - 520px) * 4 / 3));aspect-ratio:3/4;box-shadow:0 1px 2px rgba(0,0,0,.1),0 22px 44px -22px rgba(0,0,0,.45);position:relative;container-type:inline-size}
 #mapbox{position:absolute;left:7.5cqw;top:7.5cqw;width:85cqw;height:89cqw;overflow:hidden}
 #map{position:absolute;left:0;top:0;width:1530px;height:1600px;transform-origin:0 0}
 .ptx{position:absolute;left:0;right:0;top:96.5cqw;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:PMont,sans-serif;color:#111}
 .ptx b{font-weight:500;font-size:calc(8.8cqw * var(--k,1));letter-spacing:.34em;margin-right:-.34em;line-height:.72;white-space:nowrap}
-.ptx span{font-size:2.7cqw;letter-spacing:.3em;margin:5cqw -.3em 0 0;line-height:.72}
+.ptx span{font-size:2.7cqw;letter-spacing:.3em;margin:5cqw -.3em 0 0;line-height:.72;white-space:nowrap}
 .selmode #mapbox{outline:2px dashed var(--pinkink);outline-offset:4px}
 .selmode .maplibregl-canvas{cursor:crosshair}
-.busy{opacity:.6}
-@media(max-width:760px){body{grid-template-columns:1fr;grid-template-rows:auto 1fr;height:auto;overflow:auto}.stage{padding:16px}.poster{height:auto;width:100%}}
+.tools{position:absolute;top:18px;right:18px;display:flex;gap:8px}
+.tools button{display:flex;align-items:center;gap:7px;font:500 13px/1 system-ui;color:#4a4b4f;background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:99px;padding:8px 13px 8px 10px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.tools button:hover{background:#fff}
+.toast{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:#141414;color:#fff;font-size:13px;padding:8px 14px;border-radius:99px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:.9}
 </style>
 </head>
 <body>
-<aside>
-  <div class="brand">Mapelier<span class="tag">TEST</span></div>
-  <p class="hint" style="margin-top:8px">Prototyp „Gebiet ausschneiden“. Nur zum Ausprobieren, nicht im Studio.</p>
-
-  <h2>Stadt</h2>
-  <div class="cities" id="cities"></div>
-
-  <h2>Ausschnitt</h2>
-  <button class="main" id="cut">Gebiet ausschneiden</button>
-  <p class="hint" id="hint">Wähle danach per Klick das Gebiet auf der Karte.</p>
-  <div class="chips" id="chips"></div>
-  <label class="sw" id="olrow" hidden>Umriss zeigen <input type="checkbox" id="outline" checked></label>
-  <button class="main sec" id="clear" hidden>Ausschnitt entfernen</button>
-
-  <p class="note">Grenzen und Gebiete: © OpenStreetMap-Mitwirkende, abgefragt über Nominatim. Pro Klick werden bis zu vier Ebenen gesucht (Viertel, Bezirk, Stadt, Großraum). Inseln und Exklaven werden weggelassen.</p>
+<div class="app">
+<nav class="rail" aria-hidden="true">
+  <span class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>Ort</span>
+  <span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 6h14M12 6v13M9 19h6"/></svg>Text</span>
+  <span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="3.5" width="14" height="17" rx="1.5"/><path d="M8 14.5h8"/></svg>Layout</span>
+  <span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.5"/><circle cx="9" cy="9.5" r="1.2"/><circle cx="14.5" cy="8.5" r="1.2"/></svg>Design</span>
+  <span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg>Export</span>
+</nav>
+<aside class="panel">
+  <header class="top">
+    <div class="brand"><h1>Mapelier<sup>TEST</sup></h1></div>
+    <p>Prototyp: Ortssuche und Gebiet ausschneiden.</p>
+  </header>
+  <section class="sec">
+    <h2>Ort</h2>
+    <form id="sf" class="search" role="search" autocomplete="off" onsubmit="return false">
+      <input id="q" type="search" placeholder="Stadt, Viertel oder Adresse" aria-label="Ort suchen" aria-controls="dd">
+      <button type="button" class="qx" id="qx" hidden aria-label="Eingabe löschen"><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="currentColor" opacity=".35"/><path d="M9 9l6 6M15 9l-6 6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <ul id="dd" class="dd" hidden></ul>
+    </form>
+    <p class="how">Verschiebe die Karte im Poster mit der Maus und zoome mit dem Mausrad genau auf den Ausschnitt, den du zeigen möchtest.</p>
+  </section>
+  <section class="sec">
+    <h2>Gebiet ausschneiden</h2>
+    <button class="btn" id="cut"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 7l5-3 6 2 3 5-2 6-6 3-5-3-2-5z" stroke-dasharray="3 2.4"/></svg><span id="cutl">Gebiet wählen</span></button>
+    <p class="how" id="hint">Zeige nur ein Stadtgebiet, zum Beispiel einen Stadtteil oder die ganze Stadt. Alles außerhalb wird ausgeblendet.</p>
+    <div class="chips" id="chips"></div>
+    <div id="cutopts" hidden>
+      <label class="row">Umriss zeigen <input type="checkbox" class="tg" id="outline" checked></label>
+      <button class="link" id="clear">Ausschnitt entfernen</button>
+    </div>
+  </section>
 </aside>
 <main class="stage" id="stage">
+  <div class="tools"><button id="center" title="Karte wieder auf den gewählten Ort ausrichten"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></svg>Zentrieren</button></div>
   <div class="poster"><div id="mapbox"><div id="map"></div></div><div class="ptx"><b id="pt">HAMBURG</b><span id="ps">DEUTSCHLAND</span></div></div>
+  <div class="toast" id="toast"></div>
 </main>
+</div>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script>
 const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(t, ms = 2600) { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), ms); }
+
+/* ---------- Karte (Stil „Weiß“ wie im Studio) ---------- */
 const T = {bg:'#ffffff', road:'#1b1b1b', water:'#e2e2e2', park:'#f2f2f2'};
 const ROADS = [['path',['path','track'],.35,.7],['service',['service'],.5,1],['minor',['minor'],.9,1],['tertiary',['tertiary'],1.2,1],['secondary',['secondary'],1.5,1],['primary',['primary','trunk'],1.9,1],['motorway',['motorway'],2.4,1]];
 const lw = b => ['interpolate', ['exponential', 1.45], ['zoom'], 8, b * .16, 13, b, 18, b * 6.4];
@@ -76,86 +123,143 @@ const L = [{id:'bg',type:'background',paint:{'background-color':T.bg}},
   {id:'water',type:'fill',source:'o','source-layer':'water',filter:['!=',['get','class'],'swimming_pool'],paint:{'fill-color':T.water}},
   {id:'river',type:'line',source:'o','source-layer':'waterway',filter:['all',noT,['match',['get','class'],['river','canal'],true,false]],layout:round,paint:{'line-color':T.water,'line-width':lw(1.6)}}];
 for (const [id, cls, b, op] of ROADS) L.push({id:'r-'+id,type:'line',source:'o','source-layer':'transportation',filter:['all',['match',['get','class'],cls,true,false],noT],layout:round,paint:{'line-color':T.road,'line-width':lw(b),'line-opacity':op}});
-/* Auswahlmodus: Grenzen als feine gestrichelte Linien */
-L.push({id:'bounds',type:'line',source:'o','source-layer':'boundary',filter:['all',['>=',['get','admin_level'],4],['!=',['get','maritime'],1]],layout:{visibility:'none'},paint:{'line-color':'#E98BAE','line-width':['interpolate',['linear'],['get','admin_level'],4,5,10,3],'line-dasharray':[2,2],'line-opacity':.8}});
+L.push({id:'bounds',type:'line',source:'o','source-layer':'boundary',filter:['all',['>=',['get','admin_level'],4],['!=',['get','maritime'],1]],layout:{visibility:'none'},paint:{'line-color':'#E98BAE','line-width':4,'line-dasharray':[2,2],'line-opacity':.8}});
 L.push({id:'mask',type:'fill',source:'mask',paint:{'fill-color':T.bg}});
-L.push({id:'outline',type:'line',source:'sel',layout:{visibility:'none',...round},paint:{'line-color':T.road,'line-width':3}});
-L.push({id:'hl-fill',type:'fill',source:'hl',paint:{'fill-color':'#FFB8D2','fill-opacity':.18}});
+L.push({id:'outline',type:'line',source:'sel',layout:round,paint:{'line-color':T.road,'line-width':3}});
+L.push({id:'hl-fill',type:'fill',source:'hl',paint:{'fill-color':'#FFB8D2','fill-opacity':.22}});
 L.push({id:'hl',type:'line',source:'hl',layout:round,paint:{'line-color':'#E98BAE','line-width':6}});
-/* wie im Studio: Karte in Postergröße zeichnen und verkleinert anzeigen, damit mehr Details sichtbar sind */
-function fit() { const w = $('mapbox').clientWidth; $('map').style.transform = `scale(${w / 1530})`; }
-new ResizeObserver(fit).observe(document.querySelector('.poster')); fit();
 const EMPTY = {type:'FeatureCollection',features:[]};
 const map = new maplibregl.Map({container:'map', attributionControl:false, center:[9.9937,53.5511], zoom:12.6,
   style:{version:8,sources:{o:{type:'vector',url:'https://tiles.openfreemap.org/planet'},mask:{type:'geojson',data:EMPTY},sel:{type:'geojson',data:EMPTY},hl:{type:'geojson',data:EMPTY}},layers:L}});
+function fit() { $('map').style.transform = `scale(${$('mapbox').clientWidth / 1530})`; }
+new ResizeObserver(fit).observe(document.querySelector('.poster')); fit();
+function setTitle(t, s) { $('pt').textContent = (t || '').toUpperCase(); $('ps').textContent = (s || '').toUpperCase(); $('pt').style.setProperty('--k', Math.min(1, 8.5 / Math.max(1, (t || '').length))); }
 
-const CITIES = [['Hamburg','Deutschland',[9.9937,53.5511],12.6],['Berlin','Deutschland',[13.405,52.52],12.4],['Paris','Frankreich',[2.3417,48.8577],13.2],['London','England',[-0.1276,51.5072],12.2],['Lissabon','Portugal',[-9.1393,38.7223],13.2],['New York','USA',[-73.9712,40.7831],12.8]];
-$('cities').innerHTML = CITIES.map((c, i) => `<button data-i="${i}">${c[0]}</button>`).join('');
-$('cities').onclick = e => { const b = e.target.closest('button'); if (!b) return; const c = CITIES[b.dataset.i]; clearCut(); setTitle(c[0], c[1]); map.jumpTo({center:c[2], zoom:c[3]}); };
-function setTitle(t, s) { $('pt').textContent = t.toUpperCase(); $('ps').textContent = (s || '').toUpperCase(); $('pt').style.setProperty('--k', Math.min(1, 8.5 / t.length)); }
+/* „Zentrieren“: zurück zum gewählten Ort bzw. zum ausgeschnittenen Gebiet */
+let home = {center:[9.9937,53.5511], zoom:12.6}, place = {name:'Hamburg', country:'Deutschland', lng:9.9937, lat:53.5511};
+function goHome(anim = true) { if (home.bbox) map.fitBounds(home.bbox, {padding: 90, duration: anim ? 600 : 0}); else map.flyTo({center: home.center, zoom: home.zoom, duration: anim ? 600 : 0}); }
+$('center').onclick = () => goHome();
 
-/* Ausschnitt-Modus */
-let sel = false, found = [], chosen = null, seq = 0;
+/* ---------- Suche: fehlertolerant, Orte und Adressen gemischt (Photon, OpenStreetMap) ---------- */
+const qIn = $('q'), dd = $('dd'); let res = [], act = -1, qseq = 0, qt;
+const ICON = {place:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>',
+  addr:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 11l8-6 8 6v9H4z"/><path d="M10 20v-5h4v5"/></svg>'};
+qIn.addEventListener('input', () => { $('qx').hidden = !qIn.value; clearTimeout(qt); const v = qIn.value.trim(); if (v.length < 2) { dd.hidden = true; return; } qt = setTimeout(() => search(v), 220); });
+$('qx').onclick = () => { qIn.value = ''; $('qx').hidden = true; dd.hidden = true; qIn.focus(); };
+async function search(v) {
+  const my = ++qseq;
+  const c = map.getCenter();
+  try {
+    const j = await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(v)}&lang=de&limit=7&lat=${c.lat}&lon=${c.lng}&location_bias_scale=0.2`).then(r => r.json());
+    if (my !== qseq) return;
+    const seen = new Set();
+    res = j.features.map(f => {
+      const p = f.properties, isAddr = !!p.housenumber || p.osm_key === 'highway' || p.osm_key === 'building';
+      const title = p.housenumber ? `${p.street || p.name} ${p.housenumber}` : (p.name || p.street);
+      const sub = [p.housenumber || p.osm_key === 'highway' ? [p.postcode, p.city].filter(Boolean).join(' ') : (p.city !== p.name ? p.city : ''), p.state !== p.name ? p.state : '', p.country].filter(Boolean).join(', ');
+      return {title, sub, isAddr, lng: f.geometry.coordinates[0], lat: f.geometry.coordinates[1], extent: p.extent, country: p.country, city: p.city, type: p.type};
+    }).filter(r => r.title && !seen.has(r.title + r.sub) && seen.add(r.title + r.sub));
+    act = -1; draw();
+  } catch (e) { dd.innerHTML = '<li class="muted">Die Suche antwortet gerade nicht.</li>'; dd.hidden = false; }
+}
+function draw() {
+  dd.innerHTML = res.length ? res.map((r, i) => `<li><button type="button" data-i="${i}" aria-selected="${i === act}">${r.isAddr ? ICON.addr : ICON.place}<div><b>${esc(r.title)}</b><span>${esc(r.sub)}</span></div></button></li>`).join('') : '<li class="muted">Nichts gefunden. Versuch es mit einem anderen Namen.</li>';
+  dd.hidden = false;
+}
+qIn.addEventListener('keydown', e => {
+  if (dd.hidden || !res.length) return;
+  if (e.key === 'ArrowDown') { act = (act + 1) % res.length; draw(); e.preventDefault(); }
+  else if (e.key === 'ArrowUp') { act = (act - 1 + res.length) % res.length; draw(); e.preventDefault(); }
+  else if (e.key === 'Enter') { pick(res[Math.max(0, act)]); e.preventDefault(); }
+  else if (e.key === 'Escape') dd.hidden = true;
+});
+dd.addEventListener('mousedown', e => { const b = e.target.closest('button'); if (b) { e.preventDefault(); pick(res[b.dataset.i]); } });
+qIn.addEventListener('blur', () => setTimeout(() => dd.hidden = true, 150));
+function pick(r) {
+  dd.hidden = true; qIn.value = r.title; qIn.blur();
+  clearCut(true);
+  place = {name: r.isAddr ? (r.city || r.title) : r.title, country: r.country, lng: r.lng, lat: r.lat};
+  if (r.extent && !r.isAddr) { const [w, n, e2, s] = r.extent; home = {bbox: [[w, s], [e2, n]]}; }
+  else home = {center: [r.lng, r.lat], zoom: r.isAddr ? 15.2 : 13.2};
+  goHome(false);
+  setTitle(r.isAddr ? r.city || r.title : r.title, r.isAddr ? r.title : r.country);
+}
+
+/* ---------- Gebiet ausschneiden ---------- */
+let sel = false, cands = [], cseq = 0, saved = null;
+const geoCache = new Map();
 function setSel(on) {
   sel = on; document.body.classList.toggle('selmode', on);
   map.setLayoutProperty('bounds', 'visibility', on ? 'visible' : 'none');
-  $('cut').classList.toggle('on', on); $('cut').textContent = on ? 'Abbrechen' : 'Gebiet ausschneiden';
-  $('hint').textContent = on ? 'Tippe in das Gebiet, das du zeigen willst.' : 'Wähle danach per Klick das Gebiet auf der Karte.';
+  $('cut').classList.toggle('on', on); $('cutl').textContent = on ? 'Abbrechen' : 'Gebiet wählen';
+  $('hint').textContent = on ? 'Tippe in die Karte, und zwar in das Gebiet, das du zeigen willst.' : 'Zeige nur ein Stadtgebiet, zum Beispiel einen Stadtteil oder die ganze Stadt. Alles außerhalb wird ausgeblendet.';
   if (!on) { $('chips').innerHTML = ''; map.getSource('hl').setData(EMPTY); }
 }
 $('cut').onclick = () => setSel(!sel);
 
-const LABEL = {neighbourhood:'Viertel', quarter:'Viertel', suburb:'Stadtteil', city_district:'Bezirk', borough:'Bezirk', district:'Bezirk', city:'Stadt', town:'Stadt', village:'Ort', municipality:'Gemeinde', county:'Kreis', state:'Bundesland'};
+const KIND = {city:'Stadt', town:'Stadt', municipality:'Gemeinde', village:'Ort', borough:'Bezirk', city_district:'Bezirk', district:'Bezirk', suburb:'Stadtteil', quarter:'Viertel', neighbourhood:'Viertel', county:'Region', region:'Region', state:'Bundesland', province:'Provinz'};
+const lvlKind = l => l >= 10 ? 'Viertel' : l === 9 ? 'Stadtteil' : l >= 7 ? 'Stadt / Bezirk' : l >= 5 ? 'Region' : 'Land';
+const bboxKm2 = b => (b.maxlat - b.minlat) * 111.32 * (b.maxlon - b.minlon) * 111.32 * Math.cos((b.minlat + b.maxlat) / 2 * Math.PI / 180);
+
+/* ein Abruf: alle Verwaltungsgebiete, die den Punkt enthalten (weltweit, alle Ebenen) */
 map.on('click', async e => {
   if (!sel) return;
-  const my = ++seq, {lng, lat} = e.lngLat; found = [];
-  $('chips').innerHTML = '<p class="hint">Suche Gebiete …</p>';
-  for (const z of [14, 12, 10, 8]) {
-    if (my !== seq) return;
-    try {
-      const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&zoom=${z}&polygon_geojson=1&polygon_threshold=0.0002&accept-language=de`).then(r => r.json());
-      const g = r && r.geojson;
-      const nm = g && (r.name || r.display_name.split(',')[0]), bg = g && /Polygon/.test(g.type) && biggest(g);
-      /* doppelte Treffer und riesige Flächen (Landkreise, Regionen über 4000 km²) überspringen */
-      if (bg && km2(bg) < 4000 && !found.some(f => f.id === r.osm_type + r.osm_id || f.name === nm)) {
-        found.push({id: r.osm_type + r.osm_id, name: nm, kind: LABEL[r.addresstype] || 'Gebiet', geom: bg, country: (r.display_name.split(',').pop() || '').trim()});
-        render(my);
-      }
-    } catch (err) {}
-  }
-  if (my === seq && !found.length) $('chips').innerHTML = '<p class="hint">Hier wurde kein Gebiet gefunden. Probier eine andere Stelle.</p>';
+  const my = ++cseq, {lng, lat} = e.lngLat;
+  $('chips').innerHTML = '<p class="how" style="margin:0">Suche Gebiete …</p>';
+  const q = `[out:json][timeout:20];is_in(${lat},${lng})->.a;rel(pivot.a)[boundary=administrative][admin_level];out tags bb;`;
+  try {
+    const j = await fetch('https://overpass-api.de/api/interpreter', {method:'POST', body:'data=' + encodeURIComponent(q)}).then(r => r.json());
+    if (my !== cseq) return;
+    const names = new Set();
+    cands = j.elements.filter(el => el.bounds && +el.tags.admin_level >= 4)
+      .map(el => ({id: el.id, lvl: +el.tags.admin_level, name: el.tags['name:de'] || el.tags['name:en'] || el.tags.name, kind: KIND[el.tags.place] || lvlKind(+el.tags.admin_level), km: bboxKm2(el.bounds)}))
+      .filter(c => c.name && c.km > .3 && c.km < 20000)
+      .sort((a, b) => a.km - b.km)
+      .filter(c => !names.has(c.name) && names.add(c.name))
+      .slice(0, 5);
+    $('chips').innerHTML = cands.length ? cands.map((c, i) => `<button class="chip" data-i="${i}"><span>${esc(c.name)}</span><small>${c.kind}</small></button>`).join('') : '<p class="how" style="margin:0">Hier wurde kein Gebiet gefunden. Probier eine andere Stelle.</p>';
+  } catch (err) { if (my === cseq) $('chips').innerHTML = '<p class="how" style="margin:0">Die Gebietssuche antwortet gerade nicht. Bitte gleich noch einmal.</p>'; }
 });
-function render(my) {
-  if (my !== seq) return;
-  found.sort((a, b) => area(a.geom) - area(b.geom));
-  $('chips').innerHTML = found.map((f, i) => `<button class="chip" data-i="${i}"><span>${esc(f.name)}</span><small>${f.kind}</small></button>`).join('');
-}
-const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-$('chips').addEventListener('mouseover', e => { const b = e.target.closest('.chip'); if (b) hl(found[b.dataset.i]); });
-$('chips').addEventListener('mouseleave', () => map.getSource('hl').setData(EMPTY));
-$('chips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) apply(found[b.dataset.i]); });
-const hl = f => map.getSource('hl').setData({type:'Feature', geometry:f.geom});
 
-/* größtes zusammenhängendes Stück (ohne Inseln/Exklaven) */
+/* Umriss erst laden, wenn er gebraucht wird (Nominatim, vereinfacht) */
+async function geom(c) {
+  if (geoCache.has(c.id)) return geoCache.get(c.id);
+  const p = fetch(`https://nominatim.openstreetmap.org/lookup?osm_ids=R${c.id}&format=json&polygon_geojson=1&polygon_threshold=0.0002`).then(r => r.json()).then(a => { const g = a[0] && a[0].geojson; return g && /Polygon/.test(g.type) ? biggest(g) : null; });
+  geoCache.set(c.id, p); return p;
+}
+let hov = null;
+$('chips').addEventListener('mouseover', async e => { const b = e.target.closest('.chip'); if (!b || hov === b) return; hov = b; const c = cands[b.dataset.i]; const g = await geom(c); if (hov === b && g) map.getSource('hl').setData({type:'Feature', geometry:g}); });
+$('chips').addEventListener('mouseleave', () => { hov = null; map.getSource('hl').setData(EMPTY); });
+$('chips').addEventListener('click', async e => { const b = e.target.closest('.chip'); if (!b) return; b.querySelector('small').textContent = 'lädt …'; const c = cands[b.dataset.i], g = await geom(c); if (g) apply(c, g); else { b.querySelector('small').textContent = 'kein Umriss'; } });
+
+/* größtes zusammenhängendes Stück (ohne Inseln und Exklaven) */
 function ringArea(r) { let a = 0; const k = Math.cos(r[0][1] * Math.PI / 180); for (let i = 0, j = r.length - 1; i < r.length; j = i++) a += (r[j][0] * k + r[i][0] * k) * (r[j][1] - r[i][1]); return Math.abs(a / 2); }
 function biggest(g) { if (g.type === 'Polygon') return g; let best = null, ba = -1; for (const p of g.coordinates) { const a = ringArea(p[0]); if (a > ba) { ba = a; best = p; } } return {type:'Polygon', coordinates: best}; }
-const area = g => ringArea(g.coordinates[0]);
-const km2 = g => area(g) * 111.32 * 111.32;
 
-function apply(f) {
-  chosen = f;
-  const outer = f.geom.coordinates[0];
-  const world = [[-180,-85],[180,-85],[180,85],[-180,85],[-180,-85]];
-  map.getSource('mask').setData({type:'Feature', geometry:{type:'Polygon', coordinates:[world, outer]}});
+const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+function apply(c, g) {
+  const outer = g.coordinates[0];
+  map.getSource('mask').setData({type:'Feature', geometry:{type:'Polygon', coordinates:[[[-180,-85],[180,-85],[180,85],[-180,85],[-180,-85]], outer]}});
   map.getSource('sel').setData({type:'Feature', geometry:{type:'Polygon', coordinates:[outer]}});
   const b = outer.reduce((b, [x, y]) => [Math.min(b[0], x), Math.min(b[1], y), Math.max(b[2], x), Math.max(b[3], y)], [180, 90, -180, -90]);
-  map.fitBounds([[b[0], b[1]], [b[2], b[3]]], {padding: 90, duration: 700});
-  setTitle(f.name, f.kind === 'Stadt' || f.kind === 'Bundesland' ? f.country : f.kind);
+  if (!saved) saved = home;
+  home = {bbox: [[b[0], b[1]], [b[2], b[3]]]}; goHome();
+  /* Titel: ganze Stadt → gesuchter Name („London“ statt „Groß-London“); Stadtteil → Name des Gebiets, Stadt darunter */
+  const isCity = norm(c.name).includes(norm(place.name)) || c.kind === 'Stadt';
+  if (isCity && norm(c.name).includes(norm(place.name))) setTitle(place.name, place.country);
+  else setTitle(c.name, norm(c.name) === norm(place.name) ? place.country : place.name);
   setSel(false);
-  $('clear').hidden = false; $('olrow').hidden = false; map.setLayoutProperty('outline', 'visibility', $('outline').checked ? 'visible' : 'none');
+  $('cutopts').hidden = false;
+  map.setLayoutProperty('outline', 'visibility', $('outline').checked ? 'visible' : 'none');
+  toast(`Ausgeschnitten: ${c.name}`);
 }
-function clearCut() { chosen = null; map.getSource('mask').setData(EMPTY); map.getSource('sel').setData(EMPTY); $('clear').hidden = true; $('olrow').hidden = true; setSel(false); }
-$('clear').onclick = clearCut;
+function clearCut(silent) {
+  map.getSource('mask').setData(EMPTY); map.getSource('sel').setData(EMPTY);
+  $('cutopts').hidden = true; setSel(false);
+  if (saved && !silent) { home = saved; goHome(); setTitle(place.name, place.country); }
+  saved = null;
+}
+$('clear').onclick = () => clearCut();
 $('outline').onchange = e => map.setLayoutProperty('outline', 'visibility', e.target.checked ? 'visible' : 'none');
 </script>
 </body>
