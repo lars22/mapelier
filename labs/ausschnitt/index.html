@@ -148,17 +148,18 @@ qIn.addEventListener('input', () => { $('qx').hidden = !qIn.value; clearTimeout(
 $('qx').onclick = () => { qIn.value = ''; $('qx').hidden = true; dd.hidden = true; qIn.focus(); };
 async function search(v) {
   const my = ++qseq;
-  const c = map.getCenter();
   try {
-    const j = await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(v)}&lang=de&limit=7&lat=${c.lat}&lon=${c.lng}&location_bias_scale=0.2`).then(r => r.json());
+    const j = await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(v)}&lang=de&limit=10`).then(r => r.json());
     if (my !== qseq) return;
     const seen = new Set();
     res = j.features.map(f => {
       const p = f.properties, isAddr = !!p.housenumber || p.osm_key === 'highway' || p.osm_key === 'building';
       const title = p.housenumber ? `${p.street || p.name} ${p.housenumber}` : (p.name || p.street);
       const sub = [p.housenumber || p.osm_key === 'highway' ? [p.postcode, p.city].filter(Boolean).join(' ') : (p.city !== p.name ? p.city : ''), p.state !== p.name ? p.state : '', p.country].filter(Boolean).join(', ');
-      return {title, sub, isAddr, lng: f.geometry.coordinates[0], lat: f.geometry.coordinates[1], extent: p.extent, country: p.country, city: p.city, type: p.type};
-    }).filter(r => r.title && !seen.has(r.title + r.sub) && seen.add(r.title + r.sub));
+      /* Orte zuerst, dann Straßen und Adressen, dann Sonstiges (Haltestellen, Geschäfte …) */
+      const rank = p.osm_key === 'place' || p.osm_key === 'boundary' ? 0 : isAddr ? 1 : 2;
+      return {title, sub, isAddr, rank, lng: f.geometry.coordinates[0], lat: f.geometry.coordinates[1], extent: p.extent, country: p.country, city: p.city, rel: p.osm_type === 'R' ? p.osm_id : null, value: p.osm_value};
+    }).filter(r => r.title && !seen.has(r.title + r.sub) && seen.add(r.title + r.sub)).sort((a, b) => a.rank - b.rank).slice(0, 7);
     act = -1; draw();
   } catch (e) { dd.innerHTML = '<li class="muted">Die Suche antwortet gerade nicht.</li>'; dd.hidden = false; }
 }
@@ -178,7 +179,7 @@ qIn.addEventListener('blur', () => setTimeout(() => dd.hidden = true, 150));
 function pick(r) {
   dd.hidden = true; qIn.value = r.title; qIn.blur();
   clearCut(true);
-  place = {name: r.isAddr ? (r.city || r.title) : r.title, country: r.country, lng: r.lng, lat: r.lat};
+  place = {name: r.isAddr ? (r.city || r.title) : r.title, country: r.country, lng: r.lng, lat: r.lat, rel: r.isAddr ? null : r.rel, ext: r.extent, kind: LABEL[r.value] || 'Gebiet'};
   if (r.extent && !r.isAddr) { const [w, n, e2, s] = r.extent; home = {bbox: [[w, s], [e2, n]]}; }
   else home = {center: [r.lng, r.lat], zoom: r.isAddr ? 15.2 : 13.2};
   goHome(false);
@@ -222,6 +223,8 @@ map.on('click', async e => {
   if (!sel) return;
   const my = ++cseq, {lng, lat} = e.lngLat; cands = []; pending = 2;
   $('chips').innerHTML = '<p class="how" style="margin:0">Suche Gebiete …</p>';
+  /* der gesuchte Ort selbst (z. B. ganz New York) steht immer zur Wahl, wenn man in ihn hineinklickt */
+  if (place.rel && place.ext) { const [w, n, e2, s2] = place.ext; if (lng >= w && lng <= e2 && lat >= s2 && lat <= n) addCands(my, [{id: place.rel, name: place.name, kind: place.kind, km: (n - s2) * 111.32 * (e2 - w) * 111.32 * Math.cos(lat * Math.PI / 180) * .6}]); }
   const done = () => { if (my !== cseq) return; pending--; addCands(my, []); if (!pending && !cands.length) $('chips').innerHTML = '<p class="how" style="margin:0">Hier wurde kein Gebiet gefunden. Probier eine andere Stelle.</p>'; };
   (async () => {
     for (const z of [14, 12, 10, 8]) {
@@ -236,7 +239,7 @@ map.on('click', async e => {
   })();
   (async () => {
     const q = `[out:json][timeout:15];is_in(${lat},${lng})->.a;rel(pivot.a)[boundary=administrative][admin_level];out tags bb;`;
-    const ctrl = new AbortController(); setTimeout(() => ctrl.abort(), 15000);
+    const ctrl = new AbortController(); setTimeout(() => ctrl.abort(), 10000);
     try {
       const j = await Promise.any(OVERPASS.map(u => fetch(u, {method:'POST', body:'data=' + encodeURIComponent(q), signal: ctrl.signal}).then(r => r.ok ? r.json() : Promise.reject())));
       ctrl.abort();
