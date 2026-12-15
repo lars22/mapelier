@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kartenposter selbst gestalten: Anleitung Schritt für Schritt | Mapelier</title>
+<meta name="description" content="So gestaltest du ein schönes Kartenposter deines Lieblingsorts: Ausschnitt, Text, Layout, Stil, Format und Druck. Mit Beispielen aus Hamburg, Berlin, Lissabon, Paris, New York und London.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{--bg:#fff;--wall:#e7e6e3;--ink:#151515;--ink2:#4a4b4f;--mute:#6b6b6b;--line:#e5e4e1;--pink:#FFB8D2;--pinkink:#E98BAE;--soft:#f5f4f2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{font-family:PMont,system-ui,sans-serif;font-weight:700;letter-spacing:-.035em;line-height:1.08;margin:0;text-wrap:balance}
+.hl{color:var(--pinkink)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(24px,4vw)}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 16px/1 system-ui,sans-serif;text-decoration:none;background:var(--ink);color:#fff;padding:0 22px;min-height:52px;border-radius:13px;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px -10px rgba(0,0,0,.5)}
+.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.9);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.logo{display:flex;align-items:flex-start;gap:5px;font:700 24px/1 PMont,sans-serif;letter-spacing:-.04em;color:var(--ink2);text-decoration:none}
+.logo sup{font:700 9px/1 PMont,sans-serif;letter-spacing:.08em;background:var(--pink);color:var(--ink2);padding:4px 6px 3px;border-radius:99px;margin-top:-4px}
+.nav .btn{margin-left:auto;min-height:42px;padding:0 16px;font-size:15px;border-radius:11px}
+.concept{background:#fff4f8;border-bottom:1px solid #ffd9e7;font-size:13px;color:#a2557a;text-align:center;padding:7px 16px}
+.hero{padding:clamp(40px,6vw,84px) 0 clamp(28px,4vw,48px)}
+.kick{font-size:15px;font-weight:600;color:var(--mute);margin:0 0 14px}
+.hero h1{font-size:clamp(38px,5vw,62px);max-width:18ch}
+.hero p{font-size:clamp(18px,1.5vw,20px);color:var(--mute);max-width:50ch;margin:20px 0 0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0 0;padding:0;list-style:none}
+.toc a{display:block;text-decoration:none;font-size:14px;padding:8px 14px;border:1px solid var(--line);border-radius:99px;color:var(--ink2)}
+.toc a:hover{border-color:var(--ink2)}
+.toc b{color:var(--pinkink);font-weight:600;margin-right:6px}
+.step{padding:clamp(56px,7vw,96px) 0;border-top:1px solid var(--line)}
+.step:nth-of-type(even){background:var(--soft)}
+.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.num{font:700 15px/1 PMont,sans-serif;color:var(--pinkink);margin:0 0 14px;letter-spacing:.02em}
+.step h2{font-size:clamp(30px,3.4vw,42px)}
+.city{font-size:15px;color:var(--mute);margin:12px 0 0}
+.body p{margin:0 0 16px;color:var(--ink2)}
+.tips{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px}
+.tips li{position:relative;padding-left:26px;color:var(--ink2)}
+.tips li::before{content:"";position:absolute;left:2px;top:.62em;width:12px;height:12px;border-radius:50%;background:var(--pink)}
+.tips b{color:var(--ink);font-weight:600}
+.ex{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:clamp(18px,3vw,40px);max-width:var(--mw,960px);margin:48px auto 0;align-items:end}
+.ex figure{margin:0}
+.ex figcaption{font-size:14px;color:var(--mute);text-align:center;margin-top:16px;line-height:1.4}
+.ex .one{}
+.poster{position:relative;display:block;aspect-ratio:3/4;container-type:inline-size;box-shadow:0 1px 2px rgba(0,0,0,.1),0 22px 44px -22px rgba(0,0,0,.45);transition:box-shadow .25s ease;text-decoration:none;overflow:hidden}
+.poster:hover{box-shadow:0 1px 2px rgba(0,0,0,.1),0 30px 56px -24px rgba(0,0,0,.5)}
+.pmap{position:absolute;overflow:hidden;background:color-mix(in srgb,var(--pi) 7%,var(--pb))}
+.pmap img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
+.pmap img.on{opacity:1}
+.klassisch .pmap{left:7.5cqw;top:7.5cqw;width:85cqw;height:89cqw}
+.kreis .pmap{left:7.5cqw;top:9.5cqw;width:85cqw;height:85cqw;border-radius:50%}
+.voll .pmap,.rand .pmap{inset:0}
+.voll .pmap::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 58%,var(--pb) 80%)}
+.ptx{position:absolute;left:0;right:0;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--pi)}
+.klassisch .ptx,.kreis .ptx{top:96.5cqw;bottom:0;justify-content:center}
+.voll .ptx{bottom:9cqw}
+.rand .ptx{left:50%;right:auto;transform:translateX(-50%);bottom:8.25cqw;min-width:50cqw;padding:7.5cqw 7cqw 6.5cqw;background:var(--pb)}
+.ptx b{font-weight:500;font-size:calc(8.8cqw * var(--k,1));line-height:.72;letter-spacing:.34em;margin-right:-.34em;white-space:nowrap}
+.ptx span{white-space:nowrap;font-size:2.7cqw;letter-spacing:.3em;margin:5cqw -.3em 0 0;line-height:.72}
+.ptx i{display:block;width:7cqw;height:.18cqw;min-height:1px;background:currentColor;opacity:.5;margin:3.2cqw 0}
+.ptx small{font-size:2.1cqw;letter-spacing:.12em;line-height:.72}
+.f-modern .ptx{font-family:PMont,sans-serif}
+.f-leicht .ptx{font-family:PMont,sans-serif;font-weight:300}.f-leicht .ptx b{font-weight:300;letter-spacing:.5em;margin-right:-.5em}
+.f-klassisch .ptx{font-family:PSerif,serif}.f-klassisch .ptx b{font-weight:600;font-size:calc(9.8cqw * var(--k,1));letter-spacing:.16em;margin-right:-.16em}
+
+.tbl{width:100%;border-collapse:collapse;font-size:15px;margin:20px 0 0}
+.tbl th,.tbl td{text-align:left;padding:11px 10px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-weight:600;color:var(--ink)} .tbl td{color:var(--ink2)}
+.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:clamp(24px,5vw,72px);align-items:center;margin-top:48px}
+.end{padding:clamp(64px,8vw,112px) 0;text-align:center;background:var(--wall)}
+.end h2{font-size:clamp(32px,4vw,48px);max-width:20ch;margin:0 auto}
+.end p{color:var(--mute);margin:16px auto 28px;max-width:44ch}
+.foot{padding:26px 0 30px;font-size:13px;color:#8a8986}
+.foot a{color:#8a8986;text-decoration:none}
+@media(max-width:860px){.sh,.side{grid-template-columns:1fr}}
+@media(max-width:760px){
+  .ex{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:18px;padding:10px max(24px,4vw) 14px;margin:36px calc(-1 * max(24px,4vw)) 0;max-width:none}
+  .ex figure{flex:0 0 68%;scroll-snap-align:center}
+}
+</style>
+</head>
+<body>
+<div class="concept">Konzept · noch nicht verlinkt und nicht in Suchmaschinen</div>
+<header class="nav"><div class="wrap"><a class="logo" href="../">Mapelier<sup>BETA</sup></a><a class="btn" href="../studio/?lang=de">Poster gestalten</a></div></header>
+
+<section class="hero"><div class="wrap">
+  <p class="kick">Anleitung</p>
+  <h1>Kartenposter selbst gestalten: <span class="hl">Schritt für Schritt</span>.</h1>
+  <p>In sechs Schritten vom Lieblingsort zum fertigen Poster an der Wand. Mit Beispielen zum Nachmachen: Ein Klick auf ein Poster öffnet es direkt im Studio.</p>
+  <ol class="toc">
+    <li><a href="#ort"><b>1</b>Ort und Ausschnitt</a></li><li><a href="#text"><b>2</b>Text</a></li><li><a href="#layout"><b>3</b>Layout</a></li>
+    <li><a href="#stil"><b>4</b>Stil</a></li><li><a href="#format"><b>5</b>Format und Export</a></li><li><a href="#druck"><b>6</b>Drucken und Rahmen</a></li>
+  </ol>
+</div></section>
+
+<section class="step" id="ort"><div class="wrap">
+  <div class="sh">
+    <div><p class="num">Schritt 1</p><h2>Ort finden und den richtigen Ausschnitt wählen</h2><p class="city">Beispiel: Hamburg</p></div>
+    <div class="body">
+      <p>Gib im Studio unter <b>Ort</b> eine Stadt, ein Viertel oder eine Adresse ein. Danach schiebst du die Karte mit der Maus oder dem Finger zurecht und zoomst, bis der Ausschnitt passt.</p>
+      <ul class="tips">
+        <li><b>Wasser ist der schönste Blickfang.</b> Flüsse, Seen und Küsten geben der Karte eine Form, die man sofort wiedererkennt.</li>
+        <li><b>Nicht zu weit herauszoomen.</b> Bei einer ganzen Großstadt werden die Straßen sehr fein. Das wirkt elegant, aber eher als Muster als als Ort.</li>
+        <li><b>Persönlich wird es im Viertel.</b> Die eigene Straße oder der Stadtteil erzählt oft mehr als die ganze Stadt.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="ex" data-ex="ort"></div>
+</div></section>
+
+<section class="step" id="text"><div class="wrap">
+  <div class="sh">
+    <div><p class="num">Schritt 2</p><h2>Ein Text, der eine Geschichte erzählt</h2><p class="city">Beispiel: Berlin</p></div>
+    <div class="body">
+      <p>Unter <b>Text</b> legst du Titel, Untertitel und Koordinaten fest. Klassisch ist der Name der Stadt, persönlich wird es mit eigenen Worten.</p>
+      <ul class="tips">
+        <li><b>Kurze Titel wirken am stärksten.</b> Ein Wort oder zwei, der Rest gehört in den Untertitel.</li>
+        <li><b>Der Untertitel ist für das Persönliche:</b> ein Datum, eure Namen oder „Unser erstes Zuhause“.</li>
+        <li><b>Klick in die Karte setzt den Punkt.</b> Die Koordinaten zeigen dann genau eure Adresse, auf Wunsch mit Herz oder Haus als Symbol.</li>
+        <li><b>Schrift passend zum Anlass:</b> Modern für Städte, Klassisch für Erinnerungen, Leicht für Hochzeiten und Daten.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="ex" data-ex="text"></div>
+</div></section>
+
+<section class="step" id="layout"><div class="wrap">
+  <div class="sh">
+    <div><p class="num">Schritt 3</p><h2>Das Layout bestimmt die Wirkung</h2><p class="city">Beispiel: Lissabon</p></div>
+    <div class="body">
+      <p>Vier Layouts, ein Ort: Unter <b>Layout</b> entscheidest du, wie viel Raum die Karte bekommt.</p>
+      <ul class="tips">
+        <li><b>Klassisch</b> ist die sichere Wahl und wirkt mit Rahmen und Passepartout besonders ruhig.</li>
+        <li><b>Kreis</b> lenkt den Blick auf die Mitte, ideal für einen ganz bestimmten Ort.</li>
+        <li><b>Vollbild</b> und <b>Randlos</b> wirken modern und groß, gerade bei dichten Städten.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="ex" data-ex="layout" style="--n:4;--mw:1100px"></div>
+</div></section>
+
+<section class="step" id="stil"><div class="wrap">
+  <div class="sh">
+    <div><p class="num">Schritt 4</p><h2>Ein Stil, der zum Raum passt</h2><p class="city">Beispiel: Paris</p></div>
+    <div class="body">
+      <p>Unter <b>Design</b> wählst du aus sechs abgestimmten Farbstilen. Wer mag, stellt mit „Eigene Farben“ jede Farbe selbst ein.</p>
+      <ul class="tips">
+        <li><b>Helle Räume:</b> Weiß oder Farbig, beide passen fast überall.</li>
+        <li><b>Warme Einrichtung mit Holz:</b> Sand wirkt weich und natürlich.</li>
+        <li><b>Weiße Wände, klare Möbel:</b> Schwarz setzt einen starken Akzent.</li>
+        <li><b>Schlafzimmer und dunkle Wände:</b> Nachtblau ist ruhig und edel.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="ex" data-ex="stil" style="--n:4;--mw:1100px"></div>
+</div></section>
+
+<section class="step" id="format"><div class="wrap">
+  <div class="sh">
+    <div><p class="num">Schritt 5</p><h2>Das passende Format und die richtige Datei</h2><p class="city">Beispiel: New York</p></div>
+    <div class="body">
+      <p>Wähle das Format <b>vor</b> dem Feinschliff, denn es verändert den Ausschnitt. Am einfachsten ist ein Format, für das es fertige Rahmen gibt: 30 × 40, 40 × 50 oder 50 × 70 cm.</p>
+      <table class="tbl">
+        <tr><th>Datei</th><th>Wofür</th></tr>
+        <tr><td>PDF</td><td>Für Druckereien und Copyshops. Exakt in Postergröße.</td></tr>
+        <tr><td>PNG</td><td>Für Fotodienste und zum Teilen. Beste Bildqualität.</td></tr>
+        <tr><td>JPG</td><td>Kleinere Datei, gut zum Hochladen bei Onlinediensten.</td></tr>
+        <tr><td>SVG</td><td>Zum Weiterbearbeiten, zum Beispiel in Illustrator oder Inkscape.</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="ex" data-ex="export" style="--n:1;--mw:340px"></div>
+</div></section>
+
+<section class="step" id="druck"><div class="wrap">
+  <div class="sh">
+    <div><p class="num">Schritt 6</p><h2>Drucken lassen und schön rahmen</h2><p class="city">Beispiel: London</p></div>
+    <div class="body">
+      <p>Die Datei hat 300 dpi und genau dein Format. Du kannst sie bei jedem Fotodienst, im Drogeriemarkt, im Copyshop oder bei einer Onlinedruckerei drucken lassen.</p>
+      <ul class="tips">
+        <li><b>Mattes Papier</b> mit etwa 200 g/m² wirkt hochwertig und spiegelt nicht.</li>
+        <li><b>Gleiches Format wie der Rahmen:</b> Ein 30 × 40-Poster passt genau in einen 30 × 40-Rahmen.</li>
+        <li><b>Mit Passepartout:</b> Rahmen eine Größe größer wählen, also 40 × 50 für ein 30 × 40-Poster.</li>
+        <li><b>Als Geschenk:</b> Gerahmt und eingepackt ist es fertig, ohne Wartezeit auf Lieferung.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="ex" data-ex="druck" style="--n:1;--mw:340px"></div>
+</div></section>
+
+<section class="end"><div class="wrap">
+  <h2>Bereit für deinen <span class="hl">Lieblingsort</span>?</h2>
+  <p>Kostenlos, ohne Anmeldung und in 5 Minuten fertig.</p>
+  <a class="btn" href="../studio/?lang=de">Jetzt Poster gestalten</a>
+</div></section>
+<footer class="foot"><div class="wrap">© Mapelier · Karten © OpenStreetMap</div></footer>
+<script>
+const EXS = {
+ ort: [
+  {cap:'Ganze Stadt: Elbe und Alster als Formen', title:'Hamburg', sub:'Deutschland', center:[9.99,53.556], zoom:11.6, theme:'farbig', layout:'klassisch', font:'modern'},
+  {cap:'Innenstadt: der Klassiker', title:'Hamburg', sub:'Deutschland', center:[9.9937,53.5511], zoom:13.3, theme:'farbig', layout:'klassisch', font:'modern'},
+  {cap:'Ein Viertel: Speicherstadt', title:'Speicherstadt', sub:'Hamburg', center:[9.9935,53.5436], zoom:15.1, theme:'farbig', layout:'klassisch', font:'modern'}],
+ text: [
+  {cap:'Klassisch: Stadt und Land', title:'Berlin', sub:'Deutschland', center:[13.4013,52.5163], zoom:13.1, theme:'weiss', layout:'klassisch', font:'modern'},
+  {cap:'Persönlich: das eigene Viertel', title:'Kreuzberg', sub:'Unser erstes Zuhause', center:[13.4092,52.4979], zoom:14.2, theme:'sand', layout:'klassisch', font:'klassisch'},
+  {cap:'Ein Datum, das bleibt', title:'Für immer', sub:'Berlin · 14.06.2019', center:[13.3777,52.5163], zoom:14.4, theme:'weiss', layout:'kreis', font:'leicht'}],
+ layout: [
+  {cap:'Klassisch: ruhig, mit Rand', title:'Lissabon', sub:'Portugal', center:[-9.1405,38.7105], zoom:13.45, theme:'farbig', layout:'klassisch', font:'klassisch'},
+  {cap:'Kreis: fokussiert auf die Mitte', title:'Lissabon', sub:'Portugal', center:[-9.1405,38.7105], zoom:13.45, theme:'farbig', layout:'kreis', font:'klassisch'},
+  {cap:'Vollbild: Karte bis zum Rand', title:'Lissabon', sub:'Portugal', center:[-9.1405,38.7105], zoom:13.1, theme:'farbig', layout:'voll', font:'klassisch'},
+  {cap:'Randlos: Text als schwebender Block', title:'Lissabon', sub:'Portugal', center:[-9.1405,38.7105], zoom:13.1, theme:'farbig', layout:'rand', font:'klassisch'}],
+ stil: [
+  {cap:'Weiß: passt überall', title:'Paris', sub:'Frankreich', center:[2.3417,48.8577], zoom:13.3, theme:'weiss', layout:'klassisch', font:'modern'},
+  {cap:'Sand: warm, zu Holz und Leinen', title:'Paris', sub:'Frankreich', center:[2.3417,48.8577], zoom:13.3, theme:'sand', layout:'klassisch', font:'modern'},
+  {cap:'Schwarz: stark auf hellen Wänden', title:'Paris', sub:'Frankreich', center:[2.3417,48.8577], zoom:13.3, theme:'schwarz', layout:'klassisch', font:'modern'},
+  {cap:'Nachtblau: ruhig, fürs Schlafzimmer', title:'Paris', sub:'Frankreich', center:[2.3417,48.8577], zoom:13.3, theme:'nacht', layout:'klassisch', font:'modern'}],
+ export: [
+  {cap:'Großformat 50 × 70: mehr Details sichtbar', title:'New York', sub:'USA', center:[-73.9857,40.7484], zoom:13.1, theme:'schwarz', layout:'voll', font:'leicht'}],
+ druck: [
+  {cap:'Im Rahmen hinter Glas', title:'London', sub:'England', center:[-0.105,51.5072], zoom:13.2, theme:'nacht', layout:'rand', font:'klassisch'}]
+};
+const THEMES = {
+  weiss:    {n:'Weiß',     bg:'#ffffff', road:'#1b1b1b', water:'#e2e2e2', park:'#f2f2f2', text:'#111111'},
+  farbig:   {n:'Farbig',   bg:'#ffffff', road:'#56606a', water:'#cfe3ee', park:'#dfeccf', text:'#2a2e33'},
+  kontrast: {n:'Kontrast', bg:'#ffffff', road:'#2a2a2a', water:'#141414', park:'#efefef', text:'#111111'},
+  schwarz:  {n:'Schwarz',  bg:'#121212', road:'#e8e8e8', water:'#2d2d2d', park:'#1a1a1a', text:'#f1f1f1'},
+  sand:     {n:'Sand',     bg:'#f6f0e6', road:'#6b5a4a', water:'#c9d8dc', park:'#e4e3cf', text:'#4a3e33'},
+  nacht:    {n:'Nachtblau', bg:'#1d2a3a', road:'#e6e1d6', water:'#2f4257', park:'#223246', text:'#f0ece3'}
+};
+const LAYOUT = {klassisch: [1530, 1600, 'Klassisch'], kreis: [1530, 1530, 'Kreis'], voll: [1800, 2400, 'Vollbild'], rand: [1800, 2400, 'Randlos']};
+
+const ROADS = [['path',['path','track'],.35,.7],['service',['service'],.5,1],['minor',['minor'],.9,1],['tertiary',['tertiary'],1.2,1],['secondary',['secondary'],1.5,1],['primary',['primary','trunk'],1.9,1],['motorway',['motorway'],2.4,1]];
+function style(T) {
+  const lw = b => ['interpolate', ['exponential', 1.45], ['zoom'], 8, b * .16, 13, b, 18, b * 6.4];
+  const noT = ['!=', ['get', 'brunnel'], 'tunnel'], round = {'line-cap': 'round', 'line-join': 'round'};
+  const L = [{id: 'bg', type: 'background', paint: {'background-color': T.bg}},
+    {id: 'green', type: 'fill', source: 'o', 'source-layer': 'landcover', filter: ['match', ['get', 'class'], ['wood', 'grass'], true, false], paint: {'fill-color': T.park}},
+    {id: 'park', type: 'fill', source: 'o', 'source-layer': 'park', paint: {'fill-color': T.park}},
+    {id: 'water', type: 'fill', source: 'o', 'source-layer': 'water', filter: ['!=', ['get', 'class'], 'swimming_pool'], paint: {'fill-color': T.water}},
+    {id: 'river', type: 'line', source: 'o', 'source-layer': 'waterway', filter: ['all', noT, ['match', ['get', 'class'], ['river', 'canal'], true, false]], layout: round, paint: {'line-color': T.water, 'line-width': lw(1.6)}}];
+  for (const [id, cls, b, op] of ROADS) L.push({id: 'r-' + id, type: 'line', source: 'o', 'source-layer': 'transportation', filter: ['all', ['match', ['get', 'class'], cls, true, false], noT], layout: round, paint: {'line-color': T.road, 'line-width': lw(b), 'line-opacity': op}});
+  return {version: 8, sources: {o: {type: 'vector', url: 'https://tiles.openfreemap.org/planet'}}, layers: L};
+}
+const dms = (v, p, n) => { const h = v >= 0 ? p : n; v = Math.abs(v); let d = Math.floor(v), mf = (v - d) * 60, m = Math.floor(mf), s = Math.round((mf - m) * 60); if (s === 60) { s = 0; m++; } if (m === 60) { m = 0; d++; } return `${d}°${String(m).padStart(2, '0')}′${String(s).padStart(2, '0')}″${h}`; };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const b64e = o => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const link = c => '../studio/?lang=de&s=' + b64e({title: c.title, sub: c.sub, cmode: 'center', fmt: '30x40', orient: 'p', theme: c.theme, layout: c.layout, font: c.font, lw: '1', det: 60, bld: false, park: true, sym: 'none', up: '1', center: c.center, zoom: c.zoom});
+const up = (s, serif) => s.replace(/ß/g, serif ? 'SS' : 'ẞ').toUpperCase();
+const card = c => { const T = THEMES[c.theme];
+  return `<a class="poster ${c.layout} f-${c.font}" href="${link(c)}" style="background:${T.bg};--pb:${T.bg};--pi:${T.text}" aria-label="Kartenposter ${esc(c.title)} im Editor öffnen">
+    <div class="pmap"><img alt="Kartenposter von ${esc(c.title)} im Stil ${T.n}, Layout ${LAYOUT[c.layout][2]}"></div>
+    <div class="ptx" aria-hidden="true"><b style="--k:${Math.min(1, (c.font === 'klassisch' ? 10 : 8.5) / c.title.length).toFixed(3)}">${esc(up(c.title, c.font === 'klassisch'))}</b><span>${esc(up(c.sub, c.font === 'klassisch'))}</span><i></i><small>${dms(c.center[1], 'N', 'S')} / ${dms(c.center[0], 'E', 'W')}</small></div></a>`; };
+
+/* Karten nacheinander unsichtbar zeichnen und als Bild einsetzen: nur ein WebGL-Kontext zur Zeit */
+const queue = []; let busy = false;
+function render(c, img) {
+  return new Promise(res => {
+    if (!window.maplibregl) return res();
+    const [w, h] = LAYOUT[c.layout], target = img.parentElement.clientWidth || 300;
+    const box = document.createElement('div');
+    box.style.cssText = `position:fixed;left:-30000px;top:0;width:${w}px;height:${h}px;pointer-events:none`;
+    document.body.append(box);
+    let m;
+    try { m = new maplibregl.Map({container: box, style: style(THEMES[c.theme]), center: c.center, zoom: c.zoom, interactive: false, attributionControl: false, preserveDrawingBuffer: true, fadeDuration: 0, pixelRatio: Math.min(1, target * Math.min(2, devicePixelRatio || 1) / w)}); }
+    catch (e) { box.remove(); return res(); }
+    const done = () => { try { m.remove(); } catch (e) {} box.remove(); res(); };
+    const to = setTimeout(done, 25000);
+    m.once('idle', () => {
+      clearTimeout(to);
+      try { img.onload = () => img.classList.add('on'); img.src = m.getCanvas().toDataURL('image/webp', .9); } catch (e) {}
+      done();
+    });
+  });
+}
+/* Kartenbibliothek erst laden, wenn die Beispiele in Sicht kommen */
+let lib = null;
+const loadLib = () => lib || (lib = new Promise(res => { if (window.maplibregl) return res(); const s = document.createElement('script'); s.src = 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js'; s.onload = s.onerror = res; document.head.append(s); }));
+async function pump() { if (busy) return; busy = true; await loadLib(); while (queue.length) { const [c, img] = queue.shift(); await render(c, img); } busy = false; }
+
+/* jede Beispielreihe: Karten anlegen und zeichnen, sobald sie in Sicht kommt */
+document.querySelectorAll('.ex[data-ex]').forEach(row => {
+  const list = EXS[row.dataset.ex];
+  row.innerHTML = list.map(c => `<figure>${card(c)}<figcaption>${c.cap}</figcaption></figure>`).join('');
+  const imgs = [...row.querySelectorAll('.pmap img')];
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); imgs.forEach((img, i) => queue.push([list[i], img])); pump(); } }, {rootMargin: '500px'});
+  io.observe(row);
+});
+</script>
+</body>
+</html>
