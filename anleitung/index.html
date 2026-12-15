@@ -39,7 +39,7 @@ h1,h2,h3{font-family:PMont,system-ui,sans-serif;font-weight:700;letter-spacing:-
 .nav .lng+.btn{margin-left:0}
 .nav .btn{margin-left:auto;min-height:42px;padding:0 16px;font-size:15px;border-radius:11px}
 .concept{background:#fff4f8;border-bottom:1px solid #ffd9e7;font-size:13px;color:#a2557a;text-align:center;padding:7px 16px}
-.hero{padding:clamp(40px,6vw,84px) 0 clamp(28px,4vw,48px)}
+.hero{padding:clamp(20px,2.5vw,32px) 0 clamp(36px,4vw,56px)}
 .kick{font-size:15px;font-weight:600;color:var(--mute);margin:0 0 14px}
 .hero h1{font-size:clamp(38px,5vw,62px);max-width:18ch}
 .hero p{font-size:clamp(18px,1.5vw,20px);color:var(--mute);max-width:50ch;margin:20px 0 0}
@@ -47,11 +47,13 @@ h1,h2,h3{font-family:PMont,system-ui,sans-serif;font-weight:700;letter-spacing:-
 .toc a{display:block;text-decoration:none;font-size:14px;padding:8px 14px;border:1px solid var(--line);border-radius:99px;color:var(--ink2)}
 .toc a:hover{border-color:var(--ink2)}
 .toc b{color:var(--pinkink);font-weight:600;margin-right:6px}
-.step{padding:clamp(56px,7vw,96px) 0;border-top:1px solid var(--line)}
+.step{padding:clamp(52px,6vw,88px) 0;border-top:1px solid var(--line)}
 .step:nth-of-type(even){background:var(--soft)}
-.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.sh{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,6vw,96px);align-items:start}
+.sh .body{padding-top:29px;max-width:62ch}
+.sh>div:first-child{position:sticky;top:100px}
 .num{font:700 15px/1 PMont,sans-serif;color:var(--pinkink);margin:0 0 14px;letter-spacing:.02em}
-.step h2{font-size:clamp(30px,3.4vw,42px)}
+.step h2{font-size:clamp(28px,2.9vw,38px)}
 .city{font-size:15px;color:var(--mute);margin:12px 0 0}
 .body p{margin:0 0 16px;color:var(--ink2)}
 .tips{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px}
@@ -92,7 +94,7 @@ h1,h2,h3{font-family:PMont,system-ui,sans-serif;font-weight:700;letter-spacing:-
 .end p{color:var(--mute);margin:16px auto 28px;max-width:44ch}
 .foot{padding:26px 0 30px;font-size:13px;color:#8a8986}
 .foot a{color:#8a8986;text-decoration:none}
-@media(max-width:860px){.sh,.side{grid-template-columns:1fr}}
+@media(max-width:860px){.sh,.side{grid-template-columns:1fr}.sh .body{padding-top:0}.sh>div:first-child{position:static}}
 @media(max-width:760px){
   .ex{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:18px;padding:10px max(24px,4vw) 14px;margin:36px calc(-1 * max(24px,4vw)) 0;max-width:none}
   .ex figure{flex:0 0 68%;scroll-snap-align:center}
