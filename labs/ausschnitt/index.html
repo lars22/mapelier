@@ -188,6 +188,7 @@ function pick(r) {
 /* ---------- Gebiet ausschneiden ---------- */
 let sel = false, cands = [], cseq = 0, saved = null;
 const geoCache = new Map();
+const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 function setSel(on) {
   sel = on; document.body.classList.toggle('selmode', on);
   map.setLayoutProperty('bounds', 'visibility', on ? 'visible' : 'none');
@@ -201,24 +202,48 @@ const KIND = {city:'Stadt', town:'Stadt', municipality:'Gemeinde', village:'Ort'
 const lvlKind = l => l >= 10 ? 'Viertel' : l === 9 ? 'Stadtteil' : l >= 7 ? 'Stadt / Bezirk' : l >= 5 ? 'Region' : 'Land';
 const bboxKm2 = b => (b.maxlat - b.minlat) * 111.32 * (b.maxlon - b.minlon) * 111.32 * Math.cos((b.minlat + b.maxlat) / 2 * Math.PI / 180);
 
-/* ein Abruf: alle Verwaltungsgebiete, die den Punkt enthalten (weltweit, alle Ebenen) */
+/* Gebiete am Punkt finden: schnell über Nominatim (4 Ebenen), ergänzt durch Overpass (alle Ebenen, weltweit; kann langsam sein) */
+const LABEL = {neighbourhood:'Viertel', quarter:'Viertel', suburb:'Stadtteil', city_district:'Bezirk', borough:'Bezirk', district:'Bezirk', city:'Stadt', town:'Stadt', village:'Ort', municipality:'Gemeinde', county:'Region', state_district:'Region', state:'Bundesland', province:'Provinz'};
+const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
+function addCands(my, list) {
+  if (my !== cseq) return;
+  for (const c of list) {
+    if (!c.name || c.km < .3 || c.km > 6000) continue;
+    const dup = cands.find(x => x.id === c.id || norm(x.name) === norm(c.name));
+    if (dup) { if (!dup.g && c.g) dup.g = c.g; continue; }
+    cands.push(c);
+  }
+  cands.sort((a, b) => a.km - b.km);
+  cands = cands.slice(0, 6);
+  $('chips').innerHTML = cands.map((c, i) => `<button class="chip" data-i="${i}"><span>${esc(c.name)}</span><small>${c.kind}</small></button>`).join('') + (pending ? '<p class="how" style="margin:2px 0 0">Suche weitere Ebenen …</p>' : '');
+}
+let pending = 0;
 map.on('click', async e => {
   if (!sel) return;
-  const my = ++cseq, {lng, lat} = e.lngLat;
+  const my = ++cseq, {lng, lat} = e.lngLat; cands = []; pending = 2;
   $('chips').innerHTML = '<p class="how" style="margin:0">Suche Gebiete …</p>';
-  const q = `[out:json][timeout:20];is_in(${lat},${lng})->.a;rel(pivot.a)[boundary=administrative][admin_level];out tags bb;`;
-  try {
-    const j = await fetch('https://overpass-api.de/api/interpreter', {method:'POST', body:'data=' + encodeURIComponent(q)}).then(r => r.json());
-    if (my !== cseq) return;
-    const names = new Set();
-    cands = j.elements.filter(el => el.bounds && +el.tags.admin_level >= 4)
-      .map(el => ({id: el.id, lvl: +el.tags.admin_level, name: el.tags['name:de'] || el.tags['name:en'] || el.tags.name, kind: KIND[el.tags.place] || lvlKind(+el.tags.admin_level), km: bboxKm2(el.bounds)}))
-      .filter(c => c.name && c.km > .3 && c.km < 20000)
-      .sort((a, b) => a.km - b.km)
-      .filter(c => !names.has(c.name) && names.add(c.name))
-      .slice(0, 5);
-    $('chips').innerHTML = cands.length ? cands.map((c, i) => `<button class="chip" data-i="${i}"><span>${esc(c.name)}</span><small>${c.kind}</small></button>`).join('') : '<p class="how" style="margin:0">Hier wurde kein Gebiet gefunden. Probier eine andere Stelle.</p>';
-  } catch (err) { if (my === cseq) $('chips').innerHTML = '<p class="how" style="margin:0">Die Gebietssuche antwortet gerade nicht. Bitte gleich noch einmal.</p>'; }
+  const done = () => { if (my !== cseq) return; pending--; addCands(my, []); if (!pending && !cands.length) $('chips').innerHTML = '<p class="how" style="margin:0">Hier wurde kein Gebiet gefunden. Probier eine andere Stelle.</p>'; };
+  (async () => {
+    for (const z of [14, 12, 10, 8]) {
+      if (my !== cseq) return;
+      try {
+        const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&zoom=${z}&polygon_geojson=1&polygon_threshold=0.0002&accept-language=de,en`).then(r => r.json());
+        const g = r && r.geojson && /Polygon/.test(r.geojson.type) ? biggest(r.geojson) : null;
+        if (g && r.osm_type === 'relation') { geoCache.set(r.osm_id, Promise.resolve(g)); addCands(my, [{id: r.osm_id, name: r.name, kind: LABEL[r.addresstype] || 'Gebiet', km: ringArea(g.coordinates[0]) * 12392}]); }
+      } catch (err) {}
+    }
+    done();
+  })();
+  (async () => {
+    const q = `[out:json][timeout:15];is_in(${lat},${lng})->.a;rel(pivot.a)[boundary=administrative][admin_level];out tags bb;`;
+    const ctrl = new AbortController(); setTimeout(() => ctrl.abort(), 15000);
+    try {
+      const j = await Promise.any(OVERPASS.map(u => fetch(u, {method:'POST', body:'data=' + encodeURIComponent(q), signal: ctrl.signal}).then(r => r.ok ? r.json() : Promise.reject())));
+      ctrl.abort();
+      addCands(my, j.elements.filter(el => el.bounds && +el.tags.admin_level >= 4).map(el => ({id: el.id, name: el.tags['name:de'] || el.tags['name:en'] || el.tags.name, kind: KIND[el.tags.place] || lvlKind(+el.tags.admin_level), km: bboxKm2(el.bounds) * .6})));
+    } catch (err) {}
+    done();
+  })();
 });
 
 /* Umriss erst laden, wenn er gebraucht wird (Nominatim, vereinfacht) */
@@ -236,7 +261,6 @@ $('chips').addEventListener('click', async e => { const b = e.target.closest('.c
 function ringArea(r) { let a = 0; const k = Math.cos(r[0][1] * Math.PI / 180); for (let i = 0, j = r.length - 1; i < r.length; j = i++) a += (r[j][0] * k + r[i][0] * k) * (r[j][1] - r[i][1]); return Math.abs(a / 2); }
 function biggest(g) { if (g.type === 'Polygon') return g; let best = null, ba = -1; for (const p of g.coordinates) { const a = ringArea(p[0]); if (a > ba) { ba = a; best = p; } } return {type:'Polygon', coordinates: best}; }
 
-const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 function apply(c, g) {
   const outer = g.coordinates[0];
   map.getSource('mask').setData({type:'Feature', geometry:{type:'Polygon', coordinates:[[[-180,-85],[180,-85],[180,85],[-180,85],[-180,-85]], outer]}});
