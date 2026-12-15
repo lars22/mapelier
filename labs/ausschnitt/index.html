@@ -58,7 +58,7 @@ label.sw{display:flex;align-items:center;justify-content:space-between;margin-to
   <label class="sw" id="olrow" hidden>Umriss zeigen <input type="checkbox" id="outline" checked></label>
   <button class="main sec" id="clear" hidden>Ausschnitt entfernen</button>
 
-  <p class="note">Grenzen und Gebiete: © OpenStreetMap-Mitwirkende, abgefragt über Nominatim. Pro Klick werden bis zu drei Ebenen gesucht (Viertel, Bezirk, Stadt). Inseln und Exklaven werden weggelassen.</p>
+  <p class="note">Grenzen und Gebiete: © OpenStreetMap-Mitwirkende, abgefragt über Nominatim. Pro Klick werden bis zu vier Ebenen gesucht (Viertel, Bezirk, Stadt, Großraum). Inseln und Exklaven werden weggelassen.</p>
 </aside>
 <main class="stage" id="stage">
   <div class="poster"><div id="mapbox"><div id="map"></div></div><div class="ptx"><b id="pt">HAMBURG</b><span id="ps">DEUTSCHLAND</span></div></div>
@@ -110,13 +110,15 @@ map.on('click', async e => {
   if (!sel) return;
   const my = ++seq, {lng, lat} = e.lngLat; found = [];
   $('chips').innerHTML = '<p class="hint">Suche Gebiete …</p>';
-  for (const z of [14, 12, 10]) {
+  for (const z of [14, 12, 10, 8]) {
     if (my !== seq) return;
     try {
       const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&zoom=${z}&polygon_geojson=1&polygon_threshold=0.0002&accept-language=de`).then(r => r.json());
       const g = r && r.geojson;
-      if (g && /Polygon/.test(g.type) && !found.some(f => f.id === r.osm_type + r.osm_id)) {
-        found.push({id: r.osm_type + r.osm_id, name: r.name || r.display_name.split(',')[0], kind: LABEL[r.addresstype] || 'Gebiet', geom: biggest(g), country: (r.display_name.split(',').pop() || '').trim()});
+      const nm = g && (r.name || r.display_name.split(',')[0]), bg = g && /Polygon/.test(g.type) && biggest(g);
+      /* doppelte Treffer und riesige Flächen (Landkreise, Regionen über 4000 km²) überspringen */
+      if (bg && km2(bg) < 4000 && !found.some(f => f.id === r.osm_type + r.osm_id || f.name === nm)) {
+        found.push({id: r.osm_type + r.osm_id, name: nm, kind: LABEL[r.addresstype] || 'Gebiet', geom: bg, country: (r.display_name.split(',').pop() || '').trim()});
         render(my);
       }
     } catch (err) {}
@@ -138,6 +140,7 @@ const hl = f => map.getSource('hl').setData({type:'Feature', geometry:f.geom});
 function ringArea(r) { let a = 0; const k = Math.cos(r[0][1] * Math.PI / 180); for (let i = 0, j = r.length - 1; i < r.length; j = i++) a += (r[j][0] * k + r[i][0] * k) * (r[j][1] - r[i][1]); return Math.abs(a / 2); }
 function biggest(g) { if (g.type === 'Polygon') return g; let best = null, ba = -1; for (const p of g.coordinates) { const a = ringArea(p[0]); if (a > ba) { ba = a; best = p; } } return {type:'Polygon', coordinates: best}; }
 const area = g => ringArea(g.coordinates[0]);
+const km2 = g => area(g) * 111.32 * 111.32;
 
 function apply(f) {
   chosen = f;
