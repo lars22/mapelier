@@ -486,7 +486,12 @@ for (const [grp, items] of FORMATS) {
 /* ---------- Zustand ---------- */
 const DMIN = 60, DMAX = 120;   /* logischer Maßstab: höher = größerer Ausschnitt bei voller Straßendichte */
 /* Stadtform zeigt oft ganze Städte: dort darf der Maßstab weiter wachsen, damit auch kleine Straßen erscheinen */
-const dmax = () => st.layout === 'form' ? 240 : DMAX;
+const dmax = () => {
+  if (st.layout !== 'form') return DMAX;
+  /* Obergrenze: das Poster darf logisch höchstens etwa 8000 px groß werden, sonst schneidet der Browser es ab */
+  const f = FMT[st.fmt] || FMT[DEF.fmt], r = Math.max(f.w / f.h, f.h / f.w);
+  return Math.max(DMAX, Math.min(240, 60 * 8000 / Math.sqrt(1800 * 2400 * r)));
+};
 const DEF = {title:'Hamburg', sub: LANG === 'en' ? 'Germany' : 'Deutschland', area:null, aline:true, afill:false, coords:'', cmode:'center', cpt:null, fmt:'30x40', orient:'p', theme:'weiss', layout:'klassisch', font:'modern', lw:'1', det:60, bld:false, park:true, sym:'none', up:'1', ts:'m', ex:'png', showSub:true, showC:true, base:'weiss', cc:{bg:'#fffdf8', road:'#3d4b5c', water:'#bcd7e6', park:'#e2ebd6', build:'#eee8de', text:'#2f3a47'}, center:[9.9937, 53.5511], zoom:13.3};
 const st = {...DEF};
 try { Object.assign(st, JSON.parse(localStorage.getItem('mapelier') || '{}')); } catch (e) {}
