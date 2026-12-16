@@ -686,8 +686,10 @@ function drawOverlay(ctx, g, preview) {
 function mapTheme() {
   const T = TH();
   if (!(st.layout === 'form' && st.afill)) return T;
-  const f = mix(T.text, T.bg, .18);
-  return {...T, bg: f, road: T.bg, water: T.bg, park: mix(f, T.bg, .06), build: mix(f, T.bg, .1)};
+  /* je Stil eine eigene Flächenfarbe, damit „gefüllt“ in jedem Stil nach diesem Stil aussieht */
+  const FILL = {weiss: mix(T.text, T.bg, .18), farbig: '#56606a', sand: '#6b5a4a', kontrast: '#141414', schwarz: '#e8e8e8', nacht: '#e6e1d6'};
+  const f = FILL[st.theme] || mix(T.text, T.bg, .18);
+  return {...T, bg: f, road: T.bg, water: st.theme === 'farbig' ? T.water : T.bg, park: mix(f, T.bg, .07), build: mix(f, T.bg, .1)};
 }
 function buildStyle() {
   const P = TH(), T = mapTheme(), k = +st.lw * Math.sqrt(st.det / 60);
