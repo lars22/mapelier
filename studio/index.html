@@ -485,6 +485,8 @@ for (const [grp, items] of FORMATS) {
 
 /* ---------- Zustand ---------- */
 const DMIN = 60, DMAX = 120;   /* logischer Maßstab: höher = größerer Ausschnitt bei voller Straßendichte */
+/* Stadtform zeigt oft ganze Städte: dort darf der Maßstab weiter wachsen, damit auch kleine Straßen erscheinen */
+const dmax = () => st.layout === 'form' ? 240 : DMAX;
 const DEF = {title:'Hamburg', sub: LANG === 'en' ? 'Germany' : 'Deutschland', area:null, aline:true, afill:false, coords:'', cmode:'center', cpt:null, fmt:'30x40', orient:'p', theme:'weiss', layout:'klassisch', font:'modern', lw:'1', det:60, bld:false, park:true, sym:'none', up:'1', ts:'m', ex:'png', showSub:true, showC:true, base:'weiss', cc:{bg:'#fffdf8', road:'#3d4b5c', water:'#bcd7e6', park:'#e2ebd6', build:'#eee8de', text:'#2f3a47'}, center:[9.9937, 53.5511], zoom:13.3};
 const st = {...DEF};
 try { Object.assign(st, JSON.parse(localStorage.getItem('mapelier') || '{}')); } catch (e) {}
@@ -503,7 +505,7 @@ for (const k in DEF.cc) if (!/^#[0-9a-f]{6}$/i.test(st.cc[k] + '')) st.cc[k] = D
 st.up = String(st.up) === '0' ? '0' : '1';
 if (!['0.7','1','1.5'].includes(String(st.lw))) st.lw = DEF.lw;
 if (!(st.sym in SYMS)) st.sym = DEF.sym;
-st.det = Math.min(DMAX, Math.max(DMIN, +st.det || DMIN));
+st.det = Math.min(dmax(), Math.max(DMIN, +st.det || DMIN));
 let saveT = 0;
 /* Verlauf für Rückgängig: jede gespeicherte Änderung (nach 300 ms Ruhe) ist ein Schritt */
 const hist = [], redoStack = []; let histJ = '', histQuiet = Date.now() + 1500;
@@ -769,7 +771,8 @@ let adjusting = false;
 function autoDetail() {
   if (adjusting || !map) return;
   const z = map.getZoom(); let d = st.det;
-  if (z < 13 && d < DMAX) d = Math.min(DMAX, d * 2 ** (13.3 - z));
+  if (z < 13 && d < dmax()) d = Math.min(dmax(), d * 2 ** (13.3 - z));
+  if (d > dmax()) d = dmax();
   else if (z > 14.3 && d > DMIN) d = Math.max(DMIN, d * 2 ** (13.8 - z));
   if (Math.abs(d - st.det) < .5) return;
   adjusting = true; st.det = d; apply(true); restyle(); adjusting = false;
@@ -1267,7 +1270,7 @@ async function ensureArea(fitIt) {
 }
 function layoutChanged() {
   if (st.layout === 'form') ensureArea(true);
-  else { endSel(true); restyle(); }
+  else { endSel(true); if (st.det > DMAX) { adjusting = true; st.det = DMAX; apply(true); adjusting = false; } restyle(); }
   areaUi();
 }
 /* Gebiet wählen */
