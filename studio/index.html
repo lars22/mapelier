@@ -701,21 +701,24 @@ function buildStyle() {
     L.push({id: 'green', type: 'fill', source: 'o', 'source-layer': 'landcover', filter: ['match', ['get', 'class'], ['wood', 'grass'], true, false], paint: {'fill-color': T.park}});
     L.push({id: 'park', type: 'fill', source: 'o', 'source-layer': 'park', paint: {'fill-color': T.park}});
   }
-  L.push({id: 'water', type: 'fill', source: 'o', 'source-layer': 'water', filter: ['!=', ['get', 'class'], 'swimming_pool'], paint: {'fill-color': T.water}});
+  const form = areaOn(), src = {o: {type: 'vector', url: 'https://tiles.openfreemap.org/planet'}};
+  /* Stadtform: Meer gehört oft zum Stadtgebiet, wird aber wie Papier gezeichnet (Flüsse und Seen bleiben) */
+  L.push({id: 'water', type: 'fill', source: 'o', 'source-layer': 'water', filter: form ? ['all', ['!=', ['get', 'class'], 'swimming_pool'], ['!=', ['get', 'class'], 'ocean']] : ['!=', ['get', 'class'], 'swimming_pool'], paint: {'fill-color': T.water}});
   L.push({id: 'river', type: 'line', source: 'o', 'source-layer': 'waterway', filter: ['all', noTunnel, ['match', ['get', 'class'], ['river', 'canal'], true, false]], layout: round, paint: {'line-color': T.water, 'line-width': lw(1.6)}});
+  if (form) {
+    if (st.aline !== false && !st.afill) {
+      src.aline = {type: 'geojson', data: {type: 'Feature', properties: {}, geometry: {type: 'LineString', coordinates: AREA.g.coordinates[0]}}};
+      L.push({id: 'aline', type: 'line', source: 'aline', layout: round, paint: {'line-color': T.road, 'line-width': 2.2 * k}});
+    }
+    L.push({id: 'aocean', type: 'fill', source: 'o', 'source-layer': 'water', filter: ['==', ['get', 'class'], 'ocean'], paint: {'fill-color': P.bg}});
+  }
   if (st.bld) L.push({id: 'bld', type: 'fill', source: 'o', 'source-layer': 'building', minzoom: 13, paint: {'fill-color': T.build}});
   for (const [id, cls, b, op] of ROADS)
     L.push({id: 'r-' + id, type: 'line', source: 'o', 'source-layer': 'transportation', filter: ['all', ['match', ['get', 'class'], cls, true, false], noTunnel], layout: round, paint: {'line-color': T.road, 'line-width': lw(b), 'line-opacity': op}});
-  const src = {o: {type: 'vector', url: 'https://tiles.openfreemap.org/planet'}};
   /* Stadtform: alles außerhalb des Gebiets in Papierfarbe abdecken, optional mit feinem Umriss */
-  if (areaOn()) {
-    const outer = AREA.g.coordinates[0];
-    src.area = {type: 'geojson', data: {type: 'Feature', properties: {}, geometry: {type: 'Polygon', coordinates: [WORLD, outer]}}};
+  if (form) {
+    src.area = {type: 'geojson', data: {type: 'Feature', properties: {}, geometry: {type: 'Polygon', coordinates: [WORLD, AREA.g.coordinates[0]]}}};
     L.push({id: 'amask', type: 'fill', source: 'area', paint: {'fill-color': P.bg, 'fill-opacity': selecting ? .72 : 1}});
-    if (st.aline !== false && !st.afill) {
-      src.aline = {type: 'geojson', data: {type: 'Feature', properties: {}, geometry: {type: 'LineString', coordinates: outer}}};
-      L.push({id: 'aline', type: 'line', source: 'aline', layout: round, paint: {'line-color': T.road, 'line-width': 2.2 * k}});
-    }
   }
   /* Gebiet wählen: Grenzen gestrichelt, Vorschau beim Darüberfahren */
   if (selecting) {
@@ -936,7 +939,7 @@ async function makeSvg(g) {
   const ring = (cs, close) => 'M' + cs.map(pt).join('L') + (close ? 'Z' : '');
   const out = [];
   for (const L of map.getStyle().layers) {
-    if (L.type === 'background' || ['amask', 'aline', 'abounds', 'hlf', 'hll'].includes(L.id)) continue;
+    if (L.type === 'background' || ['amask', 'abounds', 'hlf', 'hll'].includes(L.id)) continue;
     const feats = map.queryRenderedFeatures({layers: [L.id]});
     if (!feats.length) continue;
     let d = '';
@@ -961,7 +964,6 @@ async function makeSvg(g) {
   if (areaOn()) {   /* Stadtform: Fläche außerhalb abdecken (evenodd), Umriss als Linie */
     const outer = AREA.g.coordinates[0];
     out.push(`<path d="M-2 -2H${r.w + 2}V${r.h + 2}H-2Z${ring(outer, true)}" fill="${T.bg}" fill-rule="evenodd"/>`);
-    if (st.aline !== false && !st.afill) out.push(`<path d="${ring(outer, true)}" fill="none" stroke="${T.road}" stroke-width="${f1(2.2 * +st.lw * Math.sqrt(st.det / 60) * 100) / 100}" stroke-linejoin="round"/>`);
   }
   const clip = g.circle ? `<circle cx="${r.w / 2}" cy="${r.h / 2}" r="${r.w / 2}"/>` : `<rect width="${r.w}" height="${r.h}"/>`;
   let svg = `<g transform="translate(${r.x} ${r.y})" clip-path="url(#mc)"><rect width="${r.w}" height="${r.h}" fill="${mapTheme().bg}"/>${out.join('')}</g>`;
