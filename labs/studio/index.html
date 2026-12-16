@@ -770,7 +770,7 @@ function autoDetail() {
 
 const chip = $('chip'); let err = '', loadT = 0, loadingShown = false, slowT = 0, firstIdle = false;
 function chipUpd() {
-  const low = map && map.getZoom() < 12.95 && st.det >= DMAX - .5;
+  const low = map && map.getZoom() < 12.95 && st.det >= DMAX - .5 && st.layout !== 'form';
   const t = err || (loadingShown ? 'Karte lädt …' : '') || (low ? 'Bei so großen Ausschnitten fehlen kleine Straßen.' : '');
   chip.textContent = T(t); chip.hidden = !t;
 }
