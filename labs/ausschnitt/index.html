@@ -292,7 +292,7 @@ let sel = false, cands = [], cseq = 0, cut = null, before = null, pending = 0;
 const geoCache = new Map();
 function startSel() {
   sel = true; before = cut; document.body.classList.add('selmode');
-  map.setLayoutProperty('bounds', 'visibility', 'visible');
+  map.setLayoutProperty('bounds', 'visibility', 'visible'); map.setPaintProperty('mask', 'fill-opacity', .72);
   $('pickbtn').classList.add('on'); $('pickbtn').textContent = 'Abbrechen';
   $('tap').hidden = false; $('chips').innerHTML = '';
   if (mq.matches) { sheetClose(); $('mlist').innerHTML = '<span class="msg">Tippe in die Karte …</span>'; $('mbar').classList.add('open'); }
@@ -300,7 +300,7 @@ function startSel() {
 function endSel(keep) {
   if (!sel) return;
   sel = false; cseq++; document.body.classList.remove('selmode');
-  map.setLayoutProperty('bounds', 'visibility', 'none'); map.getSource('hl').setData(EMPTY);
+  map.setLayoutProperty('bounds', 'visibility', 'none'); map.setPaintProperty('mask', 'fill-opacity', 1); map.getSource('hl').setData(EMPTY);
   $('pickbtn').classList.remove('on'); $('pickbtn').textContent = cut ? 'Anderes Gebiet' : 'Gebiet wählen';
   $('tap').hidden = true; $('chips').innerHTML = ''; $('mbar').classList.remove('open');
   if (!keep) { if (before) applyCut(before.c, before.g, true); else removeCut(); $('pickbtn').textContent = cut ? 'Anderes Gebiet' : 'Gebiet wählen'; }
