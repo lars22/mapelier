@@ -103,6 +103,16 @@ h1,h2,h3{font-family:PMont,system-ui,sans-serif;font-weight:700;letter-spacing:-
 .nav .logo,.nav .btn{flex:none;white-space:nowrap}
 @media(max-width:400px){.nav .wrap{gap:12px!important}.nav .btn{padding:0 12px!important;font-size:14px!important}.nav .logo{font-size:21px!important}.nav ul{flex:none}}
 @media(max-width:370px){.nav .logo sup{display:none}}
+.poster img{display:block;width:100%;height:100%}
+.form{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,6vw,96px);align-items:center;margin-top:clamp(56px,7vw,96px);padding-top:clamp(40px,5vw,64px);border-top:1px solid var(--line)}
+.form h3{font-size:clamp(24px,2.4vw,30px)}
+.form .new{display:inline-block;font:700 11px/1 PMont,sans-serif;letter-spacing:.08em;background:var(--pink);color:#4a4b4f;padding:5px 8px 4px;border-radius:99px;margin-bottom:14px}
+.form .body{padding-top:0}
+.form .body>p{margin:14px 0 0;color:var(--ink2)}
+.fimgs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px);max-width:640px;width:100%;justify-self:center}
+.fimgs figure{margin:0}
+.fimgs figcaption{font-size:14px;color:var(--mute);text-align:center;margin-top:16px}
+@media(max-width:860px){.form{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -153,7 +163,7 @@ h1,h2,h3{font-family:PMont,system-ui,sans-serif;font-weight:700;letter-spacing:-
   <div class="sh">
     <div><p class="num">Schritt 3</p><h2>Das Layout bestimmt die Wirkung</h2><p class="city">Beispiel: Lissabon</p></div>
     <div class="body">
-      <p>Vier Layouts, ein Ort: Unter <b>Layout</b> entscheidest du, wie viel Raum die Karte bekommt.</p>
+      <p>Unter <b>Layout</b> entscheidest du, wie viel Raum die Karte bekommt, oder ob nur die Form deiner Stadt zu sehen ist.</p>
       <ul class="tips">
         <li><b>Klassisch</b> ist die sichere Wahl und wirkt mit Rahmen und Passepartout besonders ruhig.</li>
         <li><b>Kreis</b> lenkt den Blick auf die Mitte, ideal für einen ganz bestimmten Ort.</li>
@@ -162,6 +172,10 @@ h1,h2,h3{font-family:PMont,system-ui,sans-serif;font-weight:700;letter-spacing:-
     </div>
   </div>
   <div class="ex" data-ex="layout" style="--n:4;--mw:1100px"></div>
+  <div class="form">
+    <div class="body"><span class="new">Neu</span><h3>Stadtform</h3><p class="city">Beispiel: Hamburg</p><p>Mit dem Layout <b>Stadtform</b> zeigt das Poster nur dein Gebiet: die ganze Stadt, einen Bezirk oder dein Viertel. Alles drumherum bleibt Papier.</p><ul class="tips"><li><b>Ganze Stadt mit einem Klick:</b> Wähle Stadtform, und die gesuchte Stadt wird automatisch ausgeschnitten.</li><li><b>Bezirk oder Viertel:</b> Klicke auf „Anderes Gebiet“ und dann in die Karte. Du bekommst Viertel, Bezirk und Stadt zur Auswahl.</li><li><b>Fläche füllen:</b> Die Form wird zur Fläche, Straßen und Wasser erscheinen in Papierfarbe. Das wirkt besonders stark bei Städten am Wasser.</li></ul></div>
+    <div class="fimgs"><figure><a class="poster" href="../studio/?lang=de&amp;s=eyJ0aXRsZSI6IkhhbWJ1cmciLCJzdWIiOiJEZXV0c2NobGFuZCIsImFyZWEiOnsiaWQiOjYyNzgyLCJuYW1lIjoiSGFtYnVyZyIsImtpbmQiOiJTdGFkdCJ9LCJhbGluZSI6dHJ1ZSwiYWZpbGwiOnRydWUsInBsYWNlIjp7Im5hbWUiOiJIYW1idXJnIiwiY291bnRyeSI6IkRldXRzY2hsYW5kIiwicmVsIjo2Mjc4Miwia2luZCI6ImNpdHkiLCJleHQiOm51bGx9LCJjbW9kZSI6ImNlbnRlciIsImZtdCI6IjMweDQwIiwib3JpZW50IjoicCIsInRoZW1lIjoid2Vpc3MiLCJsYXlvdXQiOiJmb3JtIiwiZm9udCI6Im1vZGVybiIsImx3IjoiMSIsImRldCI6MjAwLCJibGQiOmZhbHNlLCJwYXJrIjp0cnVlLCJzeW0iOiJub25lIiwidXAiOiIxIiwiY2VudGVyIjpbMTAuMDI3Nyw1My41Njc3XSwiem9vbSI6MTIuMzM5fQ" aria-label="Dieses Poster im Editor öffnen"><img src="../galerie/hamburg-640.webp" srcset="../galerie/hamburg-640.webp 640w, ../galerie/hamburg-1200.webp 1200w" sizes="(max-width: 860px) 42vw, 300px" width="1200" height="1600" loading="lazy" decoding="async" alt="Stadtposter Hamburg als gefüllte Stadtform im Stil Weiß"></a><figcaption>Gefüllt im Stil Weiß</figcaption></figure><figure><a class="poster" href="../studio/?lang=de&amp;s=eyJ0aXRsZSI6IkhhbWJ1cmciLCJzdWIiOiJEZXV0c2NobGFuZCIsImFyZWEiOnsiaWQiOjYyNzgyLCJuYW1lIjoiSGFtYnVyZyIsImtpbmQiOiJTdGFkdCJ9LCJhbGluZSI6dHJ1ZSwiYWZpbGwiOnRydWUsInBsYWNlIjp7Im5hbWUiOiJIYW1idXJnIiwiY291bnRyeSI6IkRldXRzY2hsYW5kIiwicmVsIjo2Mjc4Miwia2luZCI6ImNpdHkiLCJleHQiOm51bGx9LCJjbW9kZSI6ImNlbnRlciIsImZtdCI6IjMweDQwIiwib3JpZW50IjoicCIsInRoZW1lIjoibmFjaHQiLCJsYXlvdXQiOiJmb3JtIiwiZm9udCI6Im1vZGVybiIsImx3IjoiMSIsImRldCI6MjAwLCJibGQiOmZhbHNlLCJwYXJrIjp0cnVlLCJzeW0iOiJub25lIiwidXAiOiIxIiwiY2VudGVyIjpbMTAuMDI3Nyw1My41Njc3XSwiem9vbSI6MTIuMzM5fQ" aria-label="Dieses Poster im Editor öffnen"><img src="../galerie/hamburg-nacht-640.webp" srcset="../galerie/hamburg-nacht-640.webp 640w, ../galerie/hamburg-nacht-1200.webp 1200w" sizes="(max-width: 860px) 42vw, 300px" width="1200" height="1600" loading="lazy" decoding="async" alt="Stadtposter Hamburg als gefüllte Stadtform im Stil Nachtblau"></a><figcaption>Gefüllt im Stil Nachtblau</figcaption></figure></div>
+  </div>
 </div></section>
 
 <section class="step" id="stil"><div class="wrap">

@@ -103,6 +103,16 @@ h1,h2,h3{font-family:PMont,system-ui,sans-serif;font-weight:700;letter-spacing:-
 .nav .logo,.nav .btn{flex:none;white-space:nowrap}
 @media(max-width:400px){.nav .wrap{gap:12px!important}.nav .btn{padding:0 12px!important;font-size:14px!important}.nav .logo{font-size:21px!important}.nav ul{flex:none}}
 @media(max-width:370px){.nav .logo sup{display:none}}
+.poster img{display:block;width:100%;height:100%}
+.form{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,6vw,96px);align-items:center;margin-top:clamp(56px,7vw,96px);padding-top:clamp(40px,5vw,64px);border-top:1px solid var(--line)}
+.form h3{font-size:clamp(24px,2.4vw,30px)}
+.form .new{display:inline-block;font:700 11px/1 PMont,sans-serif;letter-spacing:.08em;background:var(--pink);color:#4a4b4f;padding:5px 8px 4px;border-radius:99px;margin-bottom:14px}
+.form .body{padding-top:0}
+.form .body>p{margin:14px 0 0;color:var(--ink2)}
+.fimgs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px);max-width:640px;width:100%;justify-self:center}
+.fimgs figure{margin:0}
+.fimgs figcaption{font-size:14px;color:var(--mute);text-align:center;margin-top:16px}
+@media(max-width:860px){.form{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -153,7 +163,7 @@ h1,h2,h3{font-family:PMont,system-ui,sans-serif;font-weight:700;letter-spacing:-
   <div class="sh">
     <div><p class="num">Step 3</p><h2>The layout sets the mood</h2><p class="city">Example: Lisbon</p></div>
     <div class="body">
-      <p>Four layouts, one place: under <b>Layout</b> you decide how much room the map gets.</p>
+      <p>Under <b>Layout</b> you decide how much room the map gets, or whether only the shape of your city is shown.</p>
       <ul class="tips">
         <li><b>Classic</b> is the safe choice and looks especially calm with a frame and mat.</li>
         <li><b>Circle</b> draws the eye to the center, ideal for one specific place.</li>
@@ -162,6 +172,10 @@ h1,h2,h3{font-family:PMont,system-ui,sans-serif;font-weight:700;letter-spacing:-
     </div>
   </div>
   <div class="ex" data-ex="layout" style="--n:4;--mw:1100px"></div>
+  <div class="form">
+    <div class="body"><span class="new">New</span><h3>City shape</h3><p class="city">Example: Hamburg</p><p>With the <b>City shape</b> layout, the poster shows only your area: the whole city, a borough or your neighborhood. Everything around it stays paper.</p><ul class="tips"><li><b>Whole city in one click:</b> choose City shape, and the city you searched for is cut out automatically.</li><li><b>Borough or neighborhood:</b> click “Change area” and then on the map. You can choose between neighborhood, borough and city.</li><li><b>Fill shape:</b> the shape becomes a solid area, with streets and water in the paper color. This looks especially striking for cities by the water.</li></ul></div>
+    <div class="fimgs"><figure><a class="poster" href="../../studio/?lang=en&amp;s=eyJ0aXRsZSI6IkhhbWJ1cmciLCJzdWIiOiJHZXJtYW55IiwiYXJlYSI6eyJpZCI6NjI3ODIsIm5hbWUiOiJIYW1idXJnIiwia2luZCI6IlN0YWR0In0sImFsaW5lIjp0cnVlLCJhZmlsbCI6dHJ1ZSwicGxhY2UiOnsibmFtZSI6IkhhbWJ1cmciLCJjb3VudHJ5IjoiR2VybWFueSIsInJlbCI6NjI3ODIsImtpbmQiOiJjaXR5IiwiZXh0IjpudWxsfSwiY21vZGUiOiJjZW50ZXIiLCJmbXQiOiIzMHg0MCIsIm9yaWVudCI6InAiLCJ0aGVtZSI6IndlaXNzIiwibGF5b3V0IjoiZm9ybSIsImZvbnQiOiJtb2Rlcm4iLCJsdyI6IjEiLCJkZXQiOjIwMCwiYmxkIjpmYWxzZSwicGFyayI6dHJ1ZSwic3ltIjoibm9uZSIsInVwIjoiMSIsImNlbnRlciI6WzEwLjAyNzcsNTMuNTY3N10sInpvb20iOjEyLjMzOX0" aria-label="Open this poster in the editor"><img src="../../galerie/hamburg-en-640.webp" srcset="../../galerie/hamburg-en-640.webp 640w, ../../galerie/hamburg-en-1200.webp 1200w" sizes="(max-width: 860px) 42vw, 300px" width="1200" height="1600" loading="lazy" decoding="async" alt="Hamburg city map poster as a filled city shape in White style"></a><figcaption>Filled, White style</figcaption></figure><figure><a class="poster" href="../../studio/?lang=en&amp;s=eyJ0aXRsZSI6IkhhbWJ1cmciLCJzdWIiOiJHZXJtYW55IiwiYXJlYSI6eyJpZCI6NjI3ODIsIm5hbWUiOiJIYW1idXJnIiwia2luZCI6IlN0YWR0In0sImFsaW5lIjp0cnVlLCJhZmlsbCI6dHJ1ZSwicGxhY2UiOnsibmFtZSI6IkhhbWJ1cmciLCJjb3VudHJ5IjoiR2VybWFueSIsInJlbCI6NjI3ODIsImtpbmQiOiJjaXR5IiwiZXh0IjpudWxsfSwiY21vZGUiOiJjZW50ZXIiLCJmbXQiOiIzMHg0MCIsIm9yaWVudCI6InAiLCJ0aGVtZSI6Im5hY2h0IiwibGF5b3V0IjoiZm9ybSIsImZvbnQiOiJtb2Rlcm4iLCJsdyI6IjEiLCJkZXQiOjIwMCwiYmxkIjpmYWxzZSwicGFyayI6dHJ1ZSwic3ltIjoibm9uZSIsInVwIjoiMSIsImNlbnRlciI6WzEwLjAyNzcsNTMuNTY3N10sInpvb20iOjEyLjMzOX0" aria-label="Open this poster in the editor"><img src="../../galerie/hamburg-nacht-en-640.webp" srcset="../../galerie/hamburg-nacht-en-640.webp 640w, ../../galerie/hamburg-nacht-en-1200.webp 1200w" sizes="(max-width: 860px) 42vw, 300px" width="1200" height="1600" loading="lazy" decoding="async" alt="Hamburg city map poster as a filled city shape in Midnight style"></a><figcaption>Filled, Midnight style</figcaption></figure></div>
+  </div>
 </div></section>
 
 <section class="step" id="style"><div class="wrap">
