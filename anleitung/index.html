@@ -116,6 +116,10 @@ h1,h2,h3{font-family:PMont,system-ui,sans-serif;font-weight:700;letter-spacing:-
 .logo{position:relative}
 .logo .peek{position:absolute;left:100%;margin-left:.4em;bottom:var(--pb,.08em);height:1.15em;width:auto;pointer-events:none}
 @media(max-width:480px){.logo .peek{display:none}}
+.walls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2.5vw,32px);margin:clamp(28px,4vw,48px) auto clamp(36px,5vw,64px);max-width:1000px}
+.walls figure{margin:0}
+.walls img{display:block;width:100%;height:auto;border-radius:14px;background:#eee}
+.walls figcaption{font-size:14px;color:var(--mute);text-align:center;margin-top:14px}
 </style>
 </head>
 <body>
@@ -216,7 +220,7 @@ h1,h2,h3{font-family:PMont,system-ui,sans-serif;font-weight:700;letter-spacing:-
 
 <section class="step" id="druck"><div class="wrap">
   <div class="sh">
-    <div><p class="num">Schritt 6</p><h2>Drucken lassen und schön rahmen</h2><p class="city">Beispiel: London</p></div>
+    <div><p class="num">Schritt 6</p><h2>Drucken lassen und schön rahmen</h2><p class="city">Beispiel: Hamburg</p></div>
     <div class="body">
       <p>Die Datei hat 300 dpi und genau dein Format. Du kannst sie bei jedem Fotodienst, im Drogeriemarkt, im Copyshop oder bei einer Onlinedruckerei drucken lassen.</p>
       <ul class="tips">
@@ -227,7 +231,7 @@ h1,h2,h3{font-family:PMont,system-ui,sans-serif;font-weight:700;letter-spacing:-
       </ul>
     </div>
   </div>
-  <div class="ex" data-ex="druck" style="--n:1;--mw:340px"></div>
+  <div class="walls"><figure><img src="../galerie/wand-hamburg-weiss-560.webp" srcset="../galerie/wand-hamburg-weiss-560.webp 560w, ../galerie/wand-hamburg-weiss-864.webp 864w" sizes="(max-width: 760px) 46vw, 480px" width="864" height="1152" loading="lazy" decoding="async" alt="Gerahmtes Stadtposter Hamburg als gefüllte Stadtform in Weiß, an eine helle Wand gelehnt"><figcaption>Mit Passepartout im Holzrahmen</figcaption></figure><figure><img src="../galerie/wand-hamburg-nachtblau-560.webp" srcset="../galerie/wand-hamburg-nachtblau-560.webp 560w, ../galerie/wand-hamburg-nachtblau-864.webp 864w" sizes="(max-width: 760px) 46vw, 480px" width="864" height="1152" loading="lazy" decoding="async" alt="Stadtposter Hamburg in Nachtblau im Holzrahmen über einem Esstisch"><figcaption>Nachtblau über dem Esstisch</figcaption></figure></div>
 </div></section>
 
 <section class="end"><div class="wrap">
