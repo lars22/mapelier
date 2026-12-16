@@ -67,6 +67,11 @@ h1,h2,h3{font-family:PMont,system-ui,sans-serif;font-weight:700;letter-spacing:-
 .walls figure{margin:0}
 .walls img{display:block;width:100%;height:auto;border-radius:14px;background:#eee}
 .walls figcaption{font-size:14px;color:var(--mute);text-align:center;margin-top:14px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,5vw,80px);align-items:center}
+.hero .shot{margin:0;justify-self:end;width:100%;max-width:440px}
+.hero .shot img{display:block;width:100%;height:auto;border-radius:14px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero .shot{justify-self:start;max-width:none;margin-top:8px}.hero .shot img{aspect-ratio:4/3.4;object-fit:cover;object-position:50% 45%}}
+.walls.one{grid-template-columns:minmax(0,1fr);max-width:480px}
 </style>
 </head>
 <body>
@@ -104,12 +109,15 @@ h1,h2,h3{font-family:PMont,system-ui,sans-serif;font-weight:700;letter-spacing:-
 </style>
 <section class="hero">
   <div class="wrap">
+    <div class="htx">
     <p class="season" id="season" hidden><a href="studio/?lang=de" id="seasonlink"></a></p>
     <h1>Die Karte deines <span class="hl">Lieblingsorts</span> als Poster.</h1>
     <p class="sub">Wähle deinen Lieblingsort und gestalte das Poster ganz in deinem Stil. 100 % kostenlos und in 5 Minuten erstellt.</p>
     <div class="go">
       <a class="btn" href="studio/?lang=de">Jetzt Poster gestalten <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
     </div>
+      </div>
+    <figure class="shot"><img src="galerie/wand-hamburg-weiss-560.webp" srcset="galerie/wand-hamburg-weiss-560.webp 560w, galerie/wand-hamburg-weiss-864.webp 864w" sizes="(max-width: 860px) 92vw, 440px" width="864" height="1152" fetchpriority="high" decoding="async" alt="Gerahmtes Stadtposter Hamburg als gefüllte Stadtform in Weiß, an eine helle Wand gelehnt"></figure>
   </div>
 </section>
 
@@ -194,7 +202,7 @@ h1,h2,h3{font-family:PMont,system-ui,sans-serif;font-weight:700;letter-spacing:-
   <div class="wrap">
     <p class="kick">Was du bekommst</p>
     <h2>Gemacht für die Wand, nicht für den Bildschirm.</h2>
-    <div class="walls"><figure><img src="galerie/wand-hamburg-weiss-560.webp" srcset="galerie/wand-hamburg-weiss-560.webp 560w, galerie/wand-hamburg-weiss-864.webp 864w" sizes="(max-width: 760px) 46vw, 480px" width="864" height="1152" loading="lazy" decoding="async" alt="Gerahmtes Stadtposter Hamburg als gefüllte Stadtform in Weiß, an eine helle Wand gelehnt"></figure><figure><img src="galerie/wand-hamburg-nachtblau-560.webp" srcset="galerie/wand-hamburg-nachtblau-560.webp 560w, galerie/wand-hamburg-nachtblau-864.webp 864w" sizes="(max-width: 760px) 46vw, 480px" width="864" height="1152" loading="lazy" decoding="async" alt="Stadtposter Hamburg in Nachtblau im Holzrahmen über einem Esstisch"></figure></div>
+    <div class="walls one"><figure><img src="galerie/wand-hamburg-nachtblau-560.webp" srcset="galerie/wand-hamburg-nachtblau-560.webp 560w, galerie/wand-hamburg-nachtblau-864.webp 864w" sizes="(max-width: 760px) 46vw, 480px" width="864" height="1152" loading="lazy" decoding="async" alt="Stadtposter Hamburg in Nachtblau im Holzrahmen über einem Esstisch"></figure></div>
     <div class="grid">
       <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><h3>Druckqualität</h3><p>Als PNG, JPG oder PDF in 300 dpi, als SVG sogar in Vektorqualität. Feine Linien und scharfe Schrift, auch bei großen Formaten.</p></div>
       <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="9" height="12" rx="1"/><rect x="14" y="3" width="7" height="9" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><h3>Alle gängigen Formate</h3><p>Fotoformate ab 10 × 15 cm, Poster bis 70 × 100 cm, DIN A4 bis A1 und quadratisch, hoch oder quer.</p></div>
