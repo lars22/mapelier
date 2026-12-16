@@ -1603,7 +1603,7 @@ document.fonts.ready.then(() => { G = geo(); paint(); });
 if (matchMedia('(min-width: 761px)').matches) qIn.focus({preventScroll: true});
 const mq = matchMedia('(max-width: 760px)');
 mq.addEventListener('change', () => { fit(); paint(); if (map) map.resize(); });
-window.__poster = {st, geo, outSize, get map() { return map; }};
+window.__poster = {st, geo, outSize, renderMap, get map() { return map; }};
 }
 </script>
 </body>
