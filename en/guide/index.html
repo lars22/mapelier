@@ -113,10 +113,13 @@ h1,h2,h3{font-family:PMont,system-ui,sans-serif;font-weight:700;letter-spacing:-
 .fimgs figure{margin:0}
 .fimgs figcaption{font-size:14px;color:var(--mute);text-align:center;margin-top:16px}
 @media(max-width:860px){.form{grid-template-columns:1fr}}
+.logo{position:relative}
+.logo .peek{position:absolute;left:100%;margin-left:12px;bottom:calc((100% - 68px) / 2);height:52px;width:auto;pointer-events:none}
+@media(max-width:480px){.logo .peek{display:none}}
 </style>
 </head>
 <body>
-<header class="nav"><div class="wrap"><a class="logo" href="../">Mapelier<sup>BETA</sup></a><a class="lng" href="../../anleitung/" hreflang="de" lang="de">Deutsch</a><a class="btn" href="../../studio/?lang=en">Create poster</a></div></header>
+<header class="nav"><div class="wrap"><a class="logo" href="../">Mapelier<sup>BETA</sup><img class="peek" src="../../bear-peek.webp" alt="" width="49" height="52"></a><a class="lng" href="../../anleitung/" hreflang="de" lang="de">Deutsch</a><a class="btn" href="../../studio/?lang=en">Create poster</a></div></header>
 
 <section class="hero"><div class="wrap">
   <p class="kick">Guide</p>
