@@ -99,6 +99,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visi
 .how .sm{display:none}
 .inrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
 .inrow input:disabled{opacity:.45}
+.tgl[hidden]{display:none}
 .tgl{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:42px;font-size:14px;cursor:pointer;margin-top:6px}
 .tg{appearance:none;-webkit-appearance:none;position:relative;flex:none;width:42px;height:25px;margin:0;border-radius:99px;background:var(--line);cursor:pointer;transition:background .18s}
 .tg::before{content:"";position:absolute;top:2px;left:2px;width:21px;height:21px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .18s}
@@ -225,7 +226,8 @@ input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-sea
       <span class="f">Gebiet</span>
       <div class="acur"><div><b id="aname">–</b><small id="akind"></small></div><button type="button" class="abtn" id="apick">Anderes Gebiet</button></div>
       <div class="alist" id="alist"></div>
-      <label class="tgl">Umriss zeigen<input type="checkbox" class="tg" id="aline"></label>
+      <label class="tgl">Fläche füllen<input type="checkbox" class="tg" id="afill"></label>
+      <label class="tgl" id="alinerow">Umriss zeigen<input type="checkbox" class="tg" id="aline"></label>
     </div>
   </section>
   </div>
@@ -421,7 +423,7 @@ const LANG = (() => {
   try { const v = localStorage.getItem('mapelier-lang'); if (v === 'de' || v === 'en') return v; } catch (e) {}
   return /^de\b/i.test(navigator.language || '') ? 'de' : 'en';
 })();
-const EN = {"KLASSISCH": "CLASSIC", "LEICHT": "LIGHT", "Ort": "Place", "Text": "Text", "Layout": "Layout", "Design": "Design", "Export": "Export", "Titel": "Title", "Untertitel": "Subtitle", "Koordinaten": "Coordinates", "Font": "Font", "Schriftgröße": "Text size", "Klein": "Small", "Mittel": "Medium", "Groß": "Large", "Großbuchstaben": "Uppercase", "Symbol": "Symbol", "Keins": "None", "Format": "Size", "Aufteilung": "Frame", "Farbe": "Color", "Eigene Farben": "Custom colors", "Linien": "Lines", "Fein": "Fine", "Normal": "Normal", "Kräftig": "Bold", "Gebäude": "Buildings", "Grünflächen": "Green spaces", "Papier": "Paper", "Straßen": "Streets", "Wasser": "Water", "Natur": "Nature", "Dateiformat": "File format", "Schrift": "Font", "Kartendetails": "Map details", "Schließen": "Close", "Datenschutz": "Privacy", "Kartendaten ©": "Map data ©", "Kartenmitte verwenden": "Use map center", "Poster herunterladen": "Download poster", "Dein Poster ist fertig": "Your poster is ready", "Mapelier teilen": "Share Mapelier", "Vielen Dank, dass du dieses Open-Source-Projekt unterstützt. Teile Mapelier gerne mit deinen Liebsten.": "Thank you for supporting this open-source project. Feel free to share Mapelier with the people you love.", "Erstelle kostenlos Karten von deinen Lieblingsorten – für dich oder deine Liebsten.": "Create free map posters of your favorite places – for yourself or the people you love.", "Verschiebe die Karte im Poster mit der Maus und zoome mit dem Mausrad genau auf den Ausschnitt, den du zeigen möchtest.": "Drag the map inside the poster with your mouse and use the scroll wheel to zoom in on exactly the area you want to show.", "Verschiebe die Karte mit dem Finger und zoome mit zwei Fingern auf deinen Ausschnitt.": "Drag the map with one finger and pinch with two fingers to frame your area.", "Klicke in die Karte, um eine Koordinate auszuwählen.": "Click on the map to pick a coordinate.", "Tippe in die Karte, um eine Koordinate auszuwählen.": "Tap on the map to pick a coordinate.", "Eigener Text.": "Custom text.", "Weiß": "White", "Farbig": "Pastel", "Sand": "Sand", "Kontrast": "Contrast", "Schwarz": "Black", "Nachtblau": "Midnight", "Klassisch": "Classic", "Vollbild": "Full", "Randlos": "Borderless", "Kreis": "Circle", "Stadt oder Adresse eingeben": "Enter a city or address", "Ort suchen": "Search place", "Bereiche": "Sections", "Ausrichtung": "Orientation", "Hochformat": "Portrait", "Querformat": "Landscape", "Haus": "House", "Herz": "Heart", "Stern": "Star", "Pin": "Pin", "Kein Symbol": "No symbol", "Untertitel anzeigen": "Show subtitle", "Koordinaten anzeigen": "Show coordinates", "Eingabe löschen": "Clear", "Rückgängig": "Undo", "Wiederherstellen": "Redo", "Rückgängig (Strg+Z)": "Undo (Ctrl+Z)", "Wiederherstellen (Strg+Umschalt+Z)": "Redo (Ctrl+Shift+Z)", "Karte lädt …": "Loading map …", "Bei so großen Ausschnitten fehlen kleine Straßen.": "Small streets are hidden at this scale.", "Die Kartenbibliothek konnte nicht geladen werden. Internetverbindung prüfen.": "The map library could not be loaded. Please check your connection.", "Dein Browser unterstützt kein WebGL, das für die Karte nötig ist.": "Your browser does not support WebGL, which the map needs.", "Der Kartendienst antwortet gerade nicht. Bitte die Seite gleich neu laden.": "The map service is not responding right now. Please reload the page in a moment.", "Kartendaten konnten nicht geladen werden.": "Map data could not be loaded.", "Poster wird in voller Auflösung gezeichnet …": "Drawing the poster in full resolution …", "Vektorgrafik wird erstellt …": "Creating vector graphic …", "Das hat nicht geklappt. Bitte ein kleineres Format wählen oder das Poster am Computer herunterladen.": "That didn’t work. Please choose a smaller size or download the poster on a computer.", "Link kopiert ✓": "Link copied ✓", "Beste Bildqualität in 300 dpi – ideal für Fotodienste und zum Ausdrucken.": "Best image quality at 300 dpi – ideal for photo print services and printing at home.", "Kleinere Datei, gut zum Verschicken. Fast so scharf wie PNG.": "Smaller file, good for sending. Almost as sharp as PNG.", "In genau der Postergröße – ideal für Druckereien und Copyshops.": "Exactly the poster size – ideal for print shops.", "Vektorgrafik zum Weiterbearbeiten, z. B. in Illustrator, Affinity oder Inkscape.": "Vector graphic for further editing, e.g. in Illustrator, Affinity or Inkscape.", "Poster-Editor: Kartenposter gestalten | Mapelier": "Map poster editor | Mapelier", "Stadtform": "City shape", "Gebiet": "Area", "Anderes Gebiet": "Change area", "Gebiet wählen": "Choose area", "Abbrechen": "Cancel", "Fertig": "Done", "Umriss zeigen": "Show outline", "Noch kein Gebiet": "No area yet", "Wähle ein Gebiet in der Karte.": "Choose an area on the map.", "lädt …": "loading …", "kein Umriss": "no outline", "Tippe in das Gebiet": "Tap the area", "Klicke in das Gebiet": "Click the area", "Tippe in die Karte …": "Tap the map …", "Klicke in die Karte, und zwar in das Gebiet, das du zeigen willst.": "Click on the map, inside the area you want to show.", "Suche weitere Ebenen …": "Looking for more levels …", "Hier wurde kein Gebiet gefunden. Probier eine andere Stelle.": "No area found here. Try another spot.", "Suche Gebiete …": "Finding areas …", "Karte zentrieren": "Center map", "Stadt": "City", "Stadtteil": "District", "Bezirk": "Borough", "Viertel": "Neighborhood", "Region": "Region", "Gemeinde": "Municipality", "Bundesland": "State", "Provinz": "Province", "Nichts gefunden. Versuch es mit einem anderen Namen.": "Nothing found. Try another name.", "Die Suche antwortet gerade nicht. Bitte gleich nochmal.": "Search is not responding right now. Please try again in a moment.", "Stadt, Viertel oder Adresse": "City, neighborhood or address"};
+const EN = {"KLASSISCH": "CLASSIC", "LEICHT": "LIGHT", "Ort": "Place", "Text": "Text", "Layout": "Layout", "Design": "Design", "Export": "Export", "Titel": "Title", "Untertitel": "Subtitle", "Koordinaten": "Coordinates", "Font": "Font", "Schriftgröße": "Text size", "Klein": "Small", "Mittel": "Medium", "Groß": "Large", "Großbuchstaben": "Uppercase", "Symbol": "Symbol", "Keins": "None", "Format": "Size", "Aufteilung": "Frame", "Farbe": "Color", "Eigene Farben": "Custom colors", "Linien": "Lines", "Fein": "Fine", "Normal": "Normal", "Kräftig": "Bold", "Gebäude": "Buildings", "Grünflächen": "Green spaces", "Papier": "Paper", "Straßen": "Streets", "Wasser": "Water", "Natur": "Nature", "Dateiformat": "File format", "Schrift": "Font", "Kartendetails": "Map details", "Schließen": "Close", "Datenschutz": "Privacy", "Kartendaten ©": "Map data ©", "Kartenmitte verwenden": "Use map center", "Poster herunterladen": "Download poster", "Dein Poster ist fertig": "Your poster is ready", "Mapelier teilen": "Share Mapelier", "Vielen Dank, dass du dieses Open-Source-Projekt unterstützt. Teile Mapelier gerne mit deinen Liebsten.": "Thank you for supporting this open-source project. Feel free to share Mapelier with the people you love.", "Erstelle kostenlos Karten von deinen Lieblingsorten – für dich oder deine Liebsten.": "Create free map posters of your favorite places – for yourself or the people you love.", "Verschiebe die Karte im Poster mit der Maus und zoome mit dem Mausrad genau auf den Ausschnitt, den du zeigen möchtest.": "Drag the map inside the poster with your mouse and use the scroll wheel to zoom in on exactly the area you want to show.", "Verschiebe die Karte mit dem Finger und zoome mit zwei Fingern auf deinen Ausschnitt.": "Drag the map with one finger and pinch with two fingers to frame your area.", "Klicke in die Karte, um eine Koordinate auszuwählen.": "Click on the map to pick a coordinate.", "Tippe in die Karte, um eine Koordinate auszuwählen.": "Tap on the map to pick a coordinate.", "Eigener Text.": "Custom text.", "Weiß": "White", "Farbig": "Pastel", "Sand": "Sand", "Kontrast": "Contrast", "Schwarz": "Black", "Nachtblau": "Midnight", "Klassisch": "Classic", "Vollbild": "Full", "Randlos": "Borderless", "Kreis": "Circle", "Stadt oder Adresse eingeben": "Enter a city or address", "Ort suchen": "Search place", "Bereiche": "Sections", "Ausrichtung": "Orientation", "Hochformat": "Portrait", "Querformat": "Landscape", "Haus": "House", "Herz": "Heart", "Stern": "Star", "Pin": "Pin", "Kein Symbol": "No symbol", "Untertitel anzeigen": "Show subtitle", "Koordinaten anzeigen": "Show coordinates", "Eingabe löschen": "Clear", "Rückgängig": "Undo", "Wiederherstellen": "Redo", "Rückgängig (Strg+Z)": "Undo (Ctrl+Z)", "Wiederherstellen (Strg+Umschalt+Z)": "Redo (Ctrl+Shift+Z)", "Karte lädt …": "Loading map …", "Bei so großen Ausschnitten fehlen kleine Straßen.": "Small streets are hidden at this scale.", "Die Kartenbibliothek konnte nicht geladen werden. Internetverbindung prüfen.": "The map library could not be loaded. Please check your connection.", "Dein Browser unterstützt kein WebGL, das für die Karte nötig ist.": "Your browser does not support WebGL, which the map needs.", "Der Kartendienst antwortet gerade nicht. Bitte die Seite gleich neu laden.": "The map service is not responding right now. Please reload the page in a moment.", "Kartendaten konnten nicht geladen werden.": "Map data could not be loaded.", "Poster wird in voller Auflösung gezeichnet …": "Drawing the poster in full resolution …", "Vektorgrafik wird erstellt …": "Creating vector graphic …", "Das hat nicht geklappt. Bitte ein kleineres Format wählen oder das Poster am Computer herunterladen.": "That didn’t work. Please choose a smaller size or download the poster on a computer.", "Link kopiert ✓": "Link copied ✓", "Beste Bildqualität in 300 dpi – ideal für Fotodienste und zum Ausdrucken.": "Best image quality at 300 dpi – ideal for photo print services and printing at home.", "Kleinere Datei, gut zum Verschicken. Fast so scharf wie PNG.": "Smaller file, good for sending. Almost as sharp as PNG.", "In genau der Postergröße – ideal für Druckereien und Copyshops.": "Exactly the poster size – ideal for print shops.", "Vektorgrafik zum Weiterbearbeiten, z. B. in Illustrator, Affinity oder Inkscape.": "Vector graphic for further editing, e.g. in Illustrator, Affinity or Inkscape.", "Poster-Editor: Kartenposter gestalten | Mapelier": "Map poster editor | Mapelier", "Stadtform": "City shape", "Gebiet": "Area", "Anderes Gebiet": "Change area", "Gebiet wählen": "Choose area", "Abbrechen": "Cancel", "Fertig": "Done", "Umriss zeigen": "Show outline", "Fläche füllen": "Fill shape", "Noch kein Gebiet": "No area yet", "Wähle ein Gebiet in der Karte.": "Choose an area on the map.", "lädt …": "loading …", "kein Umriss": "no outline", "Tippe in das Gebiet": "Tap the area", "Klicke in das Gebiet": "Click the area", "Tippe in die Karte …": "Tap the map …", "Klicke in die Karte, und zwar in das Gebiet, das du zeigen willst.": "Click on the map, inside the area you want to show.", "Suche weitere Ebenen …": "Looking for more levels …", "Hier wurde kein Gebiet gefunden. Probier eine andere Stelle.": "No area found here. Try another spot.", "Suche Gebiete …": "Finding areas …", "Karte zentrieren": "Center map", "Stadt": "City", "Stadtteil": "District", "Bezirk": "Borough", "Viertel": "Neighborhood", "Region": "Region", "Gemeinde": "Municipality", "Bundesland": "State", "Provinz": "Province", "Nichts gefunden. Versuch es mit einem anderen Namen.": "Nothing found. Try another name.", "Die Suche antwortet gerade nicht. Bitte gleich nochmal.": "Search is not responding right now. Please try again in a moment.", "Stadt, Viertel oder Adresse": "City, neighborhood or address"};
 const T = s => (LANG === 'en' && EN[s]) || s;
 function translateDom(root) {
   if (LANG !== 'en') return;
@@ -483,13 +485,13 @@ for (const [grp, items] of FORMATS) {
 
 /* ---------- Zustand ---------- */
 const DMIN = 60, DMAX = 120;   /* logischer Maßstab: höher = größerer Ausschnitt bei voller Straßendichte */
-const DEF = {title:'Hamburg', sub: LANG === 'en' ? 'Germany' : 'Deutschland', area:null, aline:true, coords:'', cmode:'center', cpt:null, fmt:'30x40', orient:'p', theme:'weiss', layout:'klassisch', font:'modern', lw:'1', det:60, bld:false, park:true, sym:'none', up:'1', ts:'m', ex:'png', showSub:true, showC:true, base:'weiss', cc:{bg:'#fffdf8', road:'#3d4b5c', water:'#bcd7e6', park:'#e2ebd6', build:'#eee8de', text:'#2f3a47'}, center:[9.9937, 53.5511], zoom:13.3};
+const DEF = {title:'Hamburg', sub: LANG === 'en' ? 'Germany' : 'Deutschland', area:null, aline:true, afill:false, coords:'', cmode:'center', cpt:null, fmt:'30x40', orient:'p', theme:'weiss', layout:'klassisch', font:'modern', lw:'1', det:60, bld:false, park:true, sym:'none', up:'1', ts:'m', ex:'png', showSub:true, showC:true, base:'weiss', cc:{bg:'#fffdf8', road:'#3d4b5c', water:'#bcd7e6', park:'#e2ebd6', build:'#eee8de', text:'#2f3a47'}, center:[9.9937, 53.5511], zoom:13.3};
 const st = {...DEF};
 try { Object.assign(st, JSON.parse(localStorage.getItem('mapelier') || '{}')); } catch (e) {}
 if (!FMT[st.fmt]) st.fmt = DEF.fmt;
 if (st.sym === 'dot') st.sym = 'house';
 /* geteilter Link: ?s=… überschreibt den Zustand einmalig */
-const SHARE_KEYS = ['title','sub','area','aline','place','coords','cmode','cpt','fmt','orient','theme','layout','font','lw','det','bld','park','sym','up','ts','ex','showSub','showC','base','cc','center','zoom'];
+const SHARE_KEYS = ['title','sub','area','aline','afill','place','coords','cmode','cpt','fmt','orient','theme','layout','font','lw','det','bld','park','sym','up','ts','ex','showSub','showC','base','cc','center','zoom'];
 const b64e = o => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const b64d = t => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))));
 let fromLink = false;
@@ -673,8 +675,15 @@ function drawOverlay(ctx, g, preview) {
 }
 
 /* ---------- Kartenstil ---------- */
+/* Stadtform „gefüllt“: im Gebiet dunkle Fläche, Straßen und Wasser in Papierfarbe, außen Papier */
+function mapTheme() {
+  const T = TH();
+  if (!(st.layout === 'form' && st.afill)) return T;
+  const f = mix(T.text, T.bg, .18);
+  return {...T, bg: f, road: T.bg, water: T.bg, park: mix(f, T.bg, .06), build: mix(f, T.bg, .1)};
+}
 function buildStyle() {
-  const T = TH(), k = +st.lw * Math.sqrt(st.det / 60);
+  const P = TH(), T = mapTheme(), k = +st.lw * Math.sqrt(st.det / 60);
   const lw = b => ['interpolate', ['exponential', 1.45], ['zoom'], 8, b * .16 * k, 13, b * k, 18, b * 6.4 * k];
   const noTunnel = ['!=', ['get', 'brunnel'], 'tunnel'];
   const round = {'line-cap': 'round', 'line-join': 'round'};
@@ -693,8 +702,8 @@ function buildStyle() {
   if (areaOn()) {
     const outer = AREA.g.coordinates[0];
     src.area = {type: 'geojson', data: {type: 'Feature', properties: {}, geometry: {type: 'Polygon', coordinates: [WORLD, outer]}}};
-    L.push({id: 'amask', type: 'fill', source: 'area', paint: {'fill-color': T.bg, 'fill-opacity': selecting ? .72 : 1}});
-    if (st.aline !== false) {
+    L.push({id: 'amask', type: 'fill', source: 'area', paint: {'fill-color': P.bg, 'fill-opacity': selecting ? .72 : 1}});
+    if (st.aline !== false && !st.afill) {
       src.aline = {type: 'geojson', data: {type: 'Feature', properties: {}, geometry: {type: 'LineString', coordinates: outer}}};
       L.push({id: 'aline', type: 'line', source: 'aline', layout: round, paint: {'line-color': T.road, 'line-width': 2.2 * k}});
     }
@@ -942,10 +951,10 @@ async function makeSvg(g) {
   if (areaOn()) {   /* Stadtform: Fläche außerhalb abdecken (evenodd), Umriss als Linie */
     const outer = AREA.g.coordinates[0];
     out.push(`<path d="M-2 -2H${r.w + 2}V${r.h + 2}H-2Z${ring(outer, true)}" fill="${T.bg}" fill-rule="evenodd"/>`);
-    if (st.aline !== false) out.push(`<path d="${ring(outer, true)}" fill="none" stroke="${T.road}" stroke-width="${f1(2.2 * +st.lw * Math.sqrt(st.det / 60) * 100) / 100}" stroke-linejoin="round"/>`);
+    if (st.aline !== false && !st.afill) out.push(`<path d="${ring(outer, true)}" fill="none" stroke="${T.road}" stroke-width="${f1(2.2 * +st.lw * Math.sqrt(st.det / 60) * 100) / 100}" stroke-linejoin="round"/>`);
   }
   const clip = g.circle ? `<circle cx="${r.w / 2}" cy="${r.h / 2}" r="${r.w / 2}"/>` : `<rect width="${r.w}" height="${r.h}"/>`;
-  let svg = `<g transform="translate(${r.x} ${r.y})" clip-path="url(#mc)"><rect width="${r.w}" height="${r.h}" fill="${T.bg}"/>${out.join('')}</g>`;
+  let svg = `<g transform="translate(${r.x} ${r.y})" clip-path="url(#mc)"><rect width="${r.w}" height="${r.h}" fill="${mapTheme().bg}"/>${out.join('')}</g>`;
   /* Symbol */
   const S = SYMS[st.sym];
   if (S && st.cmode === 'point' && st.cpt) {
@@ -1223,7 +1232,7 @@ function areaTitle(a) {
 function areaUi() {
   const on = st.layout === 'form';
   $('areabox').hidden = !on;
-  $('aline').checked = st.aline !== false;
+  $('aline').checked = st.aline !== false; $('afill').checked = !!st.afill; $('alinerow').hidden = !!st.afill;
   const a = st.area;
   $('aname').textContent = a ? (st.place && anorm(a.name).includes(anorm(st.place.name)) ? st.place.name : a.name) : T('Noch kein Gebiet');
   $('akind').textContent = a ? T(a.kind || 'Gebiet') : T('Wähle ein Gebiet in der Karte.');
@@ -1373,6 +1382,7 @@ $('apick').addEventListener('click', () => selecting ? endSel(false) : startSel(
 $('ax').addEventListener('click', () => endSel(false));
 $('aok').addEventListener('click', () => { endSel(true); sheetOpen('layout'); });
 $('aline').addEventListener('change', e => { st.aline = e.target.checked; restyle(); save(); });
+$('afill').addEventListener('change', e => { st.afill = e.target.checked; areaUi(); restyle(); save(); });
 
 /* ---------- Zentrieren: zurück zum gesuchten Ort bzw. zum ganzen Gebiet ---------- */
 $('ctr').addEventListener('click', () => {
