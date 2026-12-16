@@ -11,7 +11,8 @@ Die Seite besteht nur aus statischen Dateien und läuft vollständig im Browser.
 - Die Karte wird mit [MapLibre GL JS](https://maplibre.org/) aus Vektorkacheln von [OpenFreeMap](https://openfreemap.org/) gezeichnet. Der Kartenstil (Farben, Linienbreiten, Ebenen) ist im Studio definiert.
 - Das Poster ist eine Fläche mit fester Größe. Die Karte liegt darin, Titel, Untertitel und Koordinaten werden auf einem Canvas darübergelegt. Die Vorschau wird nur verkleinert angezeigt.
 - Beim Export wird die Karte unsichtbar in voller Auflösung (300 dpi) neu gezeichnet und mit dem Text zusammengesetzt. PDF und JPG entstehen aus diesem Bild. Das SVG wird aus den angezeigten Kartendaten als Vektorgrafik aufgebaut.
-- Die Ortssuche nutzt [Open-Meteo](https://open-meteo.com/) für Orte und [Nominatim](https://nominatim.org/) für Adressen.
+- Die Ortssuche nutzt [Photon](https://photon.komoot.io/) für Orte und Adressen.
+- Für das Layout „Stadtform“ kommen die Umrisse von Gebieten aus OpenStreetMap, abgefragt über [Nominatim](https://nominatim.org/) und die [Overpass API](https://wiki.openstreetmap.org/wiki/Overpass_API). Alles außerhalb des Gebiets wird mit einer Fläche in Papierfarbe abgedeckt.
 - Einstellungen werden im `localStorage` des Browsers gespeichert. Besuche werden mit [GoatCounter](https://www.goatcounter.com/) ohne Cookies gezählt.
 
 ## Dateien
